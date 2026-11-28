@@ -6,7 +6,7 @@ import pytest
 import torch
 
 from transport_ai.forecasting import baselines as B
-from transport_ai.forecasting import evaluation as E
+from transport_ai.forecasting import metricas as E
 from transport_ai.forecasting.cli import aplicar_set
 from transport_ai.forecasting.data import serie_completa
 from transport_ai.forecasting.features import CAL_COLS, calendario, festivos, origenes, ventanas
@@ -129,3 +129,10 @@ def test_set_override_valida_claves():
     assert aplicar_set(cfg, ["train.lr=0.003"])["train"]["lr"] == 0.003
     with pytest.raises(KeyError):
         aplicar_set(cfg, ["train.lrr=1"])
+
+
+def test_resumen_por_ruta_y_modelo():
+    df = pd.DataFrame({"model": ["a", "a", "b"], "route_id": ["r1", "r2", "r1"],
+                       "y": [2.0, 4.0, 2.0], "point": [1.0, 4.0, 2.0], "p90": [3.0, 5.0, 3.0]})
+    r = E.resumen(df, {"r1": 1.0, "r2": 1.0}, ["route_id", "model"])
+    assert r.loc[("r1", "a"), "mase"] == 1.0 and r.loc[("r2", "a"), "mae"] == 0.0 and len(r) == 3

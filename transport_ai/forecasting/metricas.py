@@ -2,7 +2,8 @@
 
 Solo se evalúan días OBSERVADOS. MASE usa el denominador estacional (m=7) calculado únicamente con el
 periodo de entrenamiento de cada ruta; el agregado es la media simple entre rutas (cada ruta pesa igual).
-P2 puede extender este módulo (costos, escenarios) sin cambiar la tabla larga.
+Uso interno de P1 (selección de modelos y tablas m1_*). La evaluación oficial de M1 es evaluation.py de P2
+(su MASE escala con la historia hasta cada origen; aquí, con el periodo de entrenamiento fijo).
 """
 
 from __future__ import annotations
@@ -56,7 +57,8 @@ def metricas(df: pd.DataFrame, denom: dict[str, float], q: str = "p90", tau: flo
 
 
 def resumen(df: pd.DataFrame, denom: dict[str, float], por: str | list[str] = "model") -> pd.DataFrame:
-    return df.groupby(por).apply(lambda g: metricas(g, denom), include_groups=False)
+    # iterar grupos (no apply) para que metricas() conserve route_id aunque se agrupe por él
+    return pd.DataFrame({k: metricas(g, denom) for k, g in df.groupby(por, observed=True)}).T.rename_axis(por)
 
 
 def con_segmento(df: pd.DataFrame) -> pd.DataFrame:

@@ -22,7 +22,7 @@ import torch
 from transport_ai.common.paths import EXPERIMENTS, FORECASTING_ARTIFACTS, ROOT
 from transport_ai.common.seeds import set_seed
 from transport_ai.forecasting import baselines as B
-from transport_ai.forecasting import evaluation as E
+from transport_ai.forecasting import metricas as E
 from transport_ai.forecasting.features import CAL_COLS, calendario, origenes, panel, ventanas
 from transport_ai.forecasting.models import crear, perdida
 
