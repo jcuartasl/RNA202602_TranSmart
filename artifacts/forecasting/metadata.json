@@ -1,0 +1,316 @@
+{
+  "model_version": "m1-v2",
+  "default_model": "mlp",
+  "criterio_default": "menor MASE medio de validación en 30 semillas",
+  "val_mase_medio_30_semillas": {
+    "gru": 1.0218,
+    "mlp": 0.9737
+  },
+  "rutas": [
+    "05001-05615",
+    "50001-11001",
+    "66001-63001",
+    "63001-63401",
+    "66001-66682",
+    "73001-11001",
+    "05001-05440",
+    "15238-15759",
+    "25307-11001",
+    "66001-76147",
+    "13001-13052",
+    "13001-08001",
+    "05001-05318",
+    "15759-15238",
+    "63001-66001",
+    "17001-17174",
+    "25290-11001",
+    "11001-50001",
+    "73001-25307",
+    "15238-15001"
+  ],
+  "scale": [
+    3080.488117001828,
+    2381.3974121996303,
+    2205.8579234972676,
+    1998.1930783242258,
+    2018.2276867030967,
+    1771.7887067395263,
+    1603.2600732600733,
+    1627.3765996343693,
+    1655.905282331512,
+    1510.703096539162,
+    1398.7025547445255,
+    1385.3551912568305,
+    1149.580586080586,
+    1150.8706739526413,
+    1223.9708561020036,
+    1007.6429872495446,
+    1118.6983546617917,
+    1080.686703096539,
+    1064.2486288848263,
+    1056.098901098901
+  ],
+  "levels": [
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "horizon": 30,
+  "origin_min": "2021-02-25",
+  "origin_max": "2023-12-31",
+  "unidades": "pasajeros/día despachados desde el origen (TIPO_DESPACHO = ORIGEN)",
+  "splits": {
+    "train": [
+      "2021-07-01",
+      "2022-12-31"
+    ],
+    "val": [
+      "2023-01-01",
+      "2023-06-30"
+    ],
+    "test": [
+      "2023-07-01",
+      "2023-12-31"
+    ]
+  },
+  "deploy_seed": 42,
+  "test_metrics_deploy": {
+    "naive": {
+      "mae": 359.1377,
+      "rmse": 584.0781,
+      "mase": 1.2098,
+      "pinball90": 98.5129,
+      "cobertura90": 0.9045,
+      "n": 92850.0
+    },
+    "ridge": {
+      "mae": 267.9517,
+      "rmse": 415.3212,
+      "mase": 0.9123,
+      "pinball90": 72.657,
+      "cobertura90": 0.9188,
+      "n": 92850.0
+    },
+    "mlp": {
+      "mae": 258.354,
+      "rmse": 409.9012,
+      "mase": 0.8729,
+      "pinball90": 60.5751,
+      "cobertura90": 0.8972,
+      "n": 92850.0
+    },
+    "gru": {
+      "mae": 263.1628,
+      "rmse": 413.6925,
+      "mase": 0.9128,
+      "pinball90": 65.6267,
+      "cobertura90": 0.8847,
+      "n": 92850.0
+    }
+  },
+  "catalogo": [
+    {
+      "route_id": "05001-05615",
+      "origen": "05001",
+      "destino": "05615",
+      "origen_nombre": "MEDELLÍN",
+      "destino_nombre": "RIONEGRO",
+      "pasajeros_media": 2953.1,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "50001-11001",
+      "origen": "50001",
+      "destino": "11001",
+      "origen_nombre": "VILLAVICENCIO",
+      "destino_nombre": "BOGOTÁ, D.C.",
+      "pasajeros_media": 2393.0,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "66001-63001",
+      "origen": "66001",
+      "destino": "63001",
+      "origen_nombre": "PEREIRA",
+      "destino_nombre": "ARMENIA",
+      "pasajeros_media": 2134.9,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "63001-63401",
+      "origen": "63001",
+      "destino": "63401",
+      "origen_nombre": "ARMENIA",
+      "destino_nombre": "LA TEBAIDA",
+      "pasajeros_media": 2003.1,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "66001-66682",
+      "origen": "66001",
+      "destino": "66682",
+      "origen_nombre": "PEREIRA",
+      "destino_nombre": "SANTA ROSA DE CABAL",
+      "pasajeros_media": 1939.4,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "73001-11001",
+      "origen": "73001",
+      "destino": "11001",
+      "origen_nombre": "IBAGUÉ",
+      "destino_nombre": "BOGOTÁ, D.C.",
+      "pasajeros_media": 1640.3,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "05001-05440",
+      "origen": "05001",
+      "destino": "05440",
+      "origen_nombre": "MEDELLÍN",
+      "destino_nombre": "MARINILLA",
+      "pasajeros_media": 1584.7,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "15238-15759",
+      "origen": "15238",
+      "destino": "15759",
+      "origen_nombre": "DUITAMA",
+      "destino_nombre": "SOGAMOSO",
+      "pasajeros_media": 1586.3,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "25307-11001",
+      "origen": "25307",
+      "destino": "11001",
+      "origen_nombre": "GIRARDOT",
+      "destino_nombre": "BOGOTÁ, D.C.",
+      "pasajeros_media": 1548.3,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "66001-76147",
+      "origen": "66001",
+      "destino": "76147",
+      "origen_nombre": "PEREIRA",
+      "destino_nombre": "CARTAGO",
+      "pasajeros_media": 1439.1,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "13001-13052",
+      "origen": "13001",
+      "destino": "13052",
+      "origen_nombre": "CARTAGENA DE INDIAS",
+      "destino_nombre": "ARJONA",
+      "pasajeros_media": 1321.9,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "13001-08001",
+      "origen": "13001",
+      "destino": "08001",
+      "origen_nombre": "CARTAGENA DE INDIAS",
+      "destino_nombre": "BARRANQUILLA",
+      "pasajeros_media": 1317.4,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "05001-05318",
+      "origen": "05001",
+      "destino": "05318",
+      "origen_nombre": "MEDELLÍN",
+      "destino_nombre": "GUARNE",
+      "pasajeros_media": 1168.2,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "15759-15238",
+      "origen": "15759",
+      "destino": "15238",
+      "origen_nombre": "SOGAMOSO",
+      "destino_nombre": "DUITAMA",
+      "pasajeros_media": 1161.8,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "63001-66001",
+      "origen": "63001",
+      "destino": "66001",
+      "origen_nombre": "ARMENIA",
+      "destino_nombre": "PEREIRA",
+      "pasajeros_media": 1154.1,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "17001-17174",
+      "origen": "17001",
+      "destino": "17174",
+      "origen_nombre": "MANIZALES",
+      "destino_nombre": "CHINCHINÁ",
+      "pasajeros_media": 1112.1,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "25290-11001",
+      "origen": "25290",
+      "destino": "11001",
+      "origen_nombre": "FUSAGASUGÁ",
+      "destino_nombre": "BOGOTÁ, D.C.",
+      "pasajeros_media": 1042.5,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "11001-50001",
+      "origen": "11001",
+      "destino": "50001",
+      "origen_nombre": "BOGOTÁ, D.C.",
+      "destino_nombre": "VILLAVICENCIO",
+      "pasajeros_media": 1028.1,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "73001-25307",
+      "origen": "73001",
+      "destino": "25307",
+      "origen_nombre": "IBAGUÉ",
+      "destino_nombre": "GIRARDOT",
+      "pasajeros_media": 1025.0,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    },
+    {
+      "route_id": "15238-15001",
+      "origen": "15238",
+      "destino": "15001",
+      "origen_nombre": "DUITAMA",
+      "destino_nombre": "TUNJA",
+      "pasajeros_media": 998.2,
+      "origin_min": "2021-02-25",
+      "origin_max": "2023-12-31"
+    }
+  ],
+  "generado": "2026-11-28T15:45:05"
+}

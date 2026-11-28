@@ -1,0 +1,6 @@
+{
+  "route_id": "50001-11001",
+  "origin_date": "2023-12-31",
+  "horizon": 30,
+  "quantile": 0.9
+}

@@ -1,0 +1,21 @@
+
+# Python - archivos generados
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Entornos virtuales
+.venv/
+venv/
+.venv_p4/
+
+# Archivos locales
+.env
+
+# Datos crudos (2.6 GB, se descargan; ver transport_ai/forecasting/README.md)
+data/raw/
+
+# P1 (M1): intermedios regenerables y predicciones crudas (pesados; se regeneran con la CLI)
+data/processed/forecasting/diario_agregado.parquet
+data/processed/forecasting/terminales_dia.parquet
+experiments/m1/pred_*.parquet

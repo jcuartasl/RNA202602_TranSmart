@@ -1,0 +1,51 @@
+{
+ "fuente": "Superintendencia de Transporte - datos.gov.co: Operación de pasajeros y despacho de vehículos en la modalidad de transporte de pasajeros por carretera",
+ "raw_sha256": "2e1adbbc097875ebc1fdac8d411d949b115c9c719b36152f7af14f6c8178c60a",
+ "raw_filas": 34319493,
+ "periodo": [
+  "2021-01-01",
+  "2023-12-31"
+ ],
+ "tipo_despacho": "ORIGEN",
+ "rutas_totales": 1860,
+ "rutas_aptas": 181,
+ "rutas_seleccionadas": [
+  "05001-05615",
+  "50001-11001",
+  "66001-63001",
+  "63001-63401",
+  "66001-66682",
+  "73001-11001",
+  "05001-05440",
+  "15238-15759",
+  "25307-11001",
+  "66001-76147",
+  "13001-13052",
+  "13001-08001",
+  "05001-05318",
+  "15759-15238",
+  "63001-66001",
+  "17001-17174",
+  "25290-11001",
+  "11001-50001",
+  "73001-25307",
+  "15238-15001"
+ ],
+ "dias_apagon_reporte": 0,
+ "rutas_con_codigo_fuera_de_divipola": 0,
+ "splits": {
+  "train": [
+   "2021-07-01",
+   "2022-12-31"
+  ],
+  "val": [
+   "2023-01-01",
+   "2023-06-30"
+  ],
+  "test": [
+   "2023-07-01",
+   "2023-12-31"
+  ]
+ }
+}
+[m1] modo data terminado en 318.6 s

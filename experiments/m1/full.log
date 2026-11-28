@@ -1,0 +1,163 @@
+C:\Users\judad\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\linear_model\_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.935874204330503e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+C:\Users\judad\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\linear_model\_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.273203005477626e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{
+ "fuente": "Superintendencia de Transporte - datos.gov.co: Operación de pasajeros y despacho de vehículos en la modalidad de transporte de pasajeros por carretera",
+ "raw_sha256": "2e1adbbc097875ebc1fdac8d411d949b115c9c719b36152f7af14f6c8178c60a",
+ "raw_filas": 34319493,
+ "periodo": [
+  "2021-01-01",
+  "2023-12-31"
+ ],
+ "tipo_despacho": "ORIGEN",
+ "rutas_totales": 1860,
+ "rutas_aptas": 181,
+ "rutas_seleccionadas": [
+  "05001-05615",
+  "50001-11001",
+  "66001-63001",
+  "63001-63401",
+  "66001-66682",
+  "73001-11001",
+  "05001-05440",
+  "15238-15759",
+  "25307-11001",
+  "66001-76147",
+  "13001-13052",
+  "13001-08001",
+  "05001-05318",
+  "15759-15238",
+  "63001-66001",
+  "17001-17174",
+  "25290-11001",
+  "11001-50001",
+  "73001-25307",
+  "15238-15001"
+ ],
+ "dias_apagon_reporte": 0,
+ "rutas_con_codigo_fuera_de_divipola": 0,
+ "splits": {
+  "train": [
+   "2021-07-01",
+   "2022-12-31"
+  ],
+  "val": [
+   "2023-01-01",
+   "2023-06-30"
+  ],
+  "test": [
+   "2023-07-01",
+   "2023-12-31"
+  ]
+ }
+}
+   id                                                                                 hipotesis  efecto_mediano_pct rutas_en_direccion      resultado
+0  H1                    Viernes y domingo superan a martes/miércoles (viajes de fin de semana)                 6.8              12/20  no confirmada
+1  H2  Un festivo (casi siempre lunes de retorno) aumenta la demanda frente al mismo día normal               -20.9               5/20  no confirmada
+2  H3                       La víspera de festivo/puente aumenta la demanda (salida del puente)                 2.7              12/20  no confirmada
+3  H4                                                        La Semana Santa aumenta la demanda                15.1              17/20     confirmada
+4  H5                             La temporada de fin de año (15 dic-12 ene) aumenta la demanda                 9.6              18/20     confirmada
+5  H6                        Las vacaciones de mitad de año (15 jun-15 jul) aumentan la demanda                 0.6              10/20  no confirmada
+6  H7          Recuperación pospandemia: 2022 supera a 2021-S1 (confinamientos y paro nacional)                82.3              20/20     confirmada
+7  H8                                  Tendencia: el segundo semestre de 2022 supera al de 2021                29.3              19/20     confirmada
+8  H9                           Sobredispersión: var(residuo)/media >> 1, Poisson es inadecuada                47.9              20/20     confirmada
+[search mlp] {"window": 28, "hidden": [256, 128], "dropout": 0.1, "lr": 0.0003, "loss": "poisson"} val_mase=1.0553 (37s)
+[search mlp] {"window": 28, "hidden": [512, 256], "dropout": 0.0, "lr": 0.0003, "loss": "mae"} val_mase=1.1015 (24s)
+[search mlp] {"window": 28, "hidden": [512, 256], "dropout": 0.2, "lr": 0.001, "loss": "poisson"} val_mase=1.0460 (36s)
+[search mlp] {"window": 56, "hidden": [256, 128], "dropout": 0.3, "lr": 0.001, "loss": "mae"} val_mase=1.0272 (27s)
+[search mlp] {"window": 56, "hidden": [512, 256], "dropout": 0.1, "lr": 0.001, "loss": "mae"} val_mase=0.9918 (46s)
+[search mlp] {"window": 28, "hidden": [512, 256], "dropout": 0.1, "lr": 0.001, "loss": "mae"} val_mase=1.0006 (24s)
+[search mlp] {"window": 56, "hidden": [256, 256, 128], "dropout": 0.2, "lr": 0.0003, "loss": "mae"} val_mase=1.0022 (58s)
+[search mlp] {"window": 28, "hidden": [256, 128], "dropout": 0.3, "lr": 0.0003, "loss": "poisson"} val_mase=1.1102 (31s)
+[search mlp] {"window": 56, "hidden": [256, 128], "dropout": 0.3, "lr": 0.0003, "loss": "mae"} val_mase=1.0221 (29s)
+[search mlp] {"window": 56, "hidden": [256, 256, 128], "dropout": 0.2, "lr": 0.001, "loss": "poisson"} val_mase=1.1279 (23s)
+[search mlp] {"window": 28, "hidden": [128, 64], "dropout": 0.0, "lr": 0.003, "loss": "mae"} val_mase=1.0044 (16s)
+[search mlp] {"window": 56, "hidden": [512, 256], "dropout": 0.1, "lr": 0.003, "loss": "poisson"} val_mase=1.0728 (45s)
+[search mlp] {"window": 56, "hidden": [256, 256, 128], "dropout": 0.2, "lr": 0.0003, "loss": "poisson"} val_mase=1.0767 (59s)
+[search mlp] {"window": 28, "hidden": [256, 128], "dropout": 0.1, "lr": 0.003, "loss": "poisson"} val_mase=1.0554 (20s)
+[search mlp] {"window": 56, "hidden": [256, 256, 128], "dropout": 0.3, "lr": 0.001, "loss": "mae"} val_mase=1.0384 (24s)
+[search mlp] {"window": 56, "hidden": [128, 64], "dropout": 0.3, "lr": 0.0003, "loss": "poisson"} val_mase=1.0710 (64s)
+[search gru] {"window": 28, "hidden": 32, "layers": 1, "dropout": 0.1, "lr": 0.003, "loss": "poisson"} val_mase=1.0475 (40s)
+[search gru] {"window": 56, "hidden": 32, "layers": 1, "dropout": 0.1, "lr": 0.003, "loss": "mae"} val_mase=0.9865 (57s)
+[search gru] {"window": 56, "hidden": 128, "layers": 1, "dropout": 0.0, "lr": 0.003, "loss": "poisson"} val_mase=1.0444 (127s)
+[search gru] {"window": 56, "hidden": 32, "layers": 2, "dropout": 0.2, "lr": 0.003, "loss": "mae"} val_mase=1.0679 (153s)
+[search gru] {"window": 56, "hidden": 128, "layers": 2, "dropout": 0.0, "lr": 0.001, "loss": "poisson"} val_mase=1.2322 (285s)
+[search gru] {"window": 56, "hidden": 32, "layers": 2, "dropout": 0.0, "lr": 0.001, "loss": "mae"} val_mase=1.0875 (167s)
+[search gru] {"window": 56, "hidden": 32, "layers": 1, "dropout": 0.0, "lr": 0.003, "loss": "mae"} val_mase=1.0423 (53s)
+[search gru] {"window": 28, "hidden": 32, "layers": 2, "dropout": 0.1, "lr": 0.001, "loss": "poisson"} val_mase=1.0548 (132s)
+[search gru] {"window": 56, "hidden": 128, "layers": 1, "dropout": 0.1, "lr": 0.003, "loss": "mae"} val_mase=0.9986 (125s)
+[search gru] {"window": 56, "hidden": 64, "layers": 2, "dropout": 0.1, "lr": 0.003, "loss": "poisson"} val_mase=1.0657 (209s)
+[search gru] {"window": 56, "hidden": 32, "layers": 1, "dropout": 0.1, "lr": 0.003, "loss": "poisson"} val_mase=1.0364 (65s)
+[search gru] {"window": 28, "hidden": 64, "layers": 2, "dropout": 0.1, "lr": 0.001, "loss": "poisson"} val_mase=1.0344 (187s)
+[seeds mlp] seed=42 val_mase=0.9676 test_mase=0.8729 (39s)
+[seeds mlp] seed=43 val_mase=0.9583 test_mase=0.8300 (44s)
+[seeds mlp] seed=44 val_mase=0.9656 test_mase=0.8640 (33s)
+[seeds mlp] seed=45 val_mase=0.9648 test_mase=0.8391 (43s)
+[seeds mlp] seed=46 val_mase=0.9617 test_mase=0.8402 (39s)
+[seeds mlp] seed=47 val_mase=0.9768 test_mase=0.8564 (40s)
+[seeds mlp] seed=48 val_mase=0.9718 test_mase=0.8360 (46s)
+[seeds mlp] seed=49 val_mase=0.9702 test_mase=0.8828 (36s)
+[seeds mlp] seed=50 val_mase=1.0121 test_mase=0.8794 (29s)
+[seeds mlp] seed=51 val_mase=0.9925 test_mase=0.8757 (28s)
+[seeds mlp] seed=52 val_mase=0.9759 test_mase=0.8665 (31s)
+[seeds mlp] seed=53 val_mase=0.9791 test_mase=0.8454 (41s)
+[seeds mlp] seed=54 val_mase=0.9912 test_mase=0.8411 (35s)
+[seeds mlp] seed=55 val_mase=0.9789 test_mase=0.8560 (36s)
+[seeds mlp] seed=56 val_mase=0.9959 test_mase=0.8450 (33s)
+[seeds mlp] seed=57 val_mase=0.9533 test_mase=0.8518 (41s)
+[seeds mlp] seed=58 val_mase=0.9531 test_mase=0.8482 (35s)
+[seeds mlp] seed=59 val_mase=0.9909 test_mase=0.8571 (32s)
+[seeds mlp] seed=60 val_mase=0.9644 test_mase=0.8421 (36s)
+[seeds mlp] seed=61 val_mase=0.9755 test_mase=0.8439 (43s)
+[seeds mlp] seed=62 val_mase=0.9708 test_mase=0.8638 (49s)
+[seeds mlp] seed=63 val_mase=0.9940 test_mase=0.8464 (34s)
+[seeds mlp] seed=64 val_mase=0.9855 test_mase=0.8280 (49s)
+[seeds mlp] seed=65 val_mase=0.9685 test_mase=0.9196 (36s)
+[seeds mlp] seed=66 val_mase=0.9741 test_mase=0.8701 (39s)
+[seeds mlp] seed=67 val_mase=0.9657 test_mase=0.8670 (38s)
+[seeds mlp] seed=68 val_mase=0.9686 test_mase=0.8480 (38s)
+[seeds mlp] seed=69 val_mase=0.9568 test_mase=0.8504 (39s)
+[seeds mlp] seed=70 val_mase=0.9604 test_mase=0.8428 (33s)
+[seeds mlp] seed=71 val_mase=0.9681 test_mase=0.8653 (34s)
+[seeds gru] seed=42 val_mase=1.0363 test_mase=0.9128 (64s)
+[seeds gru] seed=43 val_mase=1.0011 test_mase=0.9082 (81s)
+[seeds gru] seed=44 val_mase=1.0199 test_mase=0.9206 (73s)
+[seeds gru] seed=45 val_mase=0.9767 test_mase=0.9127 (119s)
+[seeds gru] seed=46 val_mase=1.0175 test_mase=0.9250 (58s)
+[seeds gru] seed=47 val_mase=1.0027 test_mase=0.9249 (77s)
+[seeds gru] seed=48 val_mase=1.0277 test_mase=0.9303 (59s)
+[seeds gru] seed=49 val_mase=1.0081 test_mase=0.9390 (111s)
+[seeds gru] seed=50 val_mase=1.0314 test_mase=0.9159 (63s)
+[seeds gru] seed=51 val_mase=1.0527 test_mase=0.9576 (42s)
+[seeds gru] seed=52 val_mase=1.0179 test_mase=0.9285 (99s)
+[seeds gru] seed=53 val_mase=1.0081 test_mase=0.9029 (59s)
+[seeds gru] seed=54 val_mase=1.0080 test_mase=0.9147 (57s)
+[seeds gru] seed=55 val_mase=1.0266 test_mase=0.9331 (54s)
+[seeds gru] seed=56 val_mase=1.0412 test_mase=0.9049 (59s)
+[seeds gru] seed=57 val_mase=1.0013 test_mase=0.8967 (104s)
+[seeds gru] seed=58 val_mase=1.0087 test_mase=0.9011 (63s)
+[seeds gru] seed=59 val_mase=1.0299 test_mase=0.9272 (59s)
+[seeds gru] seed=60 val_mase=1.0886 test_mase=0.9819 (39s)
+[seeds gru] seed=61 val_mase=1.0613 test_mase=0.9446 (53s)
+[seeds gru] seed=62 val_mase=1.0252 test_mase=0.9237 (49s)
+[seeds gru] seed=63 val_mase=1.0234 test_mase=0.9168 (75s)
+[seeds gru] seed=64 val_mase=0.9969 test_mase=0.9033 (83s)
+[seeds gru] seed=65 val_mase=1.0297 test_mase=0.9269 (56s)
+[seeds gru] seed=66 val_mase=1.0199 test_mase=0.9094 (98s)
+[seeds gru] seed=67 val_mase=1.0185 test_mase=0.9081 (76s)
+[seeds gru] seed=68 val_mase=1.0312 test_mase=0.9276 (56s)
+[seeds gru] seed=69 val_mase=1.0158 test_mase=0.9239 (75s)
+[seeds gru] seed=70 val_mase=0.9934 test_mase=0.9051 (75s)
+[seeds gru] seed=71 val_mase=1.0352 test_mase=0.9176 (51s)
+                    mae        rmse      mase   pinball90  cobertura90        n
+split model                                                                    
+val   naive  380.943593  613.674162  1.331280  107.924481     0.899834  90450.0
+      ridge  293.805001  436.552547  1.058511   78.648936     0.899834  90450.0
+      mlp    271.581626  423.671657  0.967639   70.952742     0.809066  90450.0
+      gru    293.282925  465.352206  1.036292   78.565189     0.816960  90450.0
+test  naive  359.137727  584.078121  1.209835   98.512891     0.904534  92850.0
+      ridge  267.951695  415.321155  0.912312   72.657034     0.918783  92850.0
+      mlp    258.354013  409.901161  0.872895   60.575094     0.897167  92850.0
+      gru    263.162823  413.692470  0.912780   65.626670     0.884685  92850.0
+[m1] modo full terminado en 5434.2 s
