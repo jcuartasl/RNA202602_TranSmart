@@ -8,7 +8,8 @@ data:
   processed_dir: data/processed/forecasting
   divipola_path: data/raw/divipola/divipola.csv  # DANE, datos.gov.co recurso gdxc-w37w (descargado 2026-11-27)
   tipo_despacho: ORIGEN          # objetivo: pasajeros despachados desde el origen de la ruta
-  inicio: "2021-01-01"           # 2019-2020 y 2025-2026 tienen < 0.1 % de registros; 2024 no existe en el archivo
+  inicio: "2021-01-01"           # el portal declara datos desde 2021; 2024 casi vacío en la fuente (106 k filas).
+                                 # OJO: el CSV local está truncado (2023 -13.4 %, 2025-26 ausentes): ver conteo_portal_por_anio.json
   fin: "2023-12-31"
   cap_pasajeros_por_despacho: 80 # registro con más pasajeros que esto por despacho = error físico
   seleccion:                     # rutas aptas para modelar (sobre inicio..fin)

@@ -21,6 +21,52 @@ COLS = ["TERMINAL", "CLASE_VEHICULO", "NIVEL_SERVICIO", "MUNICIPIO_ORIGEN_RUTA",
         "MUNICIPIO_DESTINO_RUTA", "FECHA_DESPACHO", "HORA_DESPACHO", "TIPO_DESPACHO",
         "DESPACHOS", "PASAJEROS"]
 KEY = ["fecha", "origen", "destino", "tipo"]
+API = "https://www.datos.gov.co/resource/eh75-8ah6.csv"
+
+
+def _dia_api(dia: pd.Timestamp, limite: int = 50_000) -> pd.DataFrame:
+    """Todas las filas de un día desde la API SODA, paginando (el máximo por página es 50 000)."""
+    import time
+    import urllib.parse
+    import urllib.request
+    partes, offset = [], 0
+    while True:
+        q = urllib.parse.urlencode({"$where": f"fecha_despacho = '{dia:%Y-%m-%d}T00:00:00.000'",
+                                    "$order": ":id", "$limit": limite, "$offset": offset})
+        for intento in range(5):
+            try:
+                with urllib.request.urlopen(f"{API}?{q}", timeout=600) as r:
+                    p = pd.read_csv(r, dtype=str)
+                break
+            except Exception:
+                if intento == 4:
+                    raise
+                time.sleep(30)
+        partes.append(p)
+        if len(p) < limite:
+            return pd.concat(partes)
+        offset += limite
+
+
+def completar_anio(local_csv: Path, destino: Path, anio: int, workers: int = 8) -> int:
+    """Reemplaza el año `anio` del CSV local por el año completo bajado de la API oficial.
+
+    shortcut: se usa porque la exportación completa va a ~270 KB/s (~4 h); la API por días en paralelo tarda minutos.
+    Escribe en el formato de la exportación (columnas en mayúscula, fecha MM/DD/YYYY) para no tocar agregar_crudo().
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    tmp = destino.with_suffix(".tmp")
+    for i, ch in enumerate(pd.read_csv(local_csv, dtype=str, chunksize=2_000_000)):
+        ch[ch["FECHA_DESPACHO"].str[6:10] != str(anio)].to_csv(tmp, mode="w" if i == 0 else "a", header=i == 0, index=False)
+    n = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for p in ex.map(_dia_api, pd.date_range(f"{anio}-01-01", f"{anio}-12-31")):  # se escribe día a día: memoria acotada
+            p.columns = p.columns.str.upper()
+            p["FECHA_DESPACHO"] = pd.to_datetime(p["FECHA_DESPACHO"].str[:10]).dt.strftime("%m/%d/%Y 12:00:00 AM")
+            p[COLS].to_csv(tmp, mode="a", header=False, index=False)
+            n += len(p)
+    tmp.replace(destino)
+    return n
 
 
 def cargar_config(path: str | Path | None = None) -> dict:
