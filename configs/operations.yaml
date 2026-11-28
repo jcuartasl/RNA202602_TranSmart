@@ -1,0 +1,69 @@
+# configs/operations.yaml  (dueno: P2)
+# Cada parametro lleva: value, unit, source, status.
+#   status: verified   -> tiene fuente primaria citada en `source`
+#           assumption -> escenario de negocio, NO dato observado ni norma
+#           pending    -> value null; bloquea el calculo hasta definirlo
+# Los valores de abajo son ILUSTRATIVOS (ver la guia, seccion 10.4). Reemplazar.
+route_config_version: "example-v1"
+
+parameters:
+  seats_per_vehicle:
+    value: 40
+    unit: asientos/vehiculo
+    source: "PENDIENTE: capacidad verificada por clase de vehiculo (ficha tecnica / registro de la empresa)"
+    status: assumption
+  occupancy_target:
+    value: 0.85
+    unit: fraccion (0-1]
+    source: "Escenario de negocio; no es dato observado"
+    status: assumption
+  hours_operation_day:
+    value: 12
+    unit: horas/dia
+    source: "PENDIENTE: calendario real de operacion de la ruta"
+    status: assumption
+  round_trip_cycle_hours:
+    value: 4.0
+    unit: horas/ciclo (ida + regreso + alistamiento)
+    source: "PENDIENTE: tiempo de ciclo por ruta (ver route_overrides)"
+    status: assumption
+  ancillary_hours_per_departure:
+    value: 0.5
+    unit: horas-conductor/despacho (tareas operativas adicionales)
+    source: "Hipotesis explicita"
+    status: assumption
+  hours_effective_per_driver:
+    value: null
+    unit: horas/conductor/dia
+    source: "DEFINIR tras verificar norma vigente (Funcion Publica / Ministerio de Transporte) y turnos"
+    status: pending
+  absenteeism_rate:
+    value: 0.05
+    unit: fraccion [0-1)
+    source: "Hipotesis explicita"
+    status: assumption
+  drivers_per_vehicle_simultaneous:
+    value: 1
+    unit: conductores/vehiculo en servicio
+    source: "Supuesto: un conductor por vehiculo en operacion simultanea"
+    status: assumption
+  quantile:
+    value: 0.90
+    unit: cuantil tau
+    source: "Decision del equipo (P1 + P2)"
+    status: assumption
+  cost_unserved_passenger_cop:
+    value: null
+    unit: COP/pasajero no atendido
+    source: "Validar con escenarios; nunca inventar"
+    status: pending
+  cost_excess_vehicle_day_cop:
+    value: null
+    unit: COP/vehiculo-dia sobrante
+    source: "Validar con escenarios; nunca inventar"
+    status: pending
+
+# Sobrescrituras por ruta (ej. ciclo largo en una ruta). Clave = route_id.
+route_overrides: {}
+#  "05001-11001":
+#    round_trip_cycle_hours: 20.0
