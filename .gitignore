@@ -38,3 +38,8 @@ data/raw/
 *.tmp.pt
 *.zip
 *.tar.gz
+
+# P1 (M1): intermedios regenerables y predicciones crudas (pesados; se regeneran con la CLI)
+data/processed/forecasting/diario_agregado.parquet
+data/processed/forecasting/terminales_dia.parquet
+experiments/m1/pred_*.parquet
