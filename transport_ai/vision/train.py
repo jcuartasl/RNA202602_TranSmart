@@ -291,3 +291,49 @@ def ejecutar_demo(cfg, dev):
     r = entrenar_red("cnn", conf, cfg["semillas"]["inicio"], datos, dev, d["max_epocas"], 1)
     return {"imagenes_train": len(datos["train"]["y"]), "imagenes_val": len(datos["val"]["y"]),
             "f1_val": r["f1_val"], "exactitud_val": r["exactitud_val"], "segundos_entrenamiento": round(r["segundos"], 1)}
+
+
+def experimento_fuga(cfg, dev):
+    """Misma referencia y mismo ajuste fino, pero con partición ALEATORIA por imagen (ignorando grupos):
+    cuantifica cuánto se infla el F1 cuando casi-duplicados quedan en train y test."""
+    from sklearn.model_selection import train_test_split
+
+    from transport_ai.vision.audit import a_enteros, hamming
+    exp = RAIZ / cfg["experimentos"]
+    log = _registro(exp / "fuga.log")
+    partes = _datos(cfg, ("train", "val", "test"))
+    X = torch.cat([partes[s]["X"] for s in partes])
+    y = torch.cat([partes[s]["y"] for s in partes])
+    df = pd.concat([partes[s]["df"] for s in partes], ignore_index=True)
+    semilla = cfg["semillas"]["inicio"]
+    idx = np.arange(len(y))
+    tr, resto = train_test_split(idx, test_size=0.30, stratify=y.numpy(), random_state=semilla)
+    va, te = train_test_split(resto, test_size=0.50, stratify=y.numpy()[resto], random_state=semilla)
+    H = a_enteros(df["dhash"])
+    dmin = np.array([hamming(h, H[tr]).min() for h in H[te]])
+    fuga = float(np.mean(dmin <= cfg["auditoria"]["umbral_hamming"]))
+    log(f"[fuga] partición aleatoria: {fuga:.1%} del test tiene un casi-duplicado en train")
+    with open(exp / "referencia_resumen.json", encoding="utf-8") as fh:
+        ref = json.load(fh)
+    ext = ExtractorCongelado().to(dev)
+    with torch.no_grad():
+        feats = torch.cat([ext(a_entrada(X[i:i + 128], 224, dev)).cpu() for i in range(0, len(X), 128)]).numpy()
+    esc = StandardScaler().fit(feats[tr])
+    clf = LogisticRegression(C=ref["C"], max_iter=5000).fit(esc.transform(feats[tr]), y.numpy()[tr])
+    f1_ref = float(f1_score(y.numpy()[te], clf.predict(esc.transform(feats[te])), average="macro"))
+    log(f"[fuga] referencia con partición aleatoria: F1 test {f1_ref:.4f}")
+    datos = {n: {"X": X[i], "y": y[i]} for n, i in (("train", tr), ("val", va), ("test", te))}
+    with open(exp / "mejor_ajuste.json", encoding="utf-8") as fh:
+        conf = json.load(fh)
+    r = entrenar_red("ajuste", conf, semilla, datos, dev, cfg["ajuste"]["max_epocas"], cfg["ajuste"]["paciencia"],
+                     evaluar_test=True, log=log)
+    f1_aj = float(f1_score(y.numpy()[te], r["prob_test"].argmax(1), average="macro"))
+    sem = pd.read_csv(exp / "semillas_ajuste.csv")
+    tabla = pd.DataFrame([
+        {"particion": "por grupos (la del trabajo)", "test_con_casi_duplicado_en_train": 0.0,
+         "f1_test_referencia": ref["test"]["f1_macro"],
+         "f1_test_ajuste_semilla_42": float(sem.loc[sem["semilla"] == semilla, "test_f1_macro"].iloc[0])},
+        {"particion": "aleatoria por imagen", "test_con_casi_duplicado_en_train": fuga,
+         "f1_test_referencia": f1_ref, "f1_test_ajuste_semilla_42": f1_aj}])
+    tabla.to_csv(RAIZ / "reports" / "tables" / "m2_fuga_aleatoria_vs_grupos.csv", index=False)
+    return tabla

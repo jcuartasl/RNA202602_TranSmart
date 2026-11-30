@@ -9,6 +9,7 @@ Uso (desde la raíz del repositorio):
     python -m transport_ai.vision.cli demo                   # corrida breve real (< 2 minutos)
     python -m transport_ai.vision.cli reporte                # tablas y figuras desde resultados guardados
     python -m transport_ai.vision.cli alertas                # umbral de alerta elegido en validación
+    python -m transport_ai.vision.cli fuga                   # partición aleatoria vs por grupos
 Todos aceptan --config ruta.yaml para cambiar parámetros sin tocar el código.
 """
 import argparse
@@ -47,7 +48,7 @@ def particion(cfg):
 
 def main():
     parser = argparse.ArgumentParser(description="Módulo de visión (M2)")
-    parser.add_argument("comando", choices=["particion", "preprocesar", "referencia", "buscar", "semillas", "demo", "reporte", "alertas"])
+    parser.add_argument("comando", choices=["particion", "preprocesar", "referencia", "buscar", "semillas", "demo", "reporte", "alertas", "fuga"])
     parser.add_argument("--familia", choices=["cnn", "ajuste"])
     parser.add_argument("--config", default="configs/vision.yaml")
     args = parser.parse_args()
@@ -71,6 +72,8 @@ def main():
             t = train.ejecutar_semillas(args.familia, cfg, dev)
             salida = t[[c for c in t.columns if c.startswith("test_") and ("f1_macro" in c or "exactitud" in c)]]
             salida = salida.describe().loc[["mean", "std", "min", "max"]].to_dict()
+        elif args.comando == "fuga":
+            salida = train.experimento_fuga(cfg, dev).to_dict(orient="records")
         elif args.comando == "alertas":
             from transport_ai.vision.reporte import politica_alertas
             salida = politica_alertas(cfg)
