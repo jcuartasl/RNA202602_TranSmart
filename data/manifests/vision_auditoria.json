@@ -1,0 +1,104 @@
+{
+  "imagenes": 7286,
+  "legibles": 7276,
+  "excluidas_ilegibles": [
+    "turning/img_101434.jpg",
+    "turning/img_62337.jpg",
+    "turning/img_67523.jpg",
+    "turning/img_70552.jpg",
+    "other_activities/img_13318.jpg",
+    "other_activities/img_13396.jpg",
+    "other_activities/img_13541.jpg",
+    "other_activities/img_13625.jpg",
+    "other_activities/img_20398.jpg",
+    "other_activities/img_22266.jpg"
+  ],
+  "duplicados_exactos_sha256": 0,
+  "grupos": 494,
+  "grupos_que_cruzan_particiones": 0,
+  "val_con_casi_duplicado_en_train": {
+    "<=2_bits": 0.0,
+    "<=4_bits": 0.0,
+    "<=5_bits": 0.0
+  },
+  "val_distancia_mediana_a_train": 10.0,
+  "test_con_casi_duplicado_en_train": {
+    "<=2_bits": 0.0,
+    "<=4_bits": 0.0,
+    "<=5_bits": 0.0
+  },
+  "test_distancia_mediana_a_train": 9.0,
+  "clases_por_particion": {
+    "test": {
+      "other_activities": 169,
+      "safe_driving": 244,
+      "talking_phone": 210,
+      "texting_phone": 223,
+      "turning": 190
+    },
+    "train": {
+      "other_activities": 845,
+      "safe_driving": 1199,
+      "talking_phone": 1092,
+      "texting_phone": 1115,
+      "turning": 959
+    },
+    "val": {
+      "other_activities": 170,
+      "safe_driving": 236,
+      "talking_phone": 211,
+      "texting_phone": 223,
+      "turning": 190
+    }
+  },
+  "origenes_por_particion": {
+    "test": {
+      "celular_2024": 136,
+      "img_N": 900,
+      "otro": 0,
+      "png_2019": 0
+    },
+    "train": {
+      "celular_2024": 111,
+      "img_N": 4856,
+      "otro": 60,
+      "png_2019": 183
+    },
+    "val": {
+      "celular_2024": 157,
+      "img_N": 873,
+      "otro": 0,
+      "png_2019": 0
+    }
+  },
+  "config": {
+    "datos": {
+      "raiz_cruda": "data/raw/vision/Multi-Class Driver Behavior Image Dataset",
+      "clases": [
+        "safe_driving",
+        "turning",
+        "texting_phone",
+        "talking_phone",
+        "other_activities"
+      ],
+      "doi": "10.17632/mzb4b6dff3.1",
+      "fecha_descarga": "2026-11-29"
+    },
+    "auditoria": {
+      "umbral_hamming": 5,
+      "hueco_sesion_s": 120
+    },
+    "particion": {
+      "semilla": 42,
+      "fracciones": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      }
+    },
+    "salidas": {
+      "manifiesto": "data/manifests/vision_splits.csv",
+      "reporte": "data/manifests/vision_auditoria.json"
+    }
+  }
+}

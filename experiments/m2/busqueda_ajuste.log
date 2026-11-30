@@ -1,0 +1,60 @@
+[busqueda ajuste] config 1/6: {"aumento": true, "descongelar_ultimos": 6, "dropout": 0.4, "epocas_cabeza": 2, "lote": 32, "lr": 0.0003, "lr_cabeza": 0.001, "resolucion": 224, "weight_decay": 0.0001}
+  [ajuste s=42] época 1 (cabeza) pérdida train 0.9866 | pérdida val 1.3572 | F1 val 0.3270
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.5814 | pérdida val 1.1385 | F1 val 0.5208
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.3466 | pérdida val 0.8479 | F1 val 0.7028
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1040 | pérdida val 0.4498 | F1 val 0.8114
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.0760 | pérdida val 0.7599 | F1 val 0.7011
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0521 | pérdida val 0.6725 | F1 val 0.7982
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0643 | pérdida val 1.3689 | F1 val 0.6853
+[busqueda ajuste] -> F1 val 0.8114 en 150 s
+[busqueda ajuste] config 2/6: {"aumento": true, "descongelar_ultimos": 6, "dropout": 0.4, "epocas_cabeza": 2, "lote": 32, "lr": 0.0001, "lr_cabeza": 0.001, "resolucion": 224, "weight_decay": 0.0001}
+  [ajuste s=42] época 1 (cabeza) pérdida train 0.9866 | pérdida val 1.3572 | F1 val 0.3270
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.5814 | pérdida val 1.1385 | F1 val 0.5208
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.4775 | pérdida val 0.6220 | F1 val 0.7422
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1532 | pérdida val 0.5695 | F1 val 0.7538
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.0945 | pérdida val 0.5901 | F1 val 0.7716
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0620 | pérdida val 0.7178 | F1 val 0.7462
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0551 | pérdida val 0.7909 | F1 val 0.7510
+  [ajuste s=42] época 8 (ajuste) pérdida train 0.0408 | pérdida val 0.8370 | F1 val 0.7388
+[busqueda ajuste] -> F1 val 0.7716 en 179 s
+[busqueda ajuste] config 3/6: {"aumento": true, "descongelar_ultimos": 3, "dropout": 0.2, "epocas_cabeza": 2, "lote": 32, "lr": 0.0003, "lr_cabeza": 0.001, "resolucion": 224, "weight_decay": 0.0001}
+  [ajuste s=42] época 1 (cabeza) pérdida train 0.9334 | pérdida val 1.3593 | F1 val 0.3472
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.5248 | pérdida val 1.1248 | F1 val 0.5174
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.3211 | pérdida val 1.0798 | F1 val 0.6552
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1125 | pérdida val 0.6870 | F1 val 0.7436
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.0743 | pérdida val 0.9179 | F1 val 0.7016
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0626 | pérdida val 1.2204 | F1 val 0.6963
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0578 | pérdida val 1.0119 | F1 val 0.7448
+  [ajuste s=42] época 8 (ajuste) pérdida train 0.0353 | pérdida val 1.1833 | F1 val 0.7113
+  [ajuste s=42] época 9 (ajuste) pérdida train 0.0366 | pérdida val 0.6050 | F1 val 0.7786
+  [ajuste s=42] época 10 (ajuste) pérdida train 0.0334 | pérdida val 1.0174 | F1 val 0.7460
+  [ajuste s=42] época 11 (ajuste) pérdida train 0.0285 | pérdida val 1.3457 | F1 val 0.7207
+  [ajuste s=42] época 12 (ajuste) pérdida train 0.0266 | pérdida val 1.4421 | F1 val 0.6965
+[busqueda ajuste] -> F1 val 0.7786 en 215 s
+[busqueda ajuste] config 4/6: {"aumento": true, "descongelar_ultimos": 10, "dropout": 0.2, "epocas_cabeza": 2, "lote": 32, "lr": 0.0001, "lr_cabeza": 0.001, "resolucion": 224, "weight_decay": 0.0001}
+  [ajuste s=42] época 1 (cabeza) pérdida train 0.9334 | pérdida val 1.3593 | F1 val 0.3472
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.5248 | pérdida val 1.1248 | F1 val 0.5174
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.4584 | pérdida val 0.7109 | F1 val 0.7260
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1392 | pérdida val 0.5938 | F1 val 0.7705
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.0854 | pérdida val 0.6773 | F1 val 0.7497
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0568 | pérdida val 0.7601 | F1 val 0.7423
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0497 | pérdida val 0.9439 | F1 val 0.7289
+[busqueda ajuste] -> F1 val 0.7705 en 172 s
+[busqueda ajuste] config 5/6: {"aumento": true, "descongelar_ultimos": 10, "dropout": 0.4, "epocas_cabeza": 2, "lote": 32, "lr": 0.0001, "lr_cabeza": 0.001, "resolucion": 224, "weight_decay": 0.0001}
+  [ajuste s=42] época 1 (cabeza) pérdida train 0.9866 | pérdida val 1.3572 | F1 val 0.3270
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.5814 | pérdida val 1.1385 | F1 val 0.5208
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.4646 | pérdida val 0.6603 | F1 val 0.7459
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1464 | pérdida val 0.5114 | F1 val 0.7926
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.0891 | pérdida val 0.6593 | F1 val 0.7583
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0592 | pérdida val 0.6455 | F1 val 0.7650
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0531 | pérdida val 0.8320 | F1 val 0.7553
+[busqueda ajuste] -> F1 val 0.7926 en 172 s
+[busqueda ajuste] config 6/6: {"aumento": true, "descongelar_ultimos": 6, "dropout": 0.2, "epocas_cabeza": 2, "lote": 32, "lr": 0.0003, "lr_cabeza": 0.001, "resolucion": 224, "weight_decay": 0.0001}
+  [ajuste s=42] época 1 (cabeza) pérdida train 0.9334 | pérdida val 1.3593 | F1 val 0.3472
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.5248 | pérdida val 1.1248 | F1 val 0.5174
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.3319 | pérdida val 0.7743 | F1 val 0.7340
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1052 | pérdida val 0.5336 | F1 val 0.7914
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.0766 | pérdida val 1.2488 | F1 val 0.6413
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0516 | pérdida val 1.2019 | F1 val 0.7060
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0443 | pérdida val 1.1362 | F1 val 0.7436
+[busqueda ajuste] -> F1 val 0.7914 en 155 s
