@@ -63,11 +63,13 @@ def load_eval_frame(path: Optional[Path] = None, split: Optional[str] = None,
 
 
 def select_best_by_validation(val_df: pd.DataFrame, series: pd.DataFrame, m: int = 7, tau: float = 0.90,
-                              candidates: Optional[Iterable[str]] = None) -> dict:
+                              candidates: Optional[Iterable[str]] = None,
+                              mase_reference_end=None, mase_reference_start=None) -> dict:
     """Mejor red y mejor referencia por MASE agregado en VALIDACION (nunca en test)."""
     from ..forecasting.evaluation import evaluate
-    res = evaluate(val_df, series, m=m, tau=tau)
-    t = res["metrics"].query("route_id=='ALL_POOLED' and scope=='all' and horizon_bucket=='all'").set_index("model")["mase"]
+    res = evaluate(val_df, series, m=m, tau=tau, mase_reference_end=mase_reference_end,
+                   mase_reference_start=mase_reference_start)
+    t = res["metrics"].query("route_id=='ALL_MACRO' and scope=='all' and horizon_bucket=='all'").set_index("model")["mase"]
     avail = set(t.index) if candidates is None else set(candidates) & set(t.index)
 
     def best(fam):

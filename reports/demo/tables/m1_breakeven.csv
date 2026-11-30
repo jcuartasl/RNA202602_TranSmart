@@ -1,3 +1,0 @@
-role,model,a,b,delta_unserved,delta_surplus,breakeven_ratio_pax_per_vehicle_day,note
-red,mock_good,point,q90,2638.0,1132.0,0.4291129643669447,q90 conviene cuando r > r*
-referencia,naive_seasonal,point,q90,7456.0,1283.0,0.17207618025751073,q90 conviene cuando r > r*

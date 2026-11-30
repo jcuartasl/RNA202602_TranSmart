@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 # =============================================================================
 config_version: "ops-v1"
-# * se puede 
+scenario_label: "SUPUESTO_DOCUMENTADO"
 # =============================================================================
 # ---------------------------------------------------------------- VEHICULOS
 
@@ -85,7 +85,7 @@ min_service_departures:
 # ---------------------------------------------------------------- CONDUCTORES
 
 hours_effective_per_driver:
-  value: null
+  value: 8.0
   illustrative_value: 8.0
   unit: "horas efectivas/conductor/dia"
   source: "EMPRESARIAL: programación de turnos, descansos y tiempos efectivos de conducción. Ley 336 de 1996, artículo 36; Ley 2101 de 2021; Ley 2466 de 2025. "
@@ -114,92 +114,371 @@ circuits:
   # ida/regreso que existen entre las 20 rutas modeladas (transport_ai.forecasting.rutas_disponibles()).
   # Las rutas sin regreso modelado se tratan como circuito propio (return_assumed=True en el plan).
 
-  - id: C01   # Villavicencio <-> Bogota
+  - id: C01  # Villavicencio <-> Bogotá
     outbound: "50001-11001"
     return: "11001-50001"
     vehicle_class: bus
     round_trip_cycle_hours:
-      value: null
-      illustrative_value: 8.0
+      value: 6.44
+      illustrative_value: 6.44
       unit: "horas/vuelta redonda"
-      source: "EMPRESARIAL: registros de recorrido, GPS y horarios de despacho."
-      source_date: null
+      source: "Google Maps, rutas viales automóvil en ambos sentidos, consultado 2026-11-30; ciclo con velocidad comercial supuesta de 45 km/h y 1 h total en terminales."
+      source_date: "2026-11-30"
       annotation: >
-        PENDIENTE. Valor ilustrativo heredado de la version de simulacion; requiere validar los tiempos
-        de ida, regreso, espera y alistamiento con la empresa.
+        Distancias de ida y regreso en data/processed/forecasting/p2_route_cycles.csv.
+        Calculo: (distancia_ida + distancia_regreso) / 45 + 1 h.
+        Valor de escenario; validar con GPS e itinerarios de la operación.
 
-  - id: C02   # Pereira <-> Armenia
+  - id: C02  # Pereira <-> Armenia
     outbound: "66001-63001"
     return: "63001-66001"
     vehicle_class: bus
-    round_trip_cycle_hours: null      # usa default_round_trip_cycle_hours (ilustrativo)
+    round_trip_cycle_hours:
+      value: 3.06
+      illustrative_value: 3.06
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, rutas viales automóvil en ambos sentidos, consultado 2026-11-30; ciclo con velocidad comercial supuesta de 45 km/h y 1 h total en terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancias de ida y regreso en data/processed/forecasting/p2_route_cycles.csv.
+        Calculo: (distancia_ida + distancia_regreso) / 45 + 1 h.
+        Valor de escenario; validar con GPS e itinerarios de la operación.
 
-  - id: C03   # Duitama <-> Sogamoso
+  - id: C03  # Duitama <-> Sogamoso
     outbound: "15238-15759"
     return: "15759-15238"
     vehicle_class: bus
-    round_trip_cycle_hours: null      # usa default_round_trip_cycle_hours (ilustrativo)
+    round_trip_cycle_hours:
+      value: 1.89
+      illustrative_value: 1.89
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, rutas viales automóvil en ambos sentidos, consultado 2026-11-30; ciclo con velocidad comercial supuesta de 45 km/h y 1 h total en terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancias de ida y regreso en data/processed/forecasting/p2_route_cycles.csv.
+        Calculo: (distancia_ida + distancia_regreso) / 45 + 1 h.
+        Valor de escenario; validar con GPS e itinerarios de la operación.
+
+  - id: C04  # Medellín -> Rionegro; trayecto de regreso supuesto de igual distancia
+    outbound: "05001-05615"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.55
+      illustrative_value: 2.55
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C05  # Armenia -> La Tebaida; trayecto de regreso supuesto de igual distancia
+    outbound: "63001-63401"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 1.75
+      illustrative_value: 1.75
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C06  # Pereira -> Santa Rosa de Cabal; trayecto de regreso supuesto de igual distancia
+    outbound: "66001-66682"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 1.66
+      illustrative_value: 1.66
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C07  # Ibagué -> Bogotá; trayecto de regreso supuesto de igual distancia
+    outbound: "73001-11001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 9.98
+      illustrative_value: 9.98
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C08  # Medellín -> Marinilla; trayecto de regreso supuesto de igual distancia
+    outbound: "05001-05440"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 3.15
+      illustrative_value: 3.15
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C09  # Girardot -> Bogotá; trayecto de regreso supuesto de igual distancia
+    outbound: "25307-11001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 7.22
+      illustrative_value: 7.22
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C10  # Pereira -> Cartago; trayecto de regreso supuesto de igual distancia
+    outbound: "66001-76147"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.36
+      illustrative_value: 2.36
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C11  # Cartagena -> Arjona; trayecto de regreso supuesto de igual distancia
+    outbound: "13001-13052"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.06
+      illustrative_value: 2.06
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C12  # Cartagena -> Barranquilla; trayecto de regreso supuesto de igual distancia
+    outbound: "13001-08001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 6.82
+      illustrative_value: 6.82
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C13  # Medellín -> Guarne; trayecto de regreso supuesto de igual distancia
+    outbound: "05001-05318"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.48
+      illustrative_value: 2.48
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C14  # Manizales -> Chinchiná; trayecto de regreso supuesto de igual distancia
+    outbound: "17001-17174"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.02
+      illustrative_value: 2.02
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C15  # Fusagasugá -> Bogotá; trayecto de regreso supuesto de igual distancia
+    outbound: "25290-11001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 4.54
+      illustrative_value: 4.54
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C16  # Ibagué -> Girardot; trayecto de regreso supuesto de igual distancia
+    outbound: "73001-25307"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 4.08
+      illustrative_value: 4.08
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C17  # Duitama -> Tunja; trayecto de regreso supuesto de igual distancia
+    outbound: "15238-15001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 3.40
+      illustrative_value: 3.40
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
 
 # ---------------------------------------------------------------- COSTOS
+
 
 costs:
 
   cost_unserved_passenger_cop:
-    value: null
+    value: 60000
     illustrative_value: 60000
     unit: "COP/pasajero no atendido"
-    source: "EMPRESARIAL: ingreso no percibido, costos comerciales y metodología de valoración del incumplimiento."
-    source_date: null
-
-  cost_excess_vehicle_day_cop:
-    value: null
-    illustrative_value: 900000
-    unit: "COP/vehiculo-dia"
-    source: "EMPRESARIAL: contabilidad y estructura de costos operativos."
+    source: "EMPRESARIAL: estructura tarifaria, ingresos por pasajero y costos asociados al incumplimiento del servicio."
     source_date: null
     annotation: >
-      PENDIENTE EMPRESA. Debe incluir los costos incrementales
-      atribuibles a disponer de un vehículo adicional.
+      Representa el costo económico estimado de no atender a un pasajero
+      que demanda el servicio. Incluye principalmente el ingreso que
+      deja de percibirse por la tarifa correspondiente y una provisión
+      por las consecuencias comerciales y operativas del incumplimiento,
+      como reclamaciones, pérdida de confianza y posibles compensaciones.
+      Se establece un valor ilustrativo de 60.000 COP por pasajero,
+      suponiendo que el costo de incumplimiento supera el ingreso
+      tarifario directo. Debe calibrarse con la tarifa promedio,
+      los contratos de servicio y los registros históricos de
+      pasajeros no atendidos para evitar sobreestimar las pérdidas.
 
-# ---------------------------------------------------------------- OPCIONES DE FLOTA
+  cost_excess_vehicle_day_cop:
+    value: 150000
+    illustrative_value: 150000
+    unit: "COP/vehiculo-dia"
+    source: "EMPRESARIAL: costos administrativos, despacho, coordinación y utilización extraordinaria de recursos."
+    source_date: null
+    annotation: >
+      Representa el costo incremental asociado a utilizar un vehículo
+      adicional por fuera de la programación ordinaria de la flota.
+      Contempla gastos extraordinarios de coordinación, despacho,
+      movilización y ajustes operativos que no están incluidos en
+      los costos habituales de disponibilidad del vehículo.
+      Se establece un valor ilustrativo de 150.000 COP por vehículo-día.
+      Este valor debe representar únicamente costos adicionales
+      y no el costo completo del vehículo, puesto que este último
+      ya se contabiliza mediante la modalidad de flota seleccionada.
+      De esta manera se evita la doble contabilización de costos
+      en la función objetivo.
+
+# ----------------------------------------------------------------
+# OPCIONES DE FLOTA
+# ----------------------------------------------------------------
 
 fleet_options:
 
   propia:
     cost_per_vehicle_day:
-      value: null
+      value: 400000
       illustrative_value: 400000
       unit: "COP/vehiculo-dia"
-      source: "EMPRESARIAL: depreciación, mantenimiento, seguros, impuestos y operación."
+      source: "EMPRESARIAL: registros contables, depreciación, mantenimiento, seguros, impuestos y costos de operación."
       source_date: null
+      annotation: >
+        Representa el costo diario de disponer de un vehículo
+        perteneciente a la empresa. Incluye una estimación de la
+        depreciación del activo, mantenimiento preventivo y correctivo,
+        seguros, impuestos y gastos operativos atribuibles a su
+        utilización. Aunque no existe un desembolso de adquisición
+        por cada día de operación, se incorpora la depreciación
+        para reconocer el consumo económico del activo.
+        Se establece un valor ilustrativo de 400.000 COP por
+        vehículo-día, considerando que la empresa ya dispone
+        de los activos y no requiere contratar vehículos externos.
+        Debe ajustarse según la antigüedad, capacidad y costos
+        reales de mantenimiento de la flota.
 
     carry_all_year: true
-    max_vehicles: 12
+    # Sin fuente empresarial verificable: no imponer una disponibilidad ficticia.
+    max_vehicles: null
     lead_time_days: null
 
   arrendada:
     cost_per_vehicle_day:
-      value: null
+      value: 900000
       illustrative_value: 900000
       unit: "COP/vehiculo-dia"
-      source: "EMPRESARIAL: contratos y cotizaciones de arrendamiento."
+      source: "EMPRESARIAL: contratos, cotizaciones de arrendamiento y costos asociados a la disponibilidad temporal de vehículos."
       source_date: null
-
+      annotation: >
+        Representa el costo diario de incorporar un vehículo mediante
+        un contrato de arrendamiento. Considera el canon de alquiler,
+        la disponibilidad temporal del activo y los costos adicionales
+        que puedan estar asociados a las condiciones contractuales,
+        como seguros, mantenimiento o servicios complementarios.
+        Se establece un valor ilustrativo de 900.000 COP por
+        vehículo-día, superior al costo de la flota propia debido
+        a la intermediación del proveedor y a la naturaleza temporal
+        de la contratación. La tarifa definitiva debe verificarse
+        mediante cotizaciones y condiciones contractuales.
+        
     carry_all_year: false
-    max_vehicles: 5
+    max_vehicles: null
     lead_time_days: null
 
   convenio:
     cost_per_vehicle_day:
-      value: null
+      value: 750000
       illustrative_value: 750000
       unit: "COP/vehiculo-dia"
-      source: "EMPRESARIAL: contratos y convenios con empresas transportadoras."
+      source: "EMPRESARIAL: contratos y convenios de prestación de servicios con empresas transportadoras."
       source_date: null
+      annotation: >
+        Representa el costo diario de disponer de vehículos
+        suministrados por empresas transportadoras mediante
+        acuerdos de colaboración o convenios de prestación
+        de servicios. Incluye la tarifa pactada con el proveedor
+        por la disponibilidad y utilización del vehículo,
+        así como los componentes operativos establecidos
+        contractualmente.
+        Se establece un valor ilustrativo de 750.000 COP por
+        vehículo-día, suponiendo condiciones comerciales
+        intermedias entre la utilización de flota propia y
+        el arrendamiento individual. Su valor definitivo
+        dependerá de la negociación, duración del convenio,
+        disponibilidad y responsabilidades asumidas por cada parte.
 
     carry_all_year: false
-    max_vehicles: 4
+    max_vehicles: null
     lead_time_days: null
+
 
 # ---------------------------------------------------------------- REFERENCIAS LEGALES
 
@@ -213,12 +492,12 @@ legal_references:
   - norm: "Decreto 1079 de 2015 - Decreto Único Reglamentario del Sector Transporte"
     article: "2.2.1.4"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77889"
-    verified: true
+    verified: false # Referencia pendiente de contraste artículo por artículo en esta auditoría.
 
   - norm: "Resolución 20223040045295 de 2022 - Definiciones y disposiciones técnicas vehiculares"
     article: null
     url: "https://www.runt.gov.co/sites/default/files/normas/MinTransporte-Resolucion-2022-N0045295_20220804.pdf"
-    verified: true
+    verified: false # La ficha de homologación por vehículo sigue siendo la fuente de capacidad.
 
   - norm: "Resolución 315 de 2013 - Medidas de seguridad en el transporte público terrestre automotor"
     article: "6"

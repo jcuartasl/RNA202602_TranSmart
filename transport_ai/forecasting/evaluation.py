@@ -55,10 +55,13 @@ def flag_high_season(dates, windows: Optional[Sequence[dict]] = None,
 # ----------------------------------------------------------------- MASE
 def compute_mase_scales(series: pd.DataFrame, origins, m: int = 7,
                         date_col: str = "date", route_col: str = "route_id",
-                        y_col: str = "y", min_obs: Optional[int] = None) -> pd.DataFrame:
-    """Denominador del MASE por (origin_date, route_id) usando SOLO historia <= origen.
+                        y_col: str = "y", min_obs: Optional[int] = None,
+                        reference_end=None, reference_start=None) -> pd.DataFrame:
+    """Denominador del MASE por (origin_date, route_id).
 
-    s = media de |y_t - y_{t-m}| con t <= origen. Dias sin registro (NaN) se omiten.
+    Por defecto usa la historia disponible hasta cada origen. Si `reference_end` se define,
+    todos los origenes usan la misma historia de referencia (p. ej. el train fijo de P1).
+    Dias sin registro (NaN) se omiten.
     s == 0 o menos de `min_obs` diferencias validas  ->  NaN (MASE no definido).
     """
     min_obs = m if min_obs is None else min_obs
@@ -69,6 +72,8 @@ def compute_mase_scales(series: pd.DataFrame, origins, m: int = 7,
     wide = s.set_index([date_col, route_col])[y_col].unstack(route_col)
     wide = wide.reindex(pd.date_range(wide.index.min(), wide.index.max(), freq="D"))
     d = (wide - wide.shift(m)).abs()
+    if reference_start is not None:
+        d = d.loc[pd.Timestamp(reference_start) < d.index]
     csum = d.fillna(0.0).cumsum()
     cnt = d.notna().cumsum()
     scale = (csum / cnt.where(cnt > 0)).where(cnt >= min_obs)
@@ -77,6 +82,12 @@ def compute_mase_scales(series: pd.DataFrame, origins, m: int = 7,
     missing = origins.difference(scale.index)
     if len(missing):
         raise ValueError(f"Origenes fuera del rango de la serie: {list(missing[:3])}")
+    if reference_end is not None:
+        cutoff = pd.Timestamp(reference_end)
+        if cutoff not in scale.index:
+            raise ValueError(f"reference_end fuera del rango de la serie: {cutoff}")
+        fixed = scale.loc[cutoff]
+        scale = pd.DataFrame([fixed] * len(origins), index=origins)
     out = scale.loc[origins].stack(future_stack=True).rename("mase_scale").reset_index()
     out.columns = ["origin_date", "route_id", "mase_scale"]
     return out
@@ -199,16 +210,38 @@ def coverage_by_group(df: pd.DataFrame, by: Sequence[str] = ("model", "bucket"))
     return (df.groupby(list(by))["cov"].agg(coverage_q90="mean", n="size").reset_index())
 
 
+def quantile_calibration_table(eval_df: pd.DataFrame, quantiles=(0.90, 0.95)) -> pd.DataFrame:
+    """Pinball y cobertura por cuantil disponible (`upper_q90`, `upper_q95`, etc.)."""
+    rows = []
+    for tau in quantiles:
+        col = f"upper_q{int(round(100 * tau))}"
+        if col not in eval_df:
+            continue
+        d = eval_df.dropna(subset=["y_true", col])
+        if d.empty:
+            continue
+        d = d.assign(pin=pinball_loss(d["y_true"], d[col], tau),
+                     covered=(d["y_true"] <= d[col]).astype(float))
+        for model, g in d.groupby("model"):
+            rows.append({"model": model, "quantile": tau, "n": len(g),
+                         "pinball": float(g["pin"].mean()),
+                         "coverage": float(g["covered"].mean())})
+    return pd.DataFrame(rows, columns=["model", "quantile", "n", "pinball", "coverage"])
+
+
 # ----------------------------------------------------------------- pipeline
 def evaluate(eval_df: pd.DataFrame, series: pd.DataFrame, m: int = 7, tau: float = 0.90,
-             high_season_windows=None, high_season_recurring=None, enforce_crossing_fix=True):
+             high_season_windows=None, high_season_recurring=None, enforce_crossing_fix=True,
+             mase_reference_end=None, mase_reference_start=None):
     """Pipeline completo. Devuelve dict con frame preparado, metricas, curva y diagnosticos."""
     eval_df = eval_df.copy()
     crossing = quantile_crossing_report(eval_df)
     n_fixed = 0
     if enforce_crossing_fix and eval_df["upper_q90"].notna().any():
         eval_df, n_fixed = fix_quantile_crossing(eval_df)
-    scales = compute_mase_scales(series, eval_df["origin_date"].unique(), m=m)
+    scales = compute_mase_scales(series, eval_df["origin_date"].unique(), m=m,
+                                 reference_end=mase_reference_end,
+                                 reference_start=mase_reference_start)
     df = prepare_eval_frame(eval_df, scales, tau, high_season_windows, high_season_recurring)
     n_ex = assert_same_examples(df)
     return {

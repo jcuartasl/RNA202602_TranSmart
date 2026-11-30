@@ -209,8 +209,8 @@ def fleet_option_analysis(extra_vehicles: int, season_days: int, cfg, days_in_ye
 
     costo = extra * dias_facturados * costo_vehiculo_dia ; dias_facturados = 365 si carry_all_year
     (la flota propia se mantiene todo el anio) y season_days en otro caso. Factible si el
-    tope max_vehicles (si existe) cubre el requerimiento. Recomendacion = la factible mas barata,
-    pero tambien se reporta el plazo de aprovisionamiento. Usa costos de la config.
+    tope max_vehicles (si existe) cubre el requerimiento. Ordena costos; solo recomienda una
+    opción si el escenario está marcado REAL. También reporta el plazo de aprovisionamiento.
     """
     cfg = as_ops_config(cfg)
     cfg.require_fleet_costs()
@@ -225,8 +225,12 @@ def fleet_option_analysis(extra_vehicles: int, season_days: int, cfg, days_in_ye
                          lead_time_days=o.get("lead_time_days")))
     out = pd.DataFrame(rows)
     feas = out[out["feasible"]]
+    out["cost_rank"] = out["total_cost_cop"].rank(method="min").astype(int)
+    out["lowest_cost_assumption"] = False
     out["recommended"] = False
     if len(feas):
-        out.loc[feas["total_cost_cop"].idxmin(), "recommended"] = True
+        out.loc[feas["total_cost_cop"].idxmin(), "lowest_cost_assumption"] = True
+        if cfg.scenario_label == "REAL":
+            out.loc[feas["total_cost_cop"].idxmin(), "recommended"] = True
     out["scenario"] = cfg.scenario_label
     return out

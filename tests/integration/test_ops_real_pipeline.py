@@ -6,15 +6,45 @@ funcionan con los nombres reales de rutas/modelos/columnas, sin depender de torc
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 
 from transport_ai.operations import cli
 from transport_ai.operations.config import load_ops_config
 from transport_ai.operations.real_data import (forecast_to_ops_frame, load_eval_frame, load_series,
                                                select_best_by_validation)
-from transport_ai.operations.service import DEFAULT_OPS_CONFIG, plan_route
+from transport_ai.operations.service import plan_route
 
 ROUTES = ["50001-11001", "11001-50001", "66001-63001", "63001-66001", "15238-15759", "73001-11001"]
 MODELS = {"naive": 0.30, "ridge": 0.15, "mlp": 0.10, "gru": 0.12}   # ruido relativo por modelo
+
+
+def synthetic_ops_config(tmp_path):
+    """Escenario fijo de test; no hereda parámetros de configs/operations.yaml."""
+    raw = {
+        "scenario_label": "ILUSTRATIVO", "default_vehicle_class": "bus",
+        "vehicle_classes": {"bus": {"seats": {"value": 40}}},
+        "occupancy_target": {"value": 0.85}, "physical_occupancy_limit": {"value": 1.0},
+        "hours_operation_day": {"value": 12}, "default_round_trip_cycle_hours": {"value": 4},
+        "hours_effective_per_driver": {"value": 8}, "absenteeism_rate": {"value": 0.05},
+        "absenteeism_on_simultaneous": {"value": True}, "min_service_departures": {"value": 0},
+        "circuits": [
+            {"id": "C01", "outbound": "50001-11001", "return": "11001-50001",
+             "vehicle_class": "bus", "round_trip_cycle_hours": {"value": 8}},
+            {"id": "C02", "outbound": "66001-63001", "return": "63001-66001",
+             "vehicle_class": "bus", "round_trip_cycle_hours": {"value": 3}},
+            {"id": "C03", "outbound": "15238-15759", "return": "15759-15238",
+             "vehicle_class": "bus", "round_trip_cycle_hours": {"value": 2.5}},
+        ],
+        "costs": {"cost_unserved_passenger_cop": {"value": 60000},
+                  "cost_excess_vehicle_day_cop": {"value": 150000}},
+        "fleet_options": {"own": {"cost_per_vehicle_day": {"value": 400000},
+                                    "carry_all_year": True, "max_vehicles": None},
+                          "rental": {"cost_per_vehicle_day": {"value": 900000},
+                                     "carry_all_year": False, "max_vehicles": None}},
+    }
+    path = tmp_path / "synthetic_operations.yaml"
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    return path
 
 
 def make_real_shaped(tmp_path, seed=0):
@@ -65,7 +95,8 @@ def test_cli_full_con_datos_reales_formato(tmp_path):
     sp, fp = make_real_shaped(tmp_path)
     out = tmp_path / "out"
     r = cli.run(cli.build_parser().parse_args(
-        ["--mode", "full", "--series-path", str(sp), "--forecast-path", str(fp), "--allow-illustrative",
+        ["--mode", "full", "--config", str(synthetic_ops_config(tmp_path)),
+         "--series-path", str(sp), "--forecast-path", str(fp), "--allow-illustrative",
          "--no-figures", "--out-dir", str(out)]))
     m = r["manifest"]
     assert m["data_scope"] == "REAL" and m["nn_model"] == "mlp" and m["baseline_model"] == "ridge"
@@ -77,7 +108,8 @@ def test_cli_cuantil_distinto_de_p90_falla_claro(tmp_path):
     sp, fp = make_real_shaped(tmp_path)
     with pytest.raises(SystemExit, match="Cuantil"):
         cli.run(cli.build_parser().parse_args(
-            ["--mode", "full", "--series-path", str(sp), "--forecast-path", str(fp), "--allow-illustrative",
+            ["--mode", "full", "--config", str(synthetic_ops_config(tmp_path)),
+             "--series-path", str(sp), "--forecast-path", str(fp), "--allow-illustrative",
              "--quantile", "0.85", "--no-figures", "--out-dir", str(tmp_path / "o")]))
 
 
@@ -97,7 +129,10 @@ ROUTES_DF = pd.DataFrame({"route_id": ROUTES})
 
 
 def test_plan_route_une_ida_y_regreso_y_responde_a_controles():
-    cfg = load_ops_config(DEFAULT_OPS_CONFIG, allow_illustrative=True)
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as d:
+        cfg = load_ops_config(synthetic_ops_config(Path(d)))
     base = plan_route("50001-11001", "2023-12-31", 0.90, cfg, forecast_fn=fake_forecast, routes=ROUTES_DF)
     assert base["circuit_routes"] == ["50001-11001", "11001-50001"]
     assert len(base["totals"]) == 30 and base["scenario"] == "ILUSTRATIVO"
@@ -113,13 +148,16 @@ def test_plan_route_une_ida_y_regreso_y_responde_a_controles():
 
 
 def test_ruta_sin_regreso_modelado_es_circuito_propio():
-    cfg = load_ops_config(DEFAULT_OPS_CONFIG, allow_illustrative=True)
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as d:
+        cfg = load_ops_config(synthetic_ops_config(Path(d)))
     r = plan_route("73001-11001", "2023-12-31", 0.90, cfg, forecast_fn=fake_forecast, routes=ROUTES_DF)
     assert r["circuit_routes"] == ["73001-11001"] and r["plan"]["return_assumed"].all()
 
 
-def test_ruta_no_modelada_falla():
-    cfg = load_ops_config(DEFAULT_OPS_CONFIG, allow_illustrative=True)
+def test_ruta_no_modelada_falla(tmp_path):
+    cfg = load_ops_config(synthetic_ops_config(tmp_path))
     with pytest.raises(ValueError, match="no modelada"):
         plan_route("00000-00000", "2023-12-31", 0.90, cfg, forecast_fn=fake_forecast, routes=ROUTES_DF)
 
