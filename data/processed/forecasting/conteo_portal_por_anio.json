@@ -1,0 +1,6 @@
+{"fuente": "https://www.datos.gov.co/resource/eh75-8ah6.json, $select=date_extract_y(fecha_despacho), count(*) $group=y",
+ "consultado": "2026-11-28",
+ "filas_por_anio": {"2019": 77, "2020": 14265, "2021": 9959766, "2022": 12018845, "2023": 12306865, "2024": 106498,
+                    "2025": 11667035, "2026": 3129458, "2202": 1, "2222": 1, "6202": 1},
+ "local_filas_por_anio": {"2019": 77, "2020": 14264, "2021": 9959765, "2022": 12014054, "2023": 10657157, "2025": 12984, "2026": 11481},
+ "conclusion": "CSV local truncado: 2023 pierde 13.4 % uniforme en todas las terminales y meses; 2025-2026 casi ausentes. 2021-2022 completos (< 0.1 %). 2024 casi vacío también en la fuente."}

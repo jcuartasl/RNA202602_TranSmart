@@ -1,0 +1,10 @@
+id,hipotesis,efecto_mediano_pct,rutas_en_direccion,resultado
+H1,Viernes y domingo superan a martes/miércoles (viajes de fin de semana),6.8,12/20,no confirmada
+H2,Un festivo (casi siempre lunes de retorno) aumenta la demanda frente al mismo día normal,-20.9,5/20,no confirmada
+H3,La víspera de festivo/puente aumenta la demanda (salida del puente),2.7,12/20,no confirmada
+H4,La Semana Santa aumenta la demanda,15.1,17/20,confirmada
+H5,La temporada de fin de año (15 dic-12 ene) aumenta la demanda,9.6,18/20,confirmada
+H6,Las vacaciones de mitad de año (15 jun-15 jul) aumentan la demanda,0.6,10/20,no confirmada
+H7,Recuperación pospandemia: 2022 supera a 2021-S1 (confinamientos y paro nacional),82.3,20/20,confirmada
+H8,Tendencia: el segundo semestre de 2022 supera al de 2021,29.3,19/20,confirmada
+H9,"Sobredispersión: var(residuo)/media >> 1, Poisson es inadecuada",47.9,20/20,confirmada

@@ -1,0 +1,4 @@
+model,configuraciones,segundos,tiempos_invalidos,params_min,params_max,mejor_val_mase
+gru,12,1599.8023,0,46772,347060,0.9865
+mlp,16,563.4593,0,133748,862132,0.9918
+ridge,8,5.1583,0,26670,40110,1.0585
