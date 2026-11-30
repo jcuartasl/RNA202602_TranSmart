@@ -110,26 +110,35 @@ absenteeism_on_simultaneous:
 # Los identificadores deben coincidir con las rutas de P1.
 
 circuits:
+  # IDs REALES de P1 (DIVIPOLA ORIGEN-DESTINO, dirigidos). Solo se agrupan en un circuito las parejas
+  # ida/regreso que existen entre las 20 rutas modeladas (transport_ai.forecasting.rutas_disponibles()).
+  # Las rutas sin regreso modelado se tratan como circuito propio (return_assumed=True en el plan).
 
-  - id: C01
-    outbound: R01_OUT
-    return: R01_RET
+  - id: C01   # Villavicencio <-> Bogota
+    outbound: "50001-11001"
+    return: "11001-50001"
     vehicle_class: bus
     round_trip_cycle_hours:
-      value: 8.0
+      value: null
       illustrative_value: 8.0
       unit: "horas/vuelta redonda"
       source: "EMPRESARIAL: registros de recorrido, GPS y horarios de despacho."
       source_date: null
       annotation: >
-        PENDIENTE. Requiere validar los tiempos de ida, regreso,
-        espera y alistamiento.
+        PENDIENTE. Valor ilustrativo heredado de la version de simulacion; requiere validar los tiempos
+        de ida, regreso, espera y alistamiento con la empresa.
 
-  - id: C02
-    outbound: R02_OUT
-    return: R02_RET
+  - id: C02   # Pereira <-> Armenia
+    outbound: "66001-63001"
+    return: "63001-66001"
     vehicle_class: bus
-    round_trip_cycle_hours: null
+    round_trip_cycle_hours: null      # usa default_round_trip_cycle_hours (ilustrativo)
+
+  - id: C03   # Duitama <-> Sogamoso
+    outbound: "15238-15759"
+    return: "15759-15238"
+    vehicle_class: bus
+    round_trip_cycle_hours: null      # usa default_round_trip_cycle_hours (ilustrativo)
 
 # ---------------------------------------------------------------- COSTOS
 
