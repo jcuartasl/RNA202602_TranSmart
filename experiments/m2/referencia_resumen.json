@@ -1,0 +1,119 @@
+{
+  "C": 0.1,
+  "configs": 7,
+  "segundos_total": 35.93135400000028,
+  "parametros_entrenables": 4805,
+  "extractor": "mobilenet_v3_large IMAGENET1K_V2 (congelado)",
+  "val": {
+    "exactitud": 0.5446601941747573,
+    "f1_macro": 0.5538392690620653,
+    "precision_safe_driving": 0.7391304347826086,
+    "recall_safe_driving": 0.288135593220339,
+    "f1_safe_driving": 0.4146341463414634,
+    "precision_turning": 0.6782608695652174,
+    "recall_turning": 0.8210526315789474,
+    "f1_turning": 0.7428571428571429,
+    "precision_texting_phone": 0.8617886178861789,
+    "recall_texting_phone": 0.47533632286995514,
+    "f1_texting_phone": 0.6127167630057804,
+    "precision_talking_phone": 0.6809815950920245,
+    "recall_talking_phone": 0.5260663507109005,
+    "f1_talking_phone": 0.5935828877005348,
+    "precision_other_activities": 0.2843601895734597,
+    "recall_other_activities": 0.7058823529411765,
+    "f1_other_activities": 0.40540540540540543,
+    "matriz_confusion": [
+      [
+        68,
+        20,
+        7,
+        13,
+        128
+      ],
+      [
+        2,
+        156,
+        2,
+        7,
+        23
+      ],
+      [
+        8,
+        16,
+        106,
+        7,
+        86
+      ],
+      [
+        4,
+        30,
+        1,
+        111,
+        65
+      ],
+      [
+        10,
+        8,
+        7,
+        25,
+        120
+      ]
+    ]
+  },
+  "test": {
+    "exactitud": 0.5955598455598455,
+    "f1_macro": 0.5912468437642525,
+    "precision_safe_driving": 0.7553191489361702,
+    "recall_safe_driving": 0.5819672131147541,
+    "f1_safe_driving": 0.6574074074074074,
+    "precision_turning": 0.7661691542288557,
+    "recall_turning": 0.8105263157894737,
+    "f1_turning": 0.7877237851662404,
+    "precision_texting_phone": 0.6995515695067265,
+    "recall_texting_phone": 0.6995515695067265,
+    "f1_texting_phone": 0.6995515695067265,
+    "precision_talking_phone": 0.8548387096774194,
+    "recall_talking_phone": 0.2523809523809524,
+    "f1_talking_phone": 0.3897058823529412,
+    "precision_other_activities": 0.30939226519337015,
+    "recall_other_activities": 0.6627218934911243,
+    "f1_other_activities": 0.4218455743879473,
+    "matriz_confusion": [
+      [
+        142,
+        15,
+        34,
+        1,
+        52
+      ],
+      [
+        10,
+        154,
+        1,
+        2,
+        23
+      ],
+      [
+        9,
+        6,
+        156,
+        2,
+        50
+      ],
+      [
+        4,
+        3,
+        25,
+        53,
+        125
+      ],
+      [
+        23,
+        23,
+        7,
+        4,
+        112
+      ]
+    ]
+  }
+}

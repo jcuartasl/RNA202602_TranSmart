@@ -1,0 +1,13 @@
+# Módulo M2 (visión, P3). Probado con Python 3.11.9 en Windows con GPU NVIDIA (CUDA 11.8).
+# Con GPU:  pip install -r transport_ai/vision/requirements.txt
+# Solo CPU (por ejemplo, la app): basta torch==2.7.1 y torchvision==0.22.1 desde PyPI, sin el índice de abajo.
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.7.1+cu118
+torchvision==0.22.1+cu118
+numpy==2.4.6
+pandas==3.1.1
+pillow==13.0.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+PyYAML==6.0.4
+pytest==9.2.0

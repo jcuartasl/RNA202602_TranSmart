@@ -1,0 +1,114 @@
+[busqueda cnn] config 1/8: {"aumento": true, "canales": [32, 64, 128, 256], "dropout": 0.4, "lote": 64, "lr": 0.0005, "resolucion": 128, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.3514 | pérdida val 1.5631 | F1 val 0.3614
+  [cnn s=42] época 2 (completa) pérdida train 0.7482 | pérdida val 1.9449 | F1 val 0.2391
+  [cnn s=42] época 3 (completa) pérdida train 0.5126 | pérdida val 3.0111 | F1 val 0.2904
+  [cnn s=42] época 4 (completa) pérdida train 0.3841 | pérdida val 1.4242 | F1 val 0.3547
+  [cnn s=42] época 5 (completa) pérdida train 0.3094 | pérdida val 2.9918 | F1 val 0.2222
+[busqueda cnn] -> F1 val 0.3614 en 118 s
+[busqueda cnn] config 2/8: {"aumento": true, "canales": [16, 32, 64, 128], "dropout": 0.2, "lote": 64, "lr": 0.0005, "resolucion": 128, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.3883 | pérdida val 1.6704 | F1 val 0.2801
+  [cnn s=42] época 2 (completa) pérdida train 0.8960 | pérdida val 1.3002 | F1 val 0.4032
+  [cnn s=42] época 3 (completa) pérdida train 0.6319 | pérdida val 2.3555 | F1 val 0.2247
+  [cnn s=42] época 4 (completa) pérdida train 0.4825 | pérdida val 1.1679 | F1 val 0.4261
+  [cnn s=42] época 5 (completa) pérdida train 0.3676 | pérdida val 2.8237 | F1 val 0.1354
+  [cnn s=42] época 6 (completa) pérdida train 0.3344 | pérdida val 1.4348 | F1 val 0.5018
+  [cnn s=42] época 7 (completa) pérdida train 0.2829 | pérdida val 1.6437 | F1 val 0.4477
+  [cnn s=42] época 8 (completa) pérdida train 0.2546 | pérdida val 0.9701 | F1 val 0.5580
+  [cnn s=42] época 9 (completa) pérdida train 0.2264 | pérdida val 1.1266 | F1 val 0.6007
+  [cnn s=42] época 10 (completa) pérdida train 0.1996 | pérdida val 1.4467 | F1 val 0.5047
+  [cnn s=42] época 11 (completa) pérdida train 0.1766 | pérdida val 0.9363 | F1 val 0.6107
+  [cnn s=42] época 12 (completa) pérdida train 0.1753 | pérdida val 0.9918 | F1 val 0.6384
+  [cnn s=42] época 13 (completa) pérdida train 0.1605 | pérdida val 2.8655 | F1 val 0.3138
+  [cnn s=42] época 14 (completa) pérdida train 0.1525 | pérdida val 2.5086 | F1 val 0.2823
+  [cnn s=42] época 15 (completa) pérdida train 0.1447 | pérdida val 1.3731 | F1 val 0.6335
+  [cnn s=42] época 16 (completa) pérdida train 0.1356 | pérdida val 4.6454 | F1 val 0.3601
+[busqueda cnn] -> F1 val 0.6384 en 215 s
+[busqueda cnn] config 3/8: {"aumento": true, "canales": [32, 64, 128, 128], "dropout": 0.4, "lote": 64, "lr": 0.002, "resolucion": 128, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.4836 | pérdida val 1.9440 | F1 val 0.1041
+  [cnn s=42] época 2 (completa) pérdida train 1.1209 | pérdida val 2.2630 | F1 val 0.1693
+  [cnn s=42] época 3 (completa) pérdida train 0.8128 | pérdida val 1.1569 | F1 val 0.5927
+  [cnn s=42] época 4 (completa) pérdida train 0.5737 | pérdida val 2.5556 | F1 val 0.3185
+  [cnn s=42] época 5 (completa) pérdida train 0.4614 | pérdida val 6.6347 | F1 val 0.2043
+  [cnn s=42] época 6 (completa) pérdida train 0.4020 | pérdida val 2.3135 | F1 val 0.3318
+  [cnn s=42] época 7 (completa) pérdida train 0.3350 | pérdida val 1.4781 | F1 val 0.5648
+[busqueda cnn] -> F1 val 0.5927 en 153 s
+[busqueda cnn] config 4/8: {"aumento": true, "canales": [32, 64, 128, 256], "dropout": 0.4, "lote": 64, "lr": 0.0005, "resolucion": 160, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.3727 | pérdida val 1.4403 | F1 val 0.3327
+  [cnn s=42] época 2 (completa) pérdida train 0.8303 | pérdida val 4.3484 | F1 val 0.1751
+  [cnn s=42] época 3 (completa) pérdida train 0.6077 | pérdida val 1.6465 | F1 val 0.4014
+  [cnn s=42] época 4 (completa) pérdida train 0.4674 | pérdida val 1.1649 | F1 val 0.4931
+  [cnn s=42] época 5 (completa) pérdida train 0.3682 | pérdida val 3.1094 | F1 val 0.2035
+  [cnn s=42] época 6 (completa) pérdida train 0.3261 | pérdida val 1.1720 | F1 val 0.5201
+  [cnn s=42] época 7 (completa) pérdida train 0.2717 | pérdida val 3.0059 | F1 val 0.3935
+  [cnn s=42] época 8 (completa) pérdida train 0.2469 | pérdida val 1.4386 | F1 val 0.4436
+  [cnn s=42] época 9 (completa) pérdida train 0.2230 | pérdida val 3.2455 | F1 val 0.2168
+  [cnn s=42] época 10 (completa) pérdida train 0.2125 | pérdida val 2.1032 | F1 val 0.4223
+[busqueda cnn] -> F1 val 0.5201 en 353 s
+[busqueda cnn] config 5/8: {"aumento": true, "canales": [16, 32, 64, 128], "dropout": 0.2, "lote": 64, "lr": 0.002, "resolucion": 160, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.5063 | pérdida val 1.8797 | F1 val 0.2436
+  [cnn s=42] época 2 (completa) pérdida train 1.1565 | pérdida val 2.6473 | F1 val 0.2429
+  [cnn s=42] época 3 (completa) pérdida train 0.8035 | pérdida val 2.6886 | F1 val 0.2275
+  [cnn s=42] época 4 (completa) pérdida train 0.5909 | pérdida val 1.3662 | F1 val 0.4282
+  [cnn s=42] época 5 (completa) pérdida train 0.4783 | pérdida val 2.3931 | F1 val 0.2719
+  [cnn s=42] época 6 (completa) pérdida train 0.4203 | pérdida val 1.3620 | F1 val 0.4527
+  [cnn s=42] época 7 (completa) pérdida train 0.3642 | pérdida val 2.2081 | F1 val 0.4267
+  [cnn s=42] época 8 (completa) pérdida train 0.3051 | pérdida val 1.2492 | F1 val 0.5583
+  [cnn s=42] época 9 (completa) pérdida train 0.2798 | pérdida val 1.8683 | F1 val 0.4806
+  [cnn s=42] época 10 (completa) pérdida train 0.2555 | pérdida val 0.8874 | F1 val 0.6682
+  [cnn s=42] época 11 (completa) pérdida train 0.2192 | pérdida val 1.3817 | F1 val 0.5616
+  [cnn s=42] época 12 (completa) pérdida train 0.1972 | pérdida val 1.1650 | F1 val 0.6454
+  [cnn s=42] época 13 (completa) pérdida train 0.1976 | pérdida val 2.0145 | F1 val 0.4635
+  [cnn s=42] época 14 (completa) pérdida train 0.1732 | pérdida val 1.2313 | F1 val 0.6702
+  [cnn s=42] época 15 (completa) pérdida train 0.1645 | pérdida val 1.5363 | F1 val 0.6037
+  [cnn s=42] época 16 (completa) pérdida train 0.1675 | pérdida val 2.4001 | F1 val 0.4896
+  [cnn s=42] época 17 (completa) pérdida train 0.1476 | pérdida val 1.4859 | F1 val 0.7031
+  [cnn s=42] época 18 (completa) pérdida train 0.1378 | pérdida val 2.0278 | F1 val 0.5213
+  [cnn s=42] época 19 (completa) pérdida train 0.1230 | pérdida val 1.1498 | F1 val 0.6617
+  [cnn s=42] época 20 (completa) pérdida train 0.1309 | pérdida val 2.0179 | F1 val 0.5577
+  [cnn s=42] época 21 (completa) pérdida train 0.1138 | pérdida val 1.9732 | F1 val 0.5592
+[busqueda cnn] -> F1 val 0.7031 en 394 s
+[busqueda cnn] config 6/8: {"aumento": true, "canales": [32, 64, 128, 128], "dropout": 0.2, "lote": 64, "lr": 0.001, "resolucion": 160, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.4692 | pérdida val 1.7581 | F1 val 0.1431
+  [cnn s=42] época 2 (completa) pérdida train 1.1109 | pérdida val 2.1481 | F1 val 0.2648
+  [cnn s=42] época 3 (completa) pérdida train 0.7725 | pérdida val 2.2420 | F1 val 0.4041
+  [cnn s=42] época 4 (completa) pérdida train 0.5628 | pérdida val 1.4793 | F1 val 0.4741
+  [cnn s=42] época 5 (completa) pérdida train 0.4655 | pérdida val 1.1551 | F1 val 0.5233
+  [cnn s=42] época 6 (completa) pérdida train 0.3947 | pérdida val 1.2024 | F1 val 0.5705
+  [cnn s=42] época 7 (completa) pérdida train 0.3221 | pérdida val 4.0217 | F1 val 0.2149
+  [cnn s=42] época 8 (completa) pérdida train 0.2953 | pérdida val 0.8628 | F1 val 0.6108
+  [cnn s=42] época 9 (completa) pérdida train 0.2570 | pérdida val 1.3101 | F1 val 0.5698
+  [cnn s=42] época 10 (completa) pérdida train 0.2321 | pérdida val 2.6711 | F1 val 0.2577
+  [cnn s=42] época 11 (completa) pérdida train 0.2017 | pérdida val 1.9530 | F1 val 0.4806
+  [cnn s=42] época 12 (completa) pérdida train 0.1872 | pérdida val 1.1210 | F1 val 0.6538
+  [cnn s=42] época 13 (completa) pérdida train 0.1859 | pérdida val 0.8742 | F1 val 0.5943
+  [cnn s=42] época 14 (completa) pérdida train 0.1589 | pérdida val 2.1703 | F1 val 0.5059
+  [cnn s=42] época 15 (completa) pérdida train 0.1439 | pérdida val 1.9624 | F1 val 0.4686
+  [cnn s=42] época 16 (completa) pérdida train 0.1505 | pérdida val 2.0735 | F1 val 0.4723
+[busqueda cnn] -> F1 val 0.6538 en 528 s
+[busqueda cnn] config 7/8: {"aumento": true, "canales": [16, 32, 64, 128], "dropout": 0.2, "lote": 64, "lr": 0.0005, "resolucion": 160, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.4306 | pérdida val 1.4249 | F1 val 0.3803
+  [cnn s=42] época 2 (completa) pérdida train 0.9928 | pérdida val 1.5438 | F1 val 0.4462
+  [cnn s=42] época 3 (completa) pérdida train 0.7224 | pérdida val 1.1707 | F1 val 0.5757
+  [cnn s=42] época 4 (completa) pérdida train 0.5439 | pérdida val 1.0502 | F1 val 0.5437
+  [cnn s=42] época 5 (completa) pérdida train 0.4476 | pérdida val 1.3501 | F1 val 0.4121
+  [cnn s=42] época 6 (completa) pérdida train 0.3760 | pérdida val 1.8874 | F1 val 0.3728
+  [cnn s=42] época 7 (completa) pérdida train 0.3396 | pérdida val 3.7327 | F1 val 0.2379
+[busqueda cnn] -> F1 val 0.5757 en 132 s
+[busqueda cnn] config 8/8: {"aumento": true, "canales": [32, 64, 128, 256], "dropout": 0.2, "lote": 64, "lr": 0.001, "resolucion": 160, "weight_decay": 0.0001}
+  [cnn s=42] época 1 (completa) pérdida train 1.4047 | pérdida val 1.9466 | F1 val 0.2698
+  [cnn s=42] época 2 (completa) pérdida train 0.8639 | pérdida val 2.9958 | F1 val 0.2395
+  [cnn s=42] época 3 (completa) pérdida train 0.6175 | pérdida val 1.3283 | F1 val 0.4671
+  [cnn s=42] época 4 (completa) pérdida train 0.4543 | pérdida val 1.4963 | F1 val 0.3700
+  [cnn s=42] época 5 (completa) pérdida train 0.3797 | pérdida val 1.9533 | F1 val 0.3439
+  [cnn s=42] época 6 (completa) pérdida train 0.3340 | pérdida val 1.3577 | F1 val 0.5248
+  [cnn s=42] época 7 (completa) pérdida train 0.2607 | pérdida val 2.0934 | F1 val 0.4208
+  [cnn s=42] época 8 (completa) pérdida train 0.2472 | pérdida val 2.9656 | F1 val 0.4013
+  [cnn s=42] época 9 (completa) pérdida train 0.2311 | pérdida val 1.4731 | F1 val 0.4668
+  [cnn s=42] época 10 (completa) pérdida train 0.1983 | pérdida val 0.8017 | F1 val 0.6538
+  [cnn s=42] época 11 (completa) pérdida train 0.1909 | pérdida val 1.8499 | F1 val 0.5337
+  [cnn s=42] época 12 (completa) pérdida train 0.1681 | pérdida val 1.2909 | F1 val 0.6593
+  [cnn s=42] época 13 (completa) pérdida train 0.1579 | pérdida val 1.1463 | F1 val 0.5656
+  [cnn s=42] época 14 (completa) pérdida train 0.1423 | pérdida val 1.4794 | F1 val 0.4907
+  [cnn s=42] época 15 (completa) pérdida train 0.1427 | pérdida val 0.9080 | F1 val 0.6250
+  [cnn s=42] época 16 (completa) pérdida train 0.1340 | pérdida val 2.6873 | F1 val 0.5041
+[busqueda cnn] -> F1 val 0.6593 en 566 s

@@ -1,0 +1,332 @@
+[semillas ajuste] semilla 42 (1/30)
+  [ajuste s=42] época 1 (cabeza) pérdida train 0.9866 | pérdida val 1.3572 | F1 val 0.3270
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.5814 | pérdida val 1.1385 | F1 val 0.5208
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.3466 | pérdida val 0.8479 | F1 val 0.7028
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1040 | pérdida val 0.4498 | F1 val 0.8114
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.0760 | pérdida val 0.7599 | F1 val 0.7011
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0521 | pérdida val 0.6725 | F1 val 0.7982
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0643 | pérdida val 1.3689 | F1 val 0.6853
+[semillas ajuste] semilla 42: F1 val 0.8114 | F1 test 0.8217 | 157 s
+[semillas ajuste] semilla 43 (2/30)
+  [ajuste s=43] época 1 (cabeza) pérdida train 0.9811 | pérdida val 1.3889 | F1 val 0.4679
+  [ajuste s=43] época 2 (cabeza) pérdida train 0.5796 | pérdida val 1.3810 | F1 val 0.4247
+  [ajuste s=43] época 3 (ajuste) pérdida train 0.3262 | pérdida val 0.5084 | F1 val 0.7929
+  [ajuste s=43] época 4 (ajuste) pérdida train 0.1123 | pérdida val 0.7157 | F1 val 0.7251
+  [ajuste s=43] época 5 (ajuste) pérdida train 0.0674 | pérdida val 0.5912 | F1 val 0.7858
+  [ajuste s=43] época 6 (ajuste) pérdida train 0.0513 | pérdida val 0.4214 | F1 val 0.8328
+  [ajuste s=43] época 7 (ajuste) pérdida train 0.0441 | pérdida val 0.8013 | F1 val 0.7419
+  [ajuste s=43] época 8 (ajuste) pérdida train 0.0473 | pérdida val 0.4428 | F1 val 0.8443
+  [ajuste s=43] época 9 (ajuste) pérdida train 0.0278 | pérdida val 0.8147 | F1 val 0.7639
+  [ajuste s=43] época 10 (ajuste) pérdida train 0.0421 | pérdida val 0.6841 | F1 val 0.7996
+  [ajuste s=43] época 11 (ajuste) pérdida train 0.0350 | pérdida val 0.4631 | F1 val 0.8438
+[semillas ajuste] semilla 43: F1 val 0.8443 | F1 test 0.8065 | 254 s
+[semillas ajuste] semilla 44 (3/30)
+  [ajuste s=44] época 1 (cabeza) pérdida train 0.9760 | pérdida val 1.2643 | F1 val 0.4734
+  [ajuste s=44] época 2 (cabeza) pérdida train 0.5708 | pérdida val 1.2622 | F1 val 0.4806
+  [ajuste s=44] época 3 (ajuste) pérdida train 0.3378 | pérdida val 0.6560 | F1 val 0.7489
+  [ajuste s=44] época 4 (ajuste) pérdida train 0.1202 | pérdida val 0.7938 | F1 val 0.6994
+  [ajuste s=44] época 5 (ajuste) pérdida train 0.0652 | pérdida val 0.9130 | F1 val 0.7213
+  [ajuste s=44] época 6 (ajuste) pérdida train 0.0606 | pérdida val 0.5648 | F1 val 0.7865
+  [ajuste s=44] época 7 (ajuste) pérdida train 0.0528 | pérdida val 0.4464 | F1 val 0.8337
+  [ajuste s=44] época 8 (ajuste) pérdida train 0.0393 | pérdida val 0.6673 | F1 val 0.7944
+  [ajuste s=44] época 9 (ajuste) pérdida train 0.0269 | pérdida val 0.5831 | F1 val 0.7891
+  [ajuste s=44] época 10 (ajuste) pérdida train 0.0410 | pérdida val 0.7462 | F1 val 0.7702
+[semillas ajuste] semilla 44: F1 val 0.8337 | F1 test 0.8592 | 232 s
+[semillas ajuste] semilla 45 (4/30)
+  [ajuste s=45] época 1 (cabeza) pérdida train 0.9569 | pérdida val 1.1871 | F1 val 0.5290
+  [ajuste s=45] época 2 (cabeza) pérdida train 0.5854 | pérdida val 1.3134 | F1 val 0.4442
+  [ajuste s=45] época 3 (ajuste) pérdida train 0.3262 | pérdida val 0.6643 | F1 val 0.7554
+  [ajuste s=45] época 4 (ajuste) pérdida train 0.1145 | pérdida val 0.6428 | F1 val 0.7580
+  [ajuste s=45] época 5 (ajuste) pérdida train 0.0748 | pérdida val 0.6174 | F1 val 0.7825
+  [ajuste s=45] época 6 (ajuste) pérdida train 0.0578 | pérdida val 0.5011 | F1 val 0.7843
+  [ajuste s=45] época 7 (ajuste) pérdida train 0.0458 | pérdida val 0.6346 | F1 val 0.7704
+  [ajuste s=45] época 8 (ajuste) pérdida train 0.0482 | pérdida val 0.8458 | F1 val 0.7628
+  [ajuste s=45] época 9 (ajuste) pérdida train 0.0394 | pérdida val 0.5679 | F1 val 0.8012
+  [ajuste s=45] época 10 (ajuste) pérdida train 0.0283 | pérdida val 0.7807 | F1 val 0.7536
+  [ajuste s=45] época 11 (ajuste) pérdida train 0.0203 | pérdida val 0.6780 | F1 val 0.7665
+  [ajuste s=45] época 12 (ajuste) pérdida train 0.0162 | pérdida val 0.4687 | F1 val 0.8411
+[semillas ajuste] semilla 45: F1 val 0.8411 | F1 test 0.8249 | 284 s
+[semillas ajuste] semilla 46 (5/30)
+  [ajuste s=46] época 1 (cabeza) pérdida train 0.9886 | pérdida val 1.2138 | F1 val 0.5100
+  [ajuste s=46] época 2 (cabeza) pérdida train 0.5767 | pérdida val 1.1238 | F1 val 0.5640
+  [ajuste s=46] época 3 (ajuste) pérdida train 0.3310 | pérdida val 1.0259 | F1 val 0.7049
+  [ajuste s=46] época 4 (ajuste) pérdida train 0.1092 | pérdida val 0.6368 | F1 val 0.7373
+  [ajuste s=46] época 5 (ajuste) pérdida train 0.0746 | pérdida val 1.7941 | F1 val 0.5167
+  [ajuste s=46] época 6 (ajuste) pérdida train 0.0618 | pérdida val 0.9387 | F1 val 0.6839
+  [ajuste s=46] época 7 (ajuste) pérdida train 0.0438 | pérdida val 0.8241 | F1 val 0.7220
+[semillas ajuste] semilla 46: F1 val 0.7373 | F1 test 0.7859 | 158 s
+[semillas ajuste] semilla 47 (6/30)
+  [ajuste s=47] época 1 (cabeza) pérdida train 1.0103 | pérdida val 1.0846 | F1 val 0.5757
+  [ajuste s=47] época 2 (cabeza) pérdida train 0.5764 | pérdida val 1.3571 | F1 val 0.4358
+  [ajuste s=47] época 3 (ajuste) pérdida train 0.3540 | pérdida val 0.5692 | F1 val 0.7969
+  [ajuste s=47] época 4 (ajuste) pérdida train 0.1185 | pérdida val 0.5728 | F1 val 0.7688
+  [ajuste s=47] época 5 (ajuste) pérdida train 0.0745 | pérdida val 0.6362 | F1 val 0.7718
+  [ajuste s=47] época 6 (ajuste) pérdida train 0.0712 | pérdida val 0.7664 | F1 val 0.7310
+[semillas ajuste] semilla 47: F1 val 0.7969 | F1 test 0.7765 | 130 s
+[semillas ajuste] semilla 48 (7/30)
+  [ajuste s=48] época 1 (cabeza) pérdida train 0.9386 | pérdida val 1.5289 | F1 val 0.4258
+  [ajuste s=48] época 2 (cabeza) pérdida train 0.5835 | pérdida val 1.0334 | F1 val 0.5764
+  [ajuste s=48] época 3 (ajuste) pérdida train 0.3281 | pérdida val 1.0101 | F1 val 0.6562
+  [ajuste s=48] época 4 (ajuste) pérdida train 0.1160 | pérdida val 0.7891 | F1 val 0.7174
+  [ajuste s=48] época 5 (ajuste) pérdida train 0.0685 | pérdida val 0.6384 | F1 val 0.7690
+  [ajuste s=48] época 6 (ajuste) pérdida train 0.0625 | pérdida val 0.5409 | F1 val 0.7985
+  [ajuste s=48] época 7 (ajuste) pérdida train 0.0594 | pérdida val 0.5267 | F1 val 0.7938
+  [ajuste s=48] época 8 (ajuste) pérdida train 0.0358 | pérdida val 0.5855 | F1 val 0.7845
+  [ajuste s=48] época 9 (ajuste) pérdida train 0.0286 | pérdida val 0.8521 | F1 val 0.7135
+[semillas ajuste] semilla 48: F1 val 0.7985 | F1 test 0.8051 | 204 s
+[semillas ajuste] semilla 49 (8/30)
+  [ajuste s=49] época 1 (cabeza) pérdida train 0.9998 | pérdida val 1.3198 | F1 val 0.4787
+  [ajuste s=49] época 2 (cabeza) pérdida train 0.5682 | pérdida val 1.0893 | F1 val 0.6031
+  [ajuste s=49] época 3 (ajuste) pérdida train 0.3397 | pérdida val 0.8401 | F1 val 0.6974
+  [ajuste s=49] época 4 (ajuste) pérdida train 0.1175 | pérdida val 0.9587 | F1 val 0.6531
+  [ajuste s=49] época 5 (ajuste) pérdida train 0.0769 | pérdida val 0.6463 | F1 val 0.7914
+  [ajuste s=49] época 6 (ajuste) pérdida train 0.0663 | pérdida val 0.6326 | F1 val 0.7895
+  [ajuste s=49] época 7 (ajuste) pérdida train 0.0490 | pérdida val 0.6297 | F1 val 0.7619
+  [ajuste s=49] época 8 (ajuste) pérdida train 0.0316 | pérdida val 1.2311 | F1 val 0.6707
+[semillas ajuste] semilla 49: F1 val 0.7914 | F1 test 0.8054 | 179 s
+[semillas ajuste] semilla 50 (9/30)
+  [ajuste s=50] época 1 (cabeza) pérdida train 0.9723 | pérdida val 1.1797 | F1 val 0.5366
+  [ajuste s=50] época 2 (cabeza) pérdida train 0.5902 | pérdida val 1.2259 | F1 val 0.4527
+  [ajuste s=50] época 3 (ajuste) pérdida train 0.3245 | pérdida val 0.6229 | F1 val 0.7455
+  [ajuste s=50] época 4 (ajuste) pérdida train 0.1164 | pérdida val 0.8549 | F1 val 0.7174
+  [ajuste s=50] época 5 (ajuste) pérdida train 0.0675 | pérdida val 0.7919 | F1 val 0.7205
+  [ajuste s=50] época 6 (ajuste) pérdida train 0.0567 | pérdida val 0.5751 | F1 val 0.8111
+  [ajuste s=50] época 7 (ajuste) pérdida train 0.0532 | pérdida val 0.5763 | F1 val 0.8128
+  [ajuste s=50] época 8 (ajuste) pérdida train 0.0462 | pérdida val 0.9584 | F1 val 0.7384
+  [ajuste s=50] época 9 (ajuste) pérdida train 0.0351 | pérdida val 0.4659 | F1 val 0.8037
+  [ajuste s=50] época 10 (ajuste) pérdida train 0.0370 | pérdida val 0.7703 | F1 val 0.7790
+[semillas ajuste] semilla 50: F1 val 0.8128 | F1 test 0.8254 | 231 s
+[semillas ajuste] semilla 51 (10/30)
+  [ajuste s=51] época 1 (cabeza) pérdida train 0.9867 | pérdida val 1.2853 | F1 val 0.5285
+  [ajuste s=51] época 2 (cabeza) pérdida train 0.5683 | pérdida val 1.2874 | F1 val 0.4921
+  [ajuste s=51] época 3 (ajuste) pérdida train 0.3355 | pérdida val 0.4328 | F1 val 0.8146
+  [ajuste s=51] época 4 (ajuste) pérdida train 0.1097 | pérdida val 0.5653 | F1 val 0.7884
+  [ajuste s=51] época 5 (ajuste) pérdida train 0.0671 | pérdida val 0.5864 | F1 val 0.7907
+  [ajuste s=51] época 6 (ajuste) pérdida train 0.0558 | pérdida val 1.1562 | F1 val 0.5954
+[semillas ajuste] semilla 51: F1 val 0.8146 | F1 test 0.6539 | 130 s
+[semillas ajuste] semilla 52 (11/30)
+  [ajuste s=52] época 1 (cabeza) pérdida train 0.9842 | pérdida val 1.1452 | F1 val 0.5457
+  [ajuste s=52] época 2 (cabeza) pérdida train 0.5586 | pérdida val 1.0030 | F1 val 0.5926
+  [ajuste s=52] época 3 (ajuste) pérdida train 0.3282 | pérdida val 0.7733 | F1 val 0.7225
+  [ajuste s=52] época 4 (ajuste) pérdida train 0.1160 | pérdida val 1.2207 | F1 val 0.6900
+  [ajuste s=52] época 5 (ajuste) pérdida train 0.0726 | pérdida val 0.5569 | F1 val 0.7925
+  [ajuste s=52] época 6 (ajuste) pérdida train 0.0625 | pérdida val 0.7324 | F1 val 0.7855
+  [ajuste s=52] época 7 (ajuste) pérdida train 0.0427 | pérdida val 0.7899 | F1 val 0.7550
+  [ajuste s=52] época 8 (ajuste) pérdida train 0.0446 | pérdida val 0.4641 | F1 val 0.8138
+  [ajuste s=52] época 9 (ajuste) pérdida train 0.0307 | pérdida val 0.4744 | F1 val 0.8324
+  [ajuste s=52] época 10 (ajuste) pérdida train 0.0355 | pérdida val 0.7392 | F1 val 0.7565
+  [ajuste s=52] época 11 (ajuste) pérdida train 0.0281 | pérdida val 0.6187 | F1 val 0.8171
+  [ajuste s=52] época 12 (ajuste) pérdida train 0.0289 | pérdida val 0.5524 | F1 val 0.8346
+[semillas ajuste] semilla 52: F1 val 0.8346 | F1 test 0.7751 | 279 s
+[semillas ajuste] semilla 53 (12/30)
+  [ajuste s=53] época 1 (cabeza) pérdida train 0.9507 | pérdida val 1.3258 | F1 val 0.4698
+  [ajuste s=53] época 2 (cabeza) pérdida train 0.5671 | pérdida val 1.4844 | F1 val 0.4140
+  [ajuste s=53] época 3 (ajuste) pérdida train 0.3238 | pérdida val 0.7212 | F1 val 0.7242
+  [ajuste s=53] época 4 (ajuste) pérdida train 0.1067 | pérdida val 0.9241 | F1 val 0.6926
+  [ajuste s=53] época 5 (ajuste) pérdida train 0.0739 | pérdida val 0.6060 | F1 val 0.7810
+  [ajuste s=53] época 6 (ajuste) pérdida train 0.0508 | pérdida val 0.6213 | F1 val 0.7642
+  [ajuste s=53] época 7 (ajuste) pérdida train 0.0568 | pérdida val 0.7377 | F1 val 0.7600
+  [ajuste s=53] época 8 (ajuste) pérdida train 0.0417 | pérdida val 1.4525 | F1 val 0.6545
+[semillas ajuste] semilla 53: F1 val 0.7810 | F1 test 0.7645 | 180 s
+[semillas ajuste] semilla 54 (13/30)
+  [ajuste s=54] época 1 (cabeza) pérdida train 0.9825 | pérdida val 1.1050 | F1 val 0.6227
+  [ajuste s=54] época 2 (cabeza) pérdida train 0.5653 | pérdida val 1.2047 | F1 val 0.5180
+  [ajuste s=54] época 3 (ajuste) pérdida train 0.3355 | pérdida val 0.8992 | F1 val 0.7120
+  [ajuste s=54] época 4 (ajuste) pérdida train 0.1072 | pérdida val 1.8742 | F1 val 0.5415
+  [ajuste s=54] época 5 (ajuste) pérdida train 0.0785 | pérdida val 0.8206 | F1 val 0.7256
+  [ajuste s=54] época 6 (ajuste) pérdida train 0.0523 | pérdida val 0.4445 | F1 val 0.8328
+  [ajuste s=54] época 7 (ajuste) pérdida train 0.0453 | pérdida val 0.9364 | F1 val 0.7222
+  [ajuste s=54] época 8 (ajuste) pérdida train 0.0446 | pérdida val 0.5664 | F1 val 0.7806
+  [ajuste s=54] época 9 (ajuste) pérdida train 0.0297 | pérdida val 0.6687 | F1 val 0.7840
+[semillas ajuste] semilla 54: F1 val 0.8328 | F1 test 0.8229 | 204 s
+[semillas ajuste] semilla 55 (14/30)
+  [ajuste s=55] época 1 (cabeza) pérdida train 0.9868 | pérdida val 1.1914 | F1 val 0.5691
+  [ajuste s=55] época 2 (cabeza) pérdida train 0.5619 | pérdida val 1.1010 | F1 val 0.5392
+  [ajuste s=55] época 3 (ajuste) pérdida train 0.3256 | pérdida val 0.6170 | F1 val 0.7523
+  [ajuste s=55] época 4 (ajuste) pérdida train 0.1103 | pérdida val 0.5328 | F1 val 0.7818
+  [ajuste s=55] época 5 (ajuste) pérdida train 0.0781 | pérdida val 0.6557 | F1 val 0.7472
+  [ajuste s=55] época 6 (ajuste) pérdida train 0.0617 | pérdida val 0.6380 | F1 val 0.7620
+  [ajuste s=55] época 7 (ajuste) pérdida train 0.0472 | pérdida val 1.3703 | F1 val 0.6788
+[semillas ajuste] semilla 55: F1 val 0.7818 | F1 test 0.7801 | 154 s
+[semillas ajuste] semilla 56 (15/30)
+  [ajuste s=56] época 1 (cabeza) pérdida train 0.9774 | pérdida val 1.0889 | F1 val 0.6146
+  [ajuste s=56] época 2 (cabeza) pérdida train 0.5815 | pérdida val 1.3035 | F1 val 0.4475
+  [ajuste s=56] época 3 (ajuste) pérdida train 0.3122 | pérdida val 0.9219 | F1 val 0.7295
+  [ajuste s=56] época 4 (ajuste) pérdida train 0.1126 | pérdida val 0.5917 | F1 val 0.7960
+  [ajuste s=56] época 5 (ajuste) pérdida train 0.0796 | pérdida val 0.5362 | F1 val 0.8010
+  [ajuste s=56] época 6 (ajuste) pérdida train 0.0610 | pérdida val 0.3356 | F1 val 0.8705
+  [ajuste s=56] época 7 (ajuste) pérdida train 0.0391 | pérdida val 0.3373 | F1 val 0.8600
+  [ajuste s=56] época 8 (ajuste) pérdida train 0.0307 | pérdida val 0.3656 | F1 val 0.8754
+  [ajuste s=56] época 9 (ajuste) pérdida train 0.0474 | pérdida val 0.6181 | F1 val 0.7993
+  [ajuste s=56] época 10 (ajuste) pérdida train 0.0325 | pérdida val 0.8014 | F1 val 0.7632
+  [ajuste s=56] época 11 (ajuste) pérdida train 0.0282 | pérdida val 1.1544 | F1 val 0.7277
+[semillas ajuste] semilla 56: F1 val 0.8754 | F1 test 0.8626 | 254 s
+[semillas ajuste] semilla 57 (16/30)
+  [ajuste s=57] época 1 (cabeza) pérdida train 0.9709 | pérdida val 1.2128 | F1 val 0.5282
+  [ajuste s=57] época 2 (cabeza) pérdida train 0.5398 | pérdida val 1.0776 | F1 val 0.5403
+  [ajuste s=57] época 3 (ajuste) pérdida train 0.3425 | pérdida val 0.6706 | F1 val 0.7551
+  [ajuste s=57] época 4 (ajuste) pérdida train 0.1140 | pérdida val 0.9312 | F1 val 0.6146
+  [ajuste s=57] época 5 (ajuste) pérdida train 0.0751 | pérdida val 0.9908 | F1 val 0.6934
+  [ajuste s=57] época 6 (ajuste) pérdida train 0.0567 | pérdida val 0.7846 | F1 val 0.7538
+[semillas ajuste] semilla 57: F1 val 0.7551 | F1 test 0.7075 | 130 s
+[semillas ajuste] semilla 58 (17/30)
+  [ajuste s=58] época 1 (cabeza) pérdida train 0.9853 | pérdida val 1.1812 | F1 val 0.5812
+  [ajuste s=58] época 2 (cabeza) pérdida train 0.5799 | pérdida val 1.1295 | F1 val 0.5309
+  [ajuste s=58] época 3 (ajuste) pérdida train 0.3414 | pérdida val 0.7157 | F1 val 0.7478
+  [ajuste s=58] época 4 (ajuste) pérdida train 0.1087 | pérdida val 0.8229 | F1 val 0.7171
+  [ajuste s=58] época 5 (ajuste) pérdida train 0.0750 | pérdida val 0.4330 | F1 val 0.8308
+  [ajuste s=58] época 6 (ajuste) pérdida train 0.0502 | pérdida val 0.5391 | F1 val 0.7914
+  [ajuste s=58] época 7 (ajuste) pérdida train 0.0413 | pérdida val 1.0355 | F1 val 0.7150
+  [ajuste s=58] época 8 (ajuste) pérdida train 0.0500 | pérdida val 0.9476 | F1 val 0.6977
+[semillas ajuste] semilla 58: F1 val 0.8308 | F1 test 0.7755 | 179 s
+[semillas ajuste] semilla 59 (18/30)
+  [ajuste s=59] época 1 (cabeza) pérdida train 0.9653 | pérdida val 1.5262 | F1 val 0.3406
+  [ajuste s=59] época 2 (cabeza) pérdida train 0.5760 | pérdida val 1.1556 | F1 val 0.5413
+  [ajuste s=59] época 3 (ajuste) pérdida train 0.3268 | pérdida val 1.0050 | F1 val 0.6898
+  [ajuste s=59] época 4 (ajuste) pérdida train 0.1230 | pérdida val 0.8264 | F1 val 0.7103
+  [ajuste s=59] época 5 (ajuste) pérdida train 0.0632 | pérdida val 0.5080 | F1 val 0.8049
+  [ajuste s=59] época 6 (ajuste) pérdida train 0.0652 | pérdida val 1.2682 | F1 val 0.6414
+  [ajuste s=59] época 7 (ajuste) pérdida train 0.0560 | pérdida val 1.3029 | F1 val 0.6490
+  [ajuste s=59] época 8 (ajuste) pérdida train 0.0363 | pérdida val 0.7436 | F1 val 0.7427
+[semillas ajuste] semilla 59: F1 val 0.8049 | F1 test 0.7760 | 180 s
+[semillas ajuste] semilla 60 (19/30)
+  [ajuste s=60] época 1 (cabeza) pérdida train 1.0042 | pérdida val 1.2716 | F1 val 0.4661
+  [ajuste s=60] época 2 (cabeza) pérdida train 0.5548 | pérdida val 1.3215 | F1 val 0.4834
+  [ajuste s=60] época 3 (ajuste) pérdida train 0.3447 | pérdida val 1.0964 | F1 val 0.5959
+  [ajuste s=60] época 4 (ajuste) pérdida train 0.1053 | pérdida val 0.7409 | F1 val 0.7347
+  [ajuste s=60] época 5 (ajuste) pérdida train 0.0766 | pérdida val 1.2617 | F1 val 0.6391
+  [ajuste s=60] época 6 (ajuste) pérdida train 0.0583 | pérdida val 1.1046 | F1 val 0.6712
+  [ajuste s=60] época 7 (ajuste) pérdida train 0.0414 | pérdida val 0.9576 | F1 val 0.7618
+  [ajuste s=60] época 8 (ajuste) pérdida train 0.0529 | pérdida val 0.8656 | F1 val 0.7624
+  [ajuste s=60] época 9 (ajuste) pérdida train 0.0395 | pérdida val 0.8242 | F1 val 0.7669
+  [ajuste s=60] época 10 (ajuste) pérdida train 0.0294 | pérdida val 0.5280 | F1 val 0.8119
+  [ajuste s=60] época 11 (ajuste) pérdida train 0.0264 | pérdida val 0.9106 | F1 val 0.7606
+  [ajuste s=60] época 12 (ajuste) pérdida train 0.0330 | pérdida val 0.5808 | F1 val 0.8097
+[semillas ajuste] semilla 60: F1 val 0.8119 | F1 test 0.7917 | 280 s
+[semillas ajuste] semilla 61 (20/30)
+  [ajuste s=61] época 1 (cabeza) pérdida train 0.9970 | pérdida val 1.2479 | F1 val 0.5162
+  [ajuste s=61] época 2 (cabeza) pérdida train 0.5683 | pérdida val 1.0265 | F1 val 0.6325
+  [ajuste s=61] época 3 (ajuste) pérdida train 0.3389 | pérdida val 1.0783 | F1 val 0.6815
+  [ajuste s=61] época 4 (ajuste) pérdida train 0.1138 | pérdida val 0.6477 | F1 val 0.7772
+  [ajuste s=61] época 5 (ajuste) pérdida train 0.0734 | pérdida val 0.7384 | F1 val 0.7553
+  [ajuste s=61] época 6 (ajuste) pérdida train 0.0580 | pérdida val 0.4263 | F1 val 0.8543
+  [ajuste s=61] época 7 (ajuste) pérdida train 0.0408 | pérdida val 0.7451 | F1 val 0.7610
+  [ajuste s=61] época 8 (ajuste) pérdida train 0.0391 | pérdida val 1.2746 | F1 val 0.6633
+  [ajuste s=61] época 9 (ajuste) pérdida train 0.0462 | pérdida val 0.6533 | F1 val 0.8172
+[semillas ajuste] semilla 61: F1 val 0.8543 | F1 test 0.8345 | 205 s
+[semillas ajuste] semilla 62 (21/30)
+  [ajuste s=62] época 1 (cabeza) pérdida train 0.9962 | pérdida val 1.3778 | F1 val 0.4640
+  [ajuste s=62] época 2 (cabeza) pérdida train 0.5885 | pérdida val 1.2519 | F1 val 0.4916
+  [ajuste s=62] época 3 (ajuste) pérdida train 0.3452 | pérdida val 0.6301 | F1 val 0.7485
+  [ajuste s=62] época 4 (ajuste) pérdida train 0.1109 | pérdida val 0.6175 | F1 val 0.7885
+  [ajuste s=62] época 5 (ajuste) pérdida train 0.0747 | pérdida val 0.5570 | F1 val 0.7899
+  [ajuste s=62] época 6 (ajuste) pérdida train 0.0585 | pérdida val 0.4791 | F1 val 0.8241
+  [ajuste s=62] época 7 (ajuste) pérdida train 0.0422 | pérdida val 0.5974 | F1 val 0.7907
+  [ajuste s=62] época 8 (ajuste) pérdida train 0.0369 | pérdida val 1.0319 | F1 val 0.7138
+  [ajuste s=62] época 9 (ajuste) pérdida train 0.0412 | pérdida val 0.6395 | F1 val 0.7863
+[semillas ajuste] semilla 62: F1 val 0.8241 | F1 test 0.8488 | 206 s
+[semillas ajuste] semilla 63 (22/30)
+  [ajuste s=63] época 1 (cabeza) pérdida train 0.9645 | pérdida val 1.2120 | F1 val 0.5362
+  [ajuste s=63] época 2 (cabeza) pérdida train 0.5798 | pérdida val 1.1988 | F1 val 0.5272
+  [ajuste s=63] época 3 (ajuste) pérdida train 0.3231 | pérdida val 0.7119 | F1 val 0.7086
+  [ajuste s=63] época 4 (ajuste) pérdida train 0.1162 | pérdida val 0.6195 | F1 val 0.7492
+  [ajuste s=63] época 5 (ajuste) pérdida train 0.0728 | pérdida val 1.9502 | F1 val 0.4885
+  [ajuste s=63] época 6 (ajuste) pérdida train 0.0602 | pérdida val 0.9057 | F1 val 0.7540
+  [ajuste s=63] época 7 (ajuste) pérdida train 0.0556 | pérdida val 0.8955 | F1 val 0.7081
+  [ajuste s=63] época 8 (ajuste) pérdida train 0.0455 | pérdida val 0.6164 | F1 val 0.7724
+  [ajuste s=63] época 9 (ajuste) pérdida train 0.0335 | pérdida val 0.5745 | F1 val 0.8053
+  [ajuste s=63] época 10 (ajuste) pérdida train 0.0247 | pérdida val 0.5990 | F1 val 0.7948
+  [ajuste s=63] época 11 (ajuste) pérdida train 0.0326 | pérdida val 0.4426 | F1 val 0.8428
+  [ajuste s=63] época 12 (ajuste) pérdida train 0.0426 | pérdida val 1.0041 | F1 val 0.7271
+[semillas ajuste] semilla 63: F1 val 0.8428 | F1 test 0.8360 | 279 s
+[semillas ajuste] semilla 64 (23/30)
+  [ajuste s=64] época 1 (cabeza) pérdida train 0.9873 | pérdida val 1.1213 | F1 val 0.5973
+  [ajuste s=64] época 2 (cabeza) pérdida train 0.5633 | pérdida val 1.1712 | F1 val 0.4995
+  [ajuste s=64] época 3 (ajuste) pérdida train 0.3392 | pérdida val 0.5638 | F1 val 0.7565
+  [ajuste s=64] época 4 (ajuste) pérdida train 0.1044 | pérdida val 0.6736 | F1 val 0.7245
+  [ajuste s=64] época 5 (ajuste) pérdida train 0.0736 | pérdida val 0.5692 | F1 val 0.7994
+  [ajuste s=64] época 6 (ajuste) pérdida train 0.0587 | pérdida val 0.9051 | F1 val 0.7449
+  [ajuste s=64] época 7 (ajuste) pérdida train 0.0593 | pérdida val 0.8120 | F1 val 0.7713
+  [ajuste s=64] época 8 (ajuste) pérdida train 0.0335 | pérdida val 0.8793 | F1 val 0.7503
+[semillas ajuste] semilla 64: F1 val 0.7994 | F1 test 0.7924 | 180 s
+[semillas ajuste] semilla 65 (24/30)
+  [ajuste s=65] época 1 (cabeza) pérdida train 0.9800 | pérdida val 1.3920 | F1 val 0.4723
+  [ajuste s=65] época 2 (cabeza) pérdida train 0.5825 | pérdida val 1.1184 | F1 val 0.5096
+  [ajuste s=65] época 3 (ajuste) pérdida train 0.3232 | pérdida val 0.5102 | F1 val 0.7960
+  [ajuste s=65] época 4 (ajuste) pérdida train 0.1107 | pérdida val 1.3899 | F1 val 0.5328
+  [ajuste s=65] época 5 (ajuste) pérdida train 0.0762 | pérdida val 0.4869 | F1 val 0.8142
+  [ajuste s=65] época 6 (ajuste) pérdida train 0.0650 | pérdida val 0.6336 | F1 val 0.7779
+  [ajuste s=65] época 7 (ajuste) pérdida train 0.0494 | pérdida val 0.6437 | F1 val 0.7749
+  [ajuste s=65] época 8 (ajuste) pérdida train 0.0365 | pérdida val 0.7245 | F1 val 0.7802
+[semillas ajuste] semilla 65: F1 val 0.8142 | F1 test 0.7277 | 181 s
+[semillas ajuste] semilla 66 (25/30)
+  [ajuste s=66] época 1 (cabeza) pérdida train 1.0045 | pérdida val 1.1889 | F1 val 0.5342
+  [ajuste s=66] época 2 (cabeza) pérdida train 0.5731 | pérdida val 0.9751 | F1 val 0.6189
+  [ajuste s=66] época 3 (ajuste) pérdida train 0.3256 | pérdida val 1.2179 | F1 val 0.6237
+  [ajuste s=66] época 4 (ajuste) pérdida train 0.1159 | pérdida val 1.4675 | F1 val 0.5499
+  [ajuste s=66] época 5 (ajuste) pérdida train 0.0825 | pérdida val 0.6959 | F1 val 0.7489
+  [ajuste s=66] época 6 (ajuste) pérdida train 0.0661 | pérdida val 0.5061 | F1 val 0.7881
+  [ajuste s=66] época 7 (ajuste) pérdida train 0.0457 | pérdida val 0.4228 | F1 val 0.8474
+  [ajuste s=66] época 8 (ajuste) pérdida train 0.0286 | pérdida val 0.9059 | F1 val 0.7633
+  [ajuste s=66] época 9 (ajuste) pérdida train 0.0303 | pérdida val 0.9415 | F1 val 0.7305
+  [ajuste s=66] época 10 (ajuste) pérdida train 0.0360 | pérdida val 1.1378 | F1 val 0.6766
+[semillas ajuste] semilla 66: F1 val 0.8474 | F1 test 0.7237 | 230 s
+[semillas ajuste] semilla 67 (26/30)
+  [ajuste s=67] época 1 (cabeza) pérdida train 0.9609 | pérdida val 1.1802 | F1 val 0.5513
+  [ajuste s=67] época 2 (cabeza) pérdida train 0.5732 | pérdida val 1.1449 | F1 val 0.5399
+  [ajuste s=67] época 3 (ajuste) pérdida train 0.3306 | pérdida val 0.7404 | F1 val 0.7326
+  [ajuste s=67] época 4 (ajuste) pérdida train 0.1051 | pérdida val 0.5470 | F1 val 0.8115
+  [ajuste s=67] época 5 (ajuste) pérdida train 0.0805 | pérdida val 0.5723 | F1 val 0.7797
+  [ajuste s=67] época 6 (ajuste) pérdida train 0.0706 | pérdida val 0.5377 | F1 val 0.7945
+  [ajuste s=67] época 7 (ajuste) pérdida train 0.0432 | pérdida val 0.4626 | F1 val 0.8214
+  [ajuste s=67] época 8 (ajuste) pérdida train 0.0449 | pérdida val 0.5578 | F1 val 0.7968
+  [ajuste s=67] época 9 (ajuste) pérdida train 0.0421 | pérdida val 1.0465 | F1 val 0.7363
+  [ajuste s=67] época 10 (ajuste) pérdida train 0.0436 | pérdida val 0.5897 | F1 val 0.7857
+[semillas ajuste] semilla 67: F1 val 0.8214 | F1 test 0.7916 | 231 s
+[semillas ajuste] semilla 68 (27/30)
+  [ajuste s=68] época 1 (cabeza) pérdida train 1.0245 | pérdida val 1.1839 | F1 val 0.5183
+  [ajuste s=68] época 2 (cabeza) pérdida train 0.5646 | pérdida val 1.3915 | F1 val 0.4816
+  [ajuste s=68] época 3 (ajuste) pérdida train 0.3451 | pérdida val 1.2955 | F1 val 0.6464
+  [ajuste s=68] época 4 (ajuste) pérdida train 0.1092 | pérdida val 0.9603 | F1 val 0.7052
+  [ajuste s=68] época 5 (ajuste) pérdida train 0.0826 | pérdida val 0.7342 | F1 val 0.7215
+  [ajuste s=68] época 6 (ajuste) pérdida train 0.0589 | pérdida val 1.1459 | F1 val 0.6931
+  [ajuste s=68] época 7 (ajuste) pérdida train 0.0456 | pérdida val 0.9350 | F1 val 0.7080
+  [ajuste s=68] época 8 (ajuste) pérdida train 0.0405 | pérdida val 0.7725 | F1 val 0.7229
+  [ajuste s=68] época 9 (ajuste) pérdida train 0.0436 | pérdida val 0.3898 | F1 val 0.8478
+  [ajuste s=68] época 10 (ajuste) pérdida train 0.0362 | pérdida val 0.4253 | F1 val 0.8518
+  [ajuste s=68] época 11 (ajuste) pérdida train 0.0255 | pérdida val 0.4618 | F1 val 0.8336
+  [ajuste s=68] época 12 (ajuste) pérdida train 0.0183 | pérdida val 0.5090 | F1 val 0.8459
+[semillas ajuste] semilla 68: F1 val 0.8518 | F1 test 0.8192 | 280 s
+[semillas ajuste] semilla 69 (28/30)
+  [ajuste s=69] época 1 (cabeza) pérdida train 0.9886 | pérdida val 1.0976 | F1 val 0.5753
+  [ajuste s=69] época 2 (cabeza) pérdida train 0.5600 | pérdida val 1.2451 | F1 val 0.4852
+  [ajuste s=69] época 3 (ajuste) pérdida train 0.3356 | pérdida val 0.7067 | F1 val 0.7347
+  [ajuste s=69] época 4 (ajuste) pérdida train 0.1094 | pérdida val 0.6105 | F1 val 0.7670
+  [ajuste s=69] época 5 (ajuste) pérdida train 0.0752 | pérdida val 0.9449 | F1 val 0.6986
+  [ajuste s=69] época 6 (ajuste) pérdida train 0.0662 | pérdida val 0.4652 | F1 val 0.8198
+  [ajuste s=69] época 7 (ajuste) pérdida train 0.0429 | pérdida val 0.4516 | F1 val 0.8215
+  [ajuste s=69] época 8 (ajuste) pérdida train 0.0326 | pérdida val 0.8457 | F1 val 0.7785
+  [ajuste s=69] época 9 (ajuste) pérdida train 0.0396 | pérdida val 0.4301 | F1 val 0.8531
+  [ajuste s=69] época 10 (ajuste) pérdida train 0.0545 | pérdida val 1.6469 | F1 val 0.5890
+  [ajuste s=69] época 11 (ajuste) pérdida train 0.0275 | pérdida val 0.4829 | F1 val 0.8290
+  [ajuste s=69] época 12 (ajuste) pérdida train 0.0168 | pérdida val 0.7534 | F1 val 0.7494
+[semillas ajuste] semilla 69: F1 val 0.8531 | F1 test 0.8452 | 280 s
+[semillas ajuste] semilla 70 (29/30)
+  [ajuste s=70] época 1 (cabeza) pérdida train 0.9833 | pérdida val 1.1724 | F1 val 0.5480
+  [ajuste s=70] época 2 (cabeza) pérdida train 0.5610 | pérdida val 1.1414 | F1 val 0.5576
+  [ajuste s=70] época 3 (ajuste) pérdida train 0.3409 | pérdida val 0.5589 | F1 val 0.7867
+  [ajuste s=70] época 4 (ajuste) pérdida train 0.1000 | pérdida val 0.8053 | F1 val 0.7320
+  [ajuste s=70] época 5 (ajuste) pérdida train 0.0735 | pérdida val 1.0109 | F1 val 0.6930
+  [ajuste s=70] época 6 (ajuste) pérdida train 0.0699 | pérdida val 0.7996 | F1 val 0.7157
+[semillas ajuste] semilla 70: F1 val 0.7867 | F1 test 0.7676 | 130 s
+[semillas ajuste] semilla 71 (30/30)
+  [ajuste s=71] época 1 (cabeza) pérdida train 1.0094 | pérdida val 1.2947 | F1 val 0.4734
+  [ajuste s=71] época 2 (cabeza) pérdida train 0.5788 | pérdida val 1.1069 | F1 val 0.5259
+  [ajuste s=71] época 3 (ajuste) pérdida train 0.3410 | pérdida val 1.1146 | F1 val 0.6301
+  [ajuste s=71] época 4 (ajuste) pérdida train 0.1161 | pérdida val 0.5640 | F1 val 0.7948
+  [ajuste s=71] época 5 (ajuste) pérdida train 0.0697 | pérdida val 0.6986 | F1 val 0.7390
+  [ajuste s=71] época 6 (ajuste) pérdida train 0.0652 | pérdida val 0.4577 | F1 val 0.8249
+  [ajuste s=71] época 7 (ajuste) pérdida train 0.0425 | pérdida val 0.4686 | F1 val 0.8136
+  [ajuste s=71] época 8 (ajuste) pérdida train 0.0316 | pérdida val 0.9901 | F1 val 0.6985
+  [ajuste s=71] época 9 (ajuste) pérdida train 0.0381 | pérdida val 0.7937 | F1 val 0.7716
+[semillas ajuste] semilla 71: F1 val 0.8249 | F1 test 0.8137 | 204 s

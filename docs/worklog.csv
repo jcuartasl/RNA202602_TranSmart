@@ -1,1 +1,4 @@
 fecha,persona,issue,horas,resultado,bloqueo
+2026-11-29,P3,M2: entorno con GPU; auditoría del dataset y partición sin fuga,1.5,manifiesto con 494 grupos y 0 % de casi-duplicados de test en train,el dataset no coincide con su descripción
+2026-11-29,P3,M2: preprocesamiento; referencia; CNN propia y ajuste fino; lanzamiento de búsqueda y 30 semillas,1.0,búsqueda y 60 corridas finales lanzadas (cómputo GPU nocturno aparte: 4.4 h),ninguno
+2026-11-30,P3,M2: resultados; Grad-CAM; política de alertas; experimento de fuga; classify_driver; documentación,1.5,tablas y figuras m2_04 a m2_10; README y blog,rama de integración por definir con P5
