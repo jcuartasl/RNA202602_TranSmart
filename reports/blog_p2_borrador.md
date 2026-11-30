@@ -18,7 +18,10 @@ Para estimar el efecto de la decisión, P2 usa ventanas de pronóstico sin solap
 
 La configuración se etiqueta `SUPUESTO_DOCUMENTADO`, no `REAL`: 40 plazas por bus, ocupación objetivo, jornada efectiva, ausentismo y costos no representan datos de una empresa identificada. Se retiraron los límites de disponibilidad 12, 5 y 4 porque no tenían evidencia. Las tres opciones se comparan con el requerimiento de flota; `cost_rank` muestra el orden bajo los costos ilustrativos y no se emite una recomendación empresarial hasta tener costos, plazos y capacidad disponibles verificables.
 
-Los 14 circuitos adicionales se configuraron con distancias viales de Google Maps, regreso de igual distancia, velocidad comercial supuesta de 45 km/h y una hora total en terminales. El cálculo por ruta está en `data/processed/forecasting/p2_route_cycles.csv`. Estos valores son escenarios ilustrativos que pueden cambiar materialmente la flota; hay que calibrarlos con recorridos e itinerarios de la operación. Las tablas y figuras guardadas siguen siendo históricas y deben regenerarse antes de presentar resultados actualizados.
+Los 17 circuitos están documentados en `data/processed/forecasting/p2_route_cycles.csv`. Para C01-C03 se midieron en Maps ambos sentidos; para C04-C17 se supone retorno de igual distancia. Todos usan velocidad comercial supuesta de 45 km/h y una hora total en terminales. Los resultados guardados preceden la actualización de C01-C03 y deben regenerarse antes de presentar cifras vigentes. Los tiempos de Maps son informativos; validar los ciclos con itinerarios/GPS de la operación.
 
 La ventana de vacaciones de mitad de año no se considera temporada alta en esta versión, porque la hipótesis correspondiente no mostró un aumento consistente en P1. Se conserva fin de año y Semana Santa. El análisis de flota debe leerse como escenario y no como compra o contratación sugerida.
 
+## Qué debe completarse al regenerar
+
+Insertar las tablas actualizadas de métricas, punto frente a P90, cuantiles por circuito, flota, conductores y sensibilidad de `reports/m1_ops/full/`. Indicar la versión del manifiesto, semillas/modelos comparados, cobertura del cuantil y las fuentes empresariales para ciclos, capacidades, jornada, costos y lead time. No reutilizar como vigentes las figuras de `reports/demo/`.
