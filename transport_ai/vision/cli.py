@@ -7,6 +7,8 @@ Uso (desde la raíz del repositorio):
     python -m transport_ai.vision.cli buscar --familia cnn   # búsqueda de hiperparámetros (cnn | ajuste)
     python -m transport_ai.vision.cli semillas --familia cnn # 30 semillas de la configuración elegida
     python -m transport_ai.vision.cli demo                   # corrida breve real (< 2 minutos)
+    python -m transport_ai.vision.cli reporte                # tablas y figuras desde resultados guardados
+    python -m transport_ai.vision.cli alertas                # umbral de alerta elegido en validación
 Todos aceptan --config ruta.yaml para cambiar parámetros sin tocar el código.
 """
 import argparse
@@ -45,7 +47,7 @@ def particion(cfg):
 
 def main():
     parser = argparse.ArgumentParser(description="Módulo de visión (M2)")
-    parser.add_argument("comando", choices=["particion", "preprocesar", "referencia", "buscar", "semillas", "demo"])
+    parser.add_argument("comando", choices=["particion", "preprocesar", "referencia", "buscar", "semillas", "demo", "reporte", "alertas"])
     parser.add_argument("--familia", choices=["cnn", "ajuste"])
     parser.add_argument("--config", default="configs/vision.yaml")
     args = parser.parse_args()
@@ -69,6 +71,14 @@ def main():
             t = train.ejecutar_semillas(args.familia, cfg, dev)
             salida = t[[c for c in t.columns if c.startswith("test_") and ("f1_macro" in c or "exactitud" in c)]]
             salida = salida.describe().loc[["mean", "std", "min", "max"]].to_dict()
+        elif args.comando == "alertas":
+            from transport_ai.vision.reporte import politica_alertas
+            salida = politica_alertas(cfg)
+        elif args.comando == "reporte":
+            from transport_ai.vision.reporte import generar
+            comp, _, origen = generar(cfg)
+            salida = {"comparacion": comp.round(4).to_dict(orient="records"),
+                      "por_origen": origen.round(4).to_dict(orient="records")}
         else:
             salida = train.ejecutar_demo(cfg, dev)
     print(json.dumps(salida, ensure_ascii=False, indent=2, default=str))

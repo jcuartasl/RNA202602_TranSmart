@@ -40,3 +40,8 @@ ajuste:                           # MobileNetV3-Large: etapa 1 solo cabeza, etap
     lr: [0.0001, 0.0003]
     dropout: [0.2, 0.4]
 demo: {fraccion: 0.1, max_epocas: 1, resolucion: 128}
+alertas:                          # p_alerta = suma de las probabilidades de las clases de alerta
+  clases_alerta: [texting_phone, talking_phone, other_activities]   # turning no alerta por defecto (giro normal del volante)
+  umbral: 0.15                    # elegido en validación minimizando el costo (cli alertas)
+  costos: {falsa_alarma: 1, omision: 5}   # costo relativo de alertar sin distracción vs. no detectar una distracción
+  modelo: "artifacts/vision/ajuste.pt"
