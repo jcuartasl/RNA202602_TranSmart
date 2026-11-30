@@ -36,9 +36,9 @@ st.markdown(
 )
 
 st.info(
-    "**Estado actual de la plataforma:** Módulo 3 (Recomendación turística · P4) conectado al "
-    "modelo neuronal entrenado (`recommender_entities_v2`). Módulos 1 y 2 operan con contratos "
-    "simulados (*mocks*) mientras P1–P3 entregan sus modelos.",
+    "**Estado actual de la plataforma:** Módulo 1 (Demanda y Operación · P1+P2) y Módulo 3 "
+    "(Recomendación turística · P4) conectados a los modelos reales del repositorio. "
+    "Módulo 2 (Visión) opera con contrato simulado (*mock*) a la espera de P3.",
     icon="ℹ️",
 )
 
@@ -49,11 +49,11 @@ with col1:
     st.markdown(
         """
         <div class="transmart-card">
-            <span class="transmart-badge">Módulo 1 · Colombia (Mock)</span>
+            <span class="transmart-badge">Módulo 1 · Colombia (Integrado P1+P2)</span>
             <h3>📈 Demanda y Operación</h3>
             <p>
-                Pronóstico de pasajeros a 30 días (puntual y cuantil P90) por corredor
-                DIVIPOLA y conversión automática en despachos, flota y conductores diarios.
+                Pronóstico real de pasajeros a 30 días (MLP, GRU, Ridge, Ingenuo) sobre 20 rutas
+                DIVIPOLA y motor operativo de despachos, vehículos y conductores diarios.
             </p>
         </div>
         """,
@@ -64,7 +64,7 @@ with col2:
     st.markdown(
         """
         <div class="transmart-card">
-            <span class="transmart-badge">Módulo 2 · Visión (Mock)</span>
+            <span class="transmart-badge">Módulo 2 · Visión (Mock · pendiente P3)</span>
             <h3>📷 Conducción Distractiva</h3>
             <p>
                 Clasificación de 5 comportamientos en cabina con umbral de alerta
@@ -94,9 +94,19 @@ st.divider()
 
 left, right = st.columns([1.4, 1.0], gap="large")
 
+m1_artifact = ROOT_DIR / "artifacts/forecasting/metadata.json"
 m3_artifact = ROOT_DIR / "artifacts/recommender_entities_v2/neural/best.pt"
 metadata = {
-    **MODEL_METADATA,
+    "m1_forecast_ops": {
+        "version": "m1-v2 + ops-v1" if m1_artifact.exists() else MODEL_METADATA["m1_forecast"]["version"],
+        "trained_at": (
+            "Integrado (artifacts/forecasting/ + configs/operations.yaml)"
+            if m1_artifact.exists()
+            else MODEL_METADATA["m1_forecast"]["trained_at"]
+        ),
+        "owner": "P1 / P2",
+    },
+    "m2_vision": MODEL_METADATA["m2_vision"],
     "m3_recommender": {
         "version": "entities-v2-neural" if m3_artifact.exists() else MODEL_METADATA["m3_recommender"]["version"],
         "trained_at": (
@@ -125,10 +135,10 @@ with right:
     st.subheader("Documentación y Entregables")
     st.markdown(
         """
-        - 📄 **Reporte técnico / Blog:** `reports/blog.md` · `reports/blog_p4_borrador.md`
+        - 📄 **Reporte técnico / Blog:** `reports/blog.md` · `reports/blog_p1_borrador.md` · `reports/blog_p4_borrador.md`
         - 📚 **Referencias (APA 7 / BibTeX):** `reports/citations.bib`
         - 🛡️ **Ética e IA Responsable:** `docs/ethics_ai.md`
         - 🎥 **Videos y guion de demo:** `videos/README.md` · `docs/demo_script.md`
-        - 🏗️ **Arquitectura y contratos:** `docs/architecture.md` · `transport_ai/recommender/ENTREGA_P5.md`
+        - 🏗️ **Arquitectura y contratos:** `transport_ai/forecasting/INTEGRACION.md` · `README_P2.md` · `transport_ai/recommender/ENTREGA_P5.md`
         """
     )

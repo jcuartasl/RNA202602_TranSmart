@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from datetime import date
 from pathlib import Path
 import sys
 
@@ -11,8 +10,11 @@ if str(ROOT_DIR) not in sys.path:
 import pandas as pd
 import streamlit as st
 
-from app.ui_theme import apply_transmart_theme, render_mock_banner, render_sidebar_footer
-from transport_ai.common.mocks import ROUTES, forecast, historical_demand, plan_operations
+from app.ui_theme import apply_transmart_theme, render_sidebar_footer
+from transport_ai.common.paths import CONFIGS, FORECASTING_ARTIFACTS, FORECASTING_PROCESSED
+from transport_ai.forecasting.infer import MODELOS, forecast, rutas_disponibles
+from transport_ai.operations.calculator import plan_operations
+from transport_ai.operations.config import OpsConfig, load_ops_config
 
 st.set_page_config(
     page_title="M1 · Demanda y Operación | TranSmart AI",
@@ -24,91 +26,172 @@ apply_transmart_theme()
 render_sidebar_footer()
 
 st.title("📈 Módulo 1: Pronóstico de Demanda y Operación (Colombia)")
-render_mock_banner("Módulo 1 · Demanda y Operación")
 
-ctrl_col1, ctrl_col2, ctrl_col3, ctrl_col4 = st.columns([1.8, 1.2, 1.2, 1.2])
 
-with ctrl_col1:
+@st.cache_data
+def _load_routes_catalog() -> pd.DataFrame:
+    return rutas_disponibles()
+
+
+@st.cache_data
+def _load_route_history(route_id: str, origin_iso: str, days: int = 30) -> pd.DataFrame:
+    series = pd.read_parquet(FORECASTING_PROCESSED / "series.parquet")
+    origin_ts = pd.Timestamp(origin_iso)
+    sub = series[(series["route_id"] == route_id) & (series["fecha"] <= origin_ts)].sort_values("fecha")
+    return sub.tail(days)[["fecha", "pasajeros"]].rename(
+        columns={"fecha": "date", "pasajeros": "Histórico observado"}
+    )
+
+
+@st.cache_resource
+def _load_base_ops_config() -> OpsConfig:
+    return load_ops_config(CONFIGS / "operations.yaml", allow_illustrative=True)
+
+
+required_paths = [
+    FORECASTING_ARTIFACTS / "metadata.json",
+    FORECASTING_PROCESSED / "series.parquet",
+    CONFIGS / "operations.yaml",
+]
+missing = [str(p.relative_to(ROOT_DIR)) for p in required_paths if not p.exists()]
+if missing:
+    st.error("Faltan artefactos requeridos para M1: " + ", ".join(f"`{m}`" for m in missing))
+    st.stop()
+
+routes_df = _load_routes_catalog()
+ops_base_cfg = _load_base_ops_config()
+
+route_labels = {
+    row["route_id"]: f"{row['route_id']} — {row['origen_nombre']} → {row['destino_nombre']}"
+    for _, row in routes_df.iterrows()
+}
+route_bounds = routes_df.set_index("route_id")[["origin_min", "origin_max"]].to_dict(orient="index")
+
+ctrl1, ctrl2, ctrl3, ctrl4, ctrl5 = st.columns([2.0, 1.1, 1.0, 1.1, 1.0])
+
+with ctrl1:
     route_id = st.selectbox(
         "Corredor / Ruta (DIVIPOLA)",
-        options=list(ROUTES.keys()),
-        format_func=lambda r: f"{r} — {ROUTES[r]['name']}",
+        options=list(route_labels.keys()),
+        format_func=lambda r: route_labels[r],
     )
 
-with ctrl_col2:
+bounds = route_bounds[route_id]
+min_date = pd.Timestamp(bounds["origin_min"]).date()
+max_date = pd.Timestamp(bounds["origin_max"]).date()
+
+with ctrl2:
     origin_date = st.date_input(
-        "Fecha origen del pronóstico",
-        value=date(2026, 11, 1),
+        "Fecha origen (corte)",
+        value=max_date,
+        min_value=min_date,
+        max_value=max_date,
     )
 
-with ctrl_col3:
+with ctrl3:
+    model_name = st.selectbox(
+        "Modelo (P1)",
+        options=list(MODELOS),
+        index=0,
+        format_func=lambda m: m.upper(),
+    )
+
+with ctrl4:
     occupancy_target = st.slider(
         "Ocupación objetivo",
         min_value=0.50,
         max_value=0.95,
-        value=0.75,
+        value=float(ops_base_cfg.occupancy_target),
         step=0.05,
-        help="Control operativo: ajusta la ocupación promedio esperada por despacho.",
+        help="Control operativo (P2): ajusta la ocupación objetivo por despacho.",
     )
 
-with ctrl_col4:
+with ctrl5:
     quantile = st.select_slider(
         "Cuantil de planeación",
-        options=[0.50, 0.75, 0.90, 0.95],
+        options=[0.75, 0.85, 0.90, 0.95],
         value=0.90,
-        help="Control operativo: P90 cubre picos de demanda con menor riesgo de desabastecimiento.",
+        help="Control operativo (P1/P2): nivel cuantil para dimensionar flota.",
     )
 
-recalc_clicked = st.button("🔄 Recalcular solo motor de operación", type="primary")
-if recalc_clicked:
+if st.button("🔄 Recalcular solo motor de operación", type="primary"):
     st.toast("Operación recalculada con los parámetros actuales.", icon="✅")
 
-hist_df = historical_demand(route_id=route_id, origin_date=origin_date, days=30)
-fc_df = forecast(route_id=route_id, origin_date=origin_date, horizon=30, quantile=quantile)
-ops = plan_operations(fc_df, occupancy_target=occupancy_target, bus_capacity=40)
+try:
+    fc_df = forecast(
+        route_id=route_id,
+        origin_date=origin_date,
+        horizon=30,
+        quantile=float(quantile),
+        model=model_name,
+    )
+    q_col = f"upper_q{int(round(float(quantile) * 100))}"
+    fc_for_ops = fc_df.copy()
+    fc_for_ops[q_col] = fc_for_ops["upper_quantile"]
+
+    ops_cfg = ops_base_cfg.with_params(occupancy_target=float(occupancy_target))
+    ops_plan = plan_operations(fc_for_ops, ops_cfg, quantile=float(quantile), horizon=30)
+except Exception as exc:
+    st.error(f"Error al ejecutar M1 (P1/P2): {exc}")
+    st.stop()
 
 kpi1, kpi2, kpi3, kpi4 = st.columns(4)
 kpi1.metric(
     "Pasajeros 30d (Puntual)",
-    f"{ops['total_passengers_point']:,}",
+    f"{int(round(fc_df['point'].sum())):,}",
 )
 kpi2.metric(
-    f"Pasajeros 30d (P{int(quantile * 100)})",
-    f"{ops['total_passengers_quantile']:,}",
+    f"Pasajeros 30d (P{int(round(float(quantile) * 100))})",
+    f"{int(round(fc_df['upper_quantile'].sum())):,}",
 )
 kpi3.metric(
     "Despachos / día (prom.)",
-    f"{ops['avg_daily_dispatches']}",
+    f"{ops_plan['departures'].mean():.1f}",
 )
 kpi4.metric(
     "Pico vehículos / conductores",
-    f"{ops['peak_day_vehicles']} veh · {ops['peak_day_drivers']} cond",
+    f"{int(ops_plan['vehicles'].max())} veh · {int(ops_plan['drivers'].max())} cond",
 )
 
 st.subheader("Serie histórica (30 días) y pronóstico a 30 días")
 
-hist_plot = hist_df.set_index("date")[["observed_passengers"]].rename(
-    columns={"observed_passengers": "Histórico observado"}
-)
-fc_plot = fc_df.set_index("date")[["point_forecast", "quantile_forecast"]].rename(
+hist_df = _load_route_history(route_id, origin_date.isoformat(), days=30).set_index("date")
+fc_plot = fc_df.set_index("date")[["point", "upper_quantile"]].rename(
     columns={
-        "point_forecast": "Pronóstico puntual",
-        "quantile_forecast": f"Pronóstico P{int(quantile * 100)}",
+        "point": f"Pronóstico puntual ({model_name.upper()})",
+        "upper_quantile": f"Pronóstico P{int(round(float(quantile) * 100))}",
     }
 )
-combined_chart = pd.concat([hist_plot, fc_plot], axis=0)
+combined_chart = pd.concat([hist_df, fc_plot], axis=0)
 st.line_chart(combined_chart, use_container_width=True)
 
-st.subheader("Plan operativo diario (30 días)")
-schedule_display = ops["schedule"].rename(
+st.subheader("Plan operativo diario por circuito (P2 · 30 días)")
+display_cols = [
+    "date",
+    "circuit_id",
+    "demand_out",
+    "departures",
+    "vehicles",
+    "drivers",
+    "capacity_offered",
+    "scenario",
+]
+schedule_display = ops_plan[display_cols].rename(
     columns={
         "date": "Fecha",
-        "route_id": "Ruta",
-        "point_forecast": "Pasajeros (Puntual)",
-        "quantile_forecast": f"Pasajeros (P{int(quantile * 100)})",
-        "dispatches": "Despachos",
-        "vehicles_required": "Vehículos requeridos",
-        "drivers_required": "Conductores requeridos",
+        "circuit_id": "Circuito",
+        "demand_out": "Demanda ida (pax)",
+        "departures": "Viajes redondos",
+        "vehicles": "Vehículos",
+        "drivers": "Conductores",
+        "capacity_offered": "Capacidad ofrecida",
+        "scenario": "Escenario",
     }
 )
 st.dataframe(schedule_display, use_container_width=True, hide_index=True)
+
+if ops_base_cfg.scenario_label == "ILUSTRATIVO":
+    st.caption(
+        "Nota (P2): `configs/operations.yaml` usa valores ilustrativos para parámetros sin fuente verificada; "
+        "la salida operativa se marca como `ILUSTRATIVO`."
+    )

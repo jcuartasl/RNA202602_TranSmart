@@ -37,12 +37,6 @@ apply_transmart_theme()
 render_sidebar_footer()
 
 st.title("🧭 Módulo 3: Recomendación de Destinos Turísticos (India)")
-st.success(
-    "**Modelo real integrado (P4 · `recommender_entities_v2`):** "
-    "inferencia sobre el catálogo por entidad lógica (`place_0001`–`place_0005`), "
-    "separada del dominio de demanda colombiana.",
-    icon="✅",
-)
 
 
 @st.cache_data

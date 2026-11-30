@@ -1,5 +1,5 @@
-# Dependencias base de la plataforma (P5) y Módulo 3 integrado (P4).
-# Se agregarán/fijarán las dependencias específicas de P1–P3 al integrar sus módulos.
+# Dependencias unificadas de la plataforma (P5) y módulos integrados (P1, P2, P4).
+# Se agregará/fijará cualquier dependencia adicional de P3 al integrar M2.
 streamlit
 pandas
 numpy
@@ -7,3 +7,8 @@ pillow
 pytest
 torch
 matplotlib
+pyarrow
+scikit-learn
+pyyaml
+joblib
+python-dateutil
