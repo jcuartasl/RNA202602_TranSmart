@@ -1,0 +1,47 @@
+{
+  "mode": "demo",
+  "data_scope": "REAL",
+  "ops_config_version": "ops-v1",
+  "ops_scenario_label": "SUPUESTO_DOCUMENTADO",
+  "illustrative_fields": [],
+  "seed": 42,
+  "nn_model": "mlp",
+  "baseline_model": "ridge",
+  "tau": 0.9,
+  "horizon": 30,
+  "available_quantiles": [
+    0.9
+  ],
+  "mase_definition": {
+    "reference_start": "2021-07-01",
+    "reference_end": "2022-12-31",
+    "primary_aggregation": "ALL_MACRO_equal_weight_per_route"
+  },
+  "n_origins": 16,
+  "n_examples_per_model": 9585,
+  "rows_dropped_no_truth": 60,
+  "n_quantile_crossings_fixed": 0,
+  "newsvendor_tau_star": {
+    "C04": 0.9846153846153847,
+    "C01": 0.9411764705882353,
+    "C02": 0.9846153846153847,
+    "C05": 0.9896907216494846,
+    "C06": 0.9911504424778762,
+    "C07": 0.9411764705882353,
+    "C08": 0.9795918367346939,
+    "C03": 0.9846153846153847,
+    "C09": 0.9411764705882353,
+    "C10": 0.9876543209876543,
+    "C11": 0.9876543209876543,
+    "C12": 0.9411764705882353,
+    "C13": 0.9846153846153847,
+    "C14": 0.9876543209876543,
+    "C15": 0.9696969696969697,
+    "C16": 0.9696969696969697,
+    "C17": 0.9795918367346939
+  },
+  "most_influential_param_excl_demand": "occupancy_target",
+  "business_eval_dates_covered": 180,
+  "business_eval_unique_dates_in_frame": 180,
+  "elapsed_seconds": 4.4
+}

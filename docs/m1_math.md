@@ -18,7 +18,7 @@ $$\rho_\tau(u)=\tau\max(u,0)+(1-\tau)\max(-u,0),\quad u=y-q.$$
 
 ## 3. Métricas
 - $\text{MAE}=\overline{|y-\hat y|}$, $\text{RMSE}=\sqrt{\overline{(y-\hat y)^2}}$ (agrupadas sobre las filas).
-- **MASE estacional** (Hyndman & Koehler, 2006): $\text{MASE}=\overline{|y-\hat y|/s}$, con $s=\frac1{n-m}\sum_{t=m+1}^{n}|y_t-y_{t-m}|$ calculada **solo con la historia ≤ origen** ($m=7$). Si $s=0$ o hay pocos datos: NaN (se cuenta en `n_mase_undefined`). Ponderación explícita en `mase_weighting`: filas iguales (ruta), filas agrupadas, rutas iguales (macro).
+- **MASE estacional** (Hyndman & Koehler, 2006): $\text{MASE}=\overline{|y-\hat y|/s}$, con $s=\frac1{n-m}\sum_{t=m+1}^{n}|y_t-y_{t-m}|$ calculada en el período fijo de entrenamiento (`2021-07-01` a `2022-12-31`, $m=7$), igual que P1. Si $s=0$ o hay pocos datos: NaN (se cuenta en `n_mase_undefined`). La métrica principal agregada es la media macro por ruta (`ALL_MACRO`, cada ruta pesa igual); `ALL_POOLED` queda como diagnóstico de filas agrupadas.
 - **Cobertura P90:** $\overline{\mathbb 1\{y\le \hat q_{0.9}\}}$. 0,90 es referencia de calibración, no garantía; el P90 es **unilateral**, no un intervalo de confianza del 90 %.
 - Cruce de cuantiles: se impone $\hat q\ge\hat y$ y se reporta cuántas filas cambiaron.
 
@@ -40,4 +40,6 @@ que coincide con el pinball ($C_u=\tau$, $C_o=1-\tau$). `costs.newsvendor_tau` c
 - Evaluación con orígenes **sin solapamiento** (cada fecha cuenta una vez); `step_days` debe dividir al horizonte.
 
 ## 6. Limitaciones
-Solo se observa el abordaje en terminal de origen; el regreso es otra serie (rutas sin serie de regreso quedan con `return_assumed=True`); la demanda observada está limitada por la oferta (subestima la real y, por tanto, los faltantes); el costo de los faltantes y la jornada legal son supuestos hasta verificarse.
+Solo se observa el abordaje en terminal de origen; el regreso es otra serie (rutas sin serie de regreso quedan con `return_assumed=True`); la demanda observada está limitada por la oferta (subestima la real y, por tanto, los faltantes); el costo de los faltantes y las horas efectivas de conducción son un supuesto documentado hasta definirse con turnos reales; la jornada máxima legal no se convierte directamente en horas efectivas de conducción. Los 14 circuitos adicionales se definieron con distancia vial de ida de Google Maps (consultada el 2026-11-30), regreso de igual distancia, velocidad comercial supuesta de 45 km/h y 0.5 h de espera/alistamiento en cada terminal: $c=2d/45+1$. El detalle reproducible está en `data/processed/forecasting/p2_route_cycles.csv`. Son supuestos de escenario y deben calibrarse con itinerarios/GPS de la empresa. El fallback global de 4 h se conserva únicamente para rutas fuera de los circuitos declarados.
+
+

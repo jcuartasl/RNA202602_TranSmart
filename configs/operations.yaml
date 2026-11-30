@@ -3,6 +3,7 @@
 # -----------------------------------------------------------------------------
 # =============================================================================
 config_version: "ops-v1"
+scenario_label: "SUPUESTO_DOCUMENTADO"
 # =============================================================================
 # ---------------------------------------------------------------- VEHICULOS
 
@@ -141,6 +142,205 @@ circuits:
     vehicle_class: bus
     round_trip_cycle_hours: 2.5     
 
+  # 14 circuitos restantes de rutas seleccionadas por P1. Distancias y calculo: data/processed/forecasting/p2_route_cycles.csv.
+  # Ciclo ilustrativo = 2 x distancia de ida / 45 km/h + 1 h total (0.5 h en cada terminal).
+  - id: C04  # Medellín -> Rionegro; trayecto de regreso supuesto de igual distancia
+    outbound: "05001-05615"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.55
+      illustrative_value: 2.55
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C05  # Armenia -> La Tebaida; trayecto de regreso supuesto de igual distancia
+    outbound: "63001-63401"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 1.75
+      illustrative_value: 1.75
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C06  # Pereira -> Santa Rosa de Cabal; trayecto de regreso supuesto de igual distancia
+    outbound: "66001-66682"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 1.66
+      illustrative_value: 1.66
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C07  # Ibagué -> Bogotá; trayecto de regreso supuesto de igual distancia
+    outbound: "73001-11001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 9.98
+      illustrative_value: 9.98
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C08  # Medellín -> Marinilla; trayecto de regreso supuesto de igual distancia
+    outbound: "05001-05440"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 3.15
+      illustrative_value: 3.15
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C09  # Girardot -> Bogotá; trayecto de regreso supuesto de igual distancia
+    outbound: "25307-11001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 7.22
+      illustrative_value: 7.22
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C10  # Pereira -> Cartago; trayecto de regreso supuesto de igual distancia
+    outbound: "66001-76147"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.36
+      illustrative_value: 2.36
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C11  # Cartagena -> Arjona; trayecto de regreso supuesto de igual distancia
+    outbound: "13001-13052"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.06
+      illustrative_value: 2.06
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C12  # Cartagena -> Barranquilla; trayecto de regreso supuesto de igual distancia
+    outbound: "13001-08001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 6.82
+      illustrative_value: 6.82
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C13  # Medellín -> Guarne; trayecto de regreso supuesto de igual distancia
+    outbound: "05001-05318"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.48
+      illustrative_value: 2.48
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C14  # Manizales -> Chinchiná; trayecto de regreso supuesto de igual distancia
+    outbound: "17001-17174"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 2.02
+      illustrative_value: 2.02
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C15  # Fusagasugá -> Bogotá; trayecto de regreso supuesto de igual distancia
+    outbound: "25290-11001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 4.54
+      illustrative_value: 4.54
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C16  # Ibagué -> Girardot; trayecto de regreso supuesto de igual distancia
+    outbound: "73001-25307"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 4.08
+      illustrative_value: 4.08
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+  - id: C17  # Duitama -> Tunja; trayecto de regreso supuesto de igual distancia
+    outbound: "15238-15001"
+    return: null
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 3.40
+      illustrative_value: 3.40
+      unit: "horas/vuelta redonda"
+      source: "Google Maps, ruta vial automóvil, consultado 2026-11-30; ciclo calculado con velocidad comercial supuesta de 45 km/h y 1 h total de terminales."
+      source_date: "2026-11-30"
+      annotation: >
+        Distancia vial de ida registrada en data/processed/forecasting/p2_route_cycles.csv.
+        Se supone igual distancia de regreso y 0.5 h de alistamiento/espera por terminal.
+        Valor de escenario, no un horario ni una medición empresarial.
+
 # ---------------------------------------------------------------- COSTOS
 
 
@@ -211,7 +411,8 @@ fleet_options:
         reales de mantenimiento de la flota.
 
     carry_all_year: true
-    max_vehicles: 12
+    # Sin fuente empresarial verificable: no imponer una disponibilidad ficticia.
+    max_vehicles: null
     lead_time_days: null
 
   arrendada:
@@ -234,7 +435,7 @@ fleet_options:
         mediante cotizaciones y condiciones contractuales.
         
     carry_all_year: false
-    max_vehicles: 5
+    max_vehicles: null
     lead_time_days: null
 
   convenio:
@@ -260,7 +461,7 @@ fleet_options:
         disponibilidad y responsabilidades asumidas por cada parte.
 
     carry_all_year: false
-    max_vehicles: 4
+    max_vehicles: null
     lead_time_days: null
 
 
@@ -276,12 +477,12 @@ legal_references:
   - norm: "Decreto 1079 de 2015 - Decreto Único Reglamentario del Sector Transporte"
     article: "2.2.1.4"
     url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77889"
-    verified: true
+    verified: false # Referencia pendiente de contraste artículo por artículo en esta auditoría.
 
   - norm: "Resolución 20223040045295 de 2022 - Definiciones y disposiciones técnicas vehiculares"
     article: null
     url: "https://www.runt.gov.co/sites/default/files/normas/MinTransporte-Resolucion-2022-N0045295_20220804.pdf"
-    verified: true
+    verified: false # La ficha de homologación por vehículo sigue siendo la fuente de capacidad.
 
   - norm: "Resolución 315 de 2013 - Medidas de seguridad en el transporte público terrestre automotor"
     article: "6"
