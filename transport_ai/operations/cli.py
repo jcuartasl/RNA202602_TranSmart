@@ -1,9 +1,10 @@
 """CLI de P2:  python -m transport_ai.operations.cli --mode demo|full [--config ruta.yaml]
 
-demo : serie y pronosticos SIMULADOS (scenario=demo) + parametros ILUSTRATIVOS. < 2 min, sin reentrenar.
-       Escribe en reports/demo/ para no mezclarse con resultados reales.
-full : usa --series-path y --forecast-path reales (contrato de P1/P2) y exige parametros
-       verificados en configs/operations.yaml (o --allow-illustrative, que marca la salida).
+Ambos modos usan por defecto los datos REALES de P1 (series.parquet y rolling_forecasts.parquet), sin reentrenar:
+demo : prueba rapida (< 2 min). Acepta parametros ILUSTRATIVOS (la salida queda marcada) y escribe en reports/demo/.
+full : exige parametros verificados en configs/operations.yaml (o --allow-illustrative, que marca la salida)
+       y escribe en reports/. Mejor red / mejor referencia se eligen con VALIDACION si no se indican.
+--mock : SOLO para pruebas sin artefactos: serie y pronosticos simulados (nunca reportar sus resultados).
 """
 from __future__ import annotations
 
@@ -17,19 +18,15 @@ import pandas as pd
 
 from ..forecasting import figures_m1 as F
 from ..forecasting.evaluation import evaluate, flag_high_season
-from ..forecasting.mock import generate_mock_series, mock_eval_frame
 from ..forecasting.rolling_origin import (SplitConfig, assert_high_season_in_test, load_eval_config,
                                           non_overlapping_subset)
 from . import costs as C
 from . import scenarios as S
 from .calculator import plan_operations
 from .config import ConfigError, load_ops_config
+from .real_data import ROLLING_PATH, SERIES_PATH, load_eval_frame, load_series, select_best_by_validation
 
 ROOT = Path(__file__).resolve().parents[2]
-
-
-def _read(path: Path) -> pd.DataFrame:
-    return pd.read_parquet(path) if str(path).endswith(".parquet") else pd.read_csv(path)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -37,8 +34,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--mode", choices=["demo", "full"], default="demo")
     p.add_argument("--config", default=str(ROOT / "configs" / "operations.yaml"))
     p.add_argument("--eval-config", default=str(ROOT / "configs" / "evaluation.yaml"))
-    p.add_argument("--series-path", help="series.parquet/csv: date, route_id, y (modo full)")
-    p.add_argument("--forecast-path", help="marco de evaluacion largo de origen rodante (modo full)")
+    p.add_argument("--series-path", default=str(SERIES_PATH),
+                   help="serie real (fecha/pasajeros o date/y) para el denominador del MASE")
+    p.add_argument("--forecast-path", default=str(ROLLING_PATH),
+                   help="marco de evaluacion largo de origen rodante de P1 (columna split val/test)")
+    p.add_argument("--mock", action="store_true", help="SOLO pruebas: datos simulados en vez de los reales")
     p.add_argument("--out-dir", help="por defecto reports/demo (demo) o reports (full)")
     p.add_argument("--quantile", type=float, default=0.90, help="cuantil de dimensionamiento (0 = puntual)")
     p.add_argument("--occupancy", type=float, help="sobrescribe occupancy_target")
@@ -58,7 +58,8 @@ def run(args) -> dict:
     tabs, figs = out / "tables", out / "figures"
     tabs.mkdir(parents=True, exist_ok=True)
 
-    cfg = load_ops_config(args.config, allow_illustrative=demo or args.allow_illustrative)
+    mock = bool(getattr(args, "mock", False))
+    cfg = load_ops_config(args.config, allow_illustrative=demo or args.allow_illustrative or mock)
     if args.occupancy is not None:
         cfg = cfg.with_params(occupancy_target=args.occupancy)
     ev = load_eval_config(args.eval_config)
@@ -68,19 +69,25 @@ def run(args) -> dict:
     H = split.horizon
 
     # ---------------------------------------------------------------- datos
-    if demo:
+    if mock:
+        from ..forecasting.mock import generate_mock_series, mock_eval_frame   # solo pruebas
         series = generate_mock_series(seed=args.seed)
-        origins = split.test_origins()
-        eval_df = mock_eval_frame(series, origins, H)
+        eval_df = mock_eval_frame(series, split.test_origins(), H)
         nn_model, base_model = args.nn_model or "mock_good", args.baseline_model or "naive_seasonal"
         source = "Datos y pronosticos SIMULADOS (transport_ai.forecasting.mock)"
+        data_scope = "MOCK"
     else:
-        if not (args.series_path and args.forecast_path and args.nn_model and args.baseline_model):
-            raise SystemExit("Modo full exige --series-path, --forecast-path, --nn-model y --baseline-model")
-        series, eval_df = _read(Path(args.series_path)), _read(Path(args.forecast_path))
-        eval_df["origin_date"] = pd.to_datetime(eval_df["origin_date"])
+        series = load_series(Path(args.series_path))
+        step = int(ev.get("step_days", 1))
+        eval_df = load_eval_frame(Path(args.forecast_path), split="test", step_days=step)
         nn_model, base_model = args.nn_model, args.baseline_model
+        if not (nn_model and base_model):             # eleccion SOLO con validacion
+            val_df = load_eval_frame(Path(args.forecast_path), split="val", step_days=step)
+            best = select_best_by_validation(val_df, series, m=split.seasonal_period, tau=tau)
+            nn_model = nn_model or best["nn_model"]
+            base_model = base_model or best["baseline_model"]
         source = "Superintendencia de Transporte (datos.gov.co); pronosticos de P1"
+        data_scope = ev.get("data_scope", "REAL")
     assert_high_season_in_test(pd.DatetimeIndex(sorted(pd.to_datetime(eval_df["origin_date"].unique()))),
                                H, lambda d: flag_high_season(d, hs_w, hs_r))
 
@@ -106,6 +113,9 @@ def run(args) -> dict:
     last_origin = pd.to_datetime(clean["origin_date"]).max()
     one = S.select_forecast(clean, model=nn_model, origin_date=last_origin)
     q = None if args.quantile in (0, None) else args.quantile
+    if q is not None and f"upper_q{int(round(100 * q))}" not in clean.columns:
+        raise SystemExit(f"[Cuantil] el marco de evaluacion solo trae P90 (upper_q90); para q={q} use "
+                         "transport_ai.operations.service.plan_route (llama a forecast() de P1 con ese cuantil).")
     plan = plan_operations(one, cfg, quantile=q, demand_multiplier=args.demand_multiplier, horizon=H)
     plan.to_csv(tabs / "m1_plan.csv", index=False)
     plan_point = plan_operations(one, cfg, quantile=None, demand_multiplier=args.demand_multiplier, horizon=H)
@@ -137,18 +147,18 @@ def run(args) -> dict:
     if not args.no_figures:
         src = source
         F.fig_forecast_vs_actual(clean, figs / "m1_forecast_vs_actual.png", nn_model, windows=hs_w,
-                                 recurring=hs_r, source=src, demo=demo, horizon=H)
-        F.fig_error_by_horizon(res["horizon_curve"], figs / "m1_error_by_horizon.png", src, demo)
+                                 recurring=hs_r, source=src, demo=mock, horizon=H)
+        F.fig_error_by_horizon(res["horizon_curve"], figs / "m1_error_by_horizon.png", src, mock)
         F.fig_fleet_drivers_daily({"puntual": plan_point, f"P{int(100 * q)}" if q else "puntual (dim.)": plan},
-                                  figs / "m1_fleet_drivers_daily.png", src, demo)
-        F.fig_sensitivity(dsc, psw, rank, figs / "m1_sensitivity.png", source=src, demo=demo)
-        F.fig_rounding_steps(S.rounding_step_curve(cfg), figs / "m1_rounding_steps.png", src, demo)
-        F.fig_cost_breakeven(sweep_cost, figs / "m1_cost_breakeven.png", src, demo)
+                                  figs / "m1_fleet_drivers_daily.png", src, mock)
+        F.fig_sensitivity(dsc, psw, rank, figs / "m1_sensitivity.png", source=src, demo=mock)
+        F.fig_rounding_steps(S.rounding_step_curve(cfg), figs / "m1_rounding_steps.png", src, mock)
+        F.fig_cost_breakeven(sweep_cost, figs / "m1_cost_breakeven.png", src, mock)
 
     cov_dates = stitched["date"].nunique()
     all_dates = pd.to_datetime(clean["date"]).nunique()
     manifest = {
-        "mode": args.mode, "data_scope": "MOCK" if demo else ev.get("data_scope", "REAL"),
+        "mode": args.mode, "data_scope": data_scope,
         "ops_config_version": cfg.config_version, "ops_scenario_label": cfg.scenario_label,
         "illustrative_fields": list(cfg.illustrative_fields), "seed": args.seed,
         "nn_model": nn_model, "baseline_model": base_model, "tau": tau, "horizon": H,
