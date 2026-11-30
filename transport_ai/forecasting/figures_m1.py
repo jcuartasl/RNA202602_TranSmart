@@ -17,7 +17,8 @@ import pandas as pd  # noqa: E402
 from .evaluation import flag_high_season  # noqa: E402
 from .rolling_origin import non_overlapping_subset  # noqa: E402
 
-COLORS = {"naive_seasonal": "#7f7f7f", "mock_good": "#1f77b4", "mock_bad": "#d62728"}
+COLORS = {"naive_seasonal": "#7f7f7f", "mock_good": "#1f77b4", "mock_bad": "#d62728",
+          "naive": "#7f7f7f", "ridge": "#2ca02c", "mlp": "#1f77b4", "gru": "#d62728"}
 
 
 def _finish(fig, path: Path, source: str, demo: bool):

@@ -3,7 +3,6 @@
 # -----------------------------------------------------------------------------
 # =============================================================================
 config_version: "ops-v1"
-# * se puede 
 # =============================================================================
 # ---------------------------------------------------------------- VEHICULOS
 
@@ -85,7 +84,7 @@ min_service_departures:
 # ---------------------------------------------------------------- CONDUCTORES
 
 hours_effective_per_driver:
-  value: null
+  value: 8.0
   illustrative_value: 8.0
   unit: "horas efectivas/conductor/dia"
   source: "EMPRESARIAL: programación de turnos, descansos y tiempos efectivos de conducción. Ley 336 de 1996, artículo 36; Ley 2101 de 2021; Ley 2466 de 2025. "
@@ -110,59 +109,106 @@ absenteeism_on_simultaneous:
 # Los identificadores deben coincidir con las rutas de P1.
 
 circuits:
+  # IDs REALES de P1 (DIVIPOLA ORIGEN-DESTINO, dirigidos). Solo se agrupan en un circuito las parejas
+  # ida/regreso que existen entre las 20 rutas modeladas (transport_ai.forecasting.rutas_disponibles()).
+  # Las rutas sin regreso modelado se tratan como circuito propio (return_assumed=True en el plan).
 
-  - id: C01
-    outbound: R01_OUT
-    return: R01_RET
+  - id: C01   # Villavicencio <-> Bogota
+    outbound: "50001-11001"
+    return: "11001-50001"
     vehicle_class: bus
     round_trip_cycle_hours:
       value: 8.0
       illustrative_value: 8.0
       unit: "horas/vuelta redonda"
-      source: "EMPRESARIAL: registros de recorrido, GPS y horarios de despacho."
+      source: "MODELO: supuesto derivado de distancia vial (fuente, fecha) y velocidad comercial supuesta; no hay empresa real"
       source_date: null
       annotation: >
-        PENDIENTE. Requiere validar los tiempos de ida, regreso,
-        espera y alistamiento.
+        "Supuesto de modelado.
+        Calculo: 2 x 3.5 h (viaje por sentido) + 1.0 h (espera, abordaje y alistamiento en ambos
+        terminales) = 8.0 h. Su efecto se evalua con la sensibilidad
+        cycle_hours_scale (0.8 a 1.2).
 
-  - id: C02
-    outbound: R02_OUT
-    return: R02_RET
+  - id: C02   # Pereira <-> Armenia
+    outbound: "66001-63001"
+    return: "63001-66001"
     vehicle_class: bus
-    round_trip_cycle_hours: null
+    round_trip_cycle_hours: 3.0     
+
+  - id: C03   # Duitama <-> Sogamoso
+    outbound: "15238-15759"
+    return: "15759-15238"
+    vehicle_class: bus
+    round_trip_cycle_hours: 2.5     
 
 # ---------------------------------------------------------------- COSTOS
+
 
 costs:
 
   cost_unserved_passenger_cop:
-    value: null
+    value: 60000
     illustrative_value: 60000
     unit: "COP/pasajero no atendido"
-    source: "EMPRESARIAL: ingreso no percibido, costos comerciales y metodología de valoración del incumplimiento."
-    source_date: null
-
-  cost_excess_vehicle_day_cop:
-    value: null
-    illustrative_value: 900000
-    unit: "COP/vehiculo-dia"
-    source: "EMPRESARIAL: contabilidad y estructura de costos operativos."
+    source: "EMPRESARIAL: estructura tarifaria, ingresos por pasajero y costos asociados al incumplimiento del servicio."
     source_date: null
     annotation: >
-      PENDIENTE EMPRESA. Debe incluir los costos incrementales
-      atribuibles a disponer de un vehículo adicional.
+      Representa el costo económico estimado de no atender a un pasajero
+      que demanda el servicio. Incluye principalmente el ingreso que
+      deja de percibirse por la tarifa correspondiente y una provisión
+      por las consecuencias comerciales y operativas del incumplimiento,
+      como reclamaciones, pérdida de confianza y posibles compensaciones.
+      Se establece un valor ilustrativo de 60.000 COP por pasajero,
+      suponiendo que el costo de incumplimiento supera el ingreso
+      tarifario directo. Debe calibrarse con la tarifa promedio,
+      los contratos de servicio y los registros históricos de
+      pasajeros no atendidos para evitar sobreestimar las pérdidas.
 
-# ---------------------------------------------------------------- OPCIONES DE FLOTA
+  cost_excess_vehicle_day_cop:
+    value: 150000
+    illustrative_value: 150000
+    unit: "COP/vehiculo-dia"
+    source: "EMPRESARIAL: costos administrativos, despacho, coordinación y utilización extraordinaria de recursos."
+    source_date: null
+    annotation: >
+      Representa el costo incremental asociado a utilizar un vehículo
+      adicional por fuera de la programación ordinaria de la flota.
+      Contempla gastos extraordinarios de coordinación, despacho,
+      movilización y ajustes operativos que no están incluidos en
+      los costos habituales de disponibilidad del vehículo.
+      Se establece un valor ilustrativo de 150.000 COP por vehículo-día.
+      Este valor debe representar únicamente costos adicionales
+      y no el costo completo del vehículo, puesto que este último
+      ya se contabiliza mediante la modalidad de flota seleccionada.
+      De esta manera se evita la doble contabilización de costos
+      en la función objetivo.
+
+# ----------------------------------------------------------------
+# OPCIONES DE FLOTA
+# ----------------------------------------------------------------
 
 fleet_options:
 
   propia:
     cost_per_vehicle_day:
-      value: null
+      value: 400000
       illustrative_value: 400000
       unit: "COP/vehiculo-dia"
-      source: "EMPRESARIAL: depreciación, mantenimiento, seguros, impuestos y operación."
+      source: "EMPRESARIAL: registros contables, depreciación, mantenimiento, seguros, impuestos y costos de operación."
       source_date: null
+      annotation: >
+        Representa el costo diario de disponer de un vehículo
+        perteneciente a la empresa. Incluye una estimación de la
+        depreciación del activo, mantenimiento preventivo y correctivo,
+        seguros, impuestos y gastos operativos atribuibles a su
+        utilización. Aunque no existe un desembolso de adquisición
+        por cada día de operación, se incorpora la depreciación
+        para reconocer el consumo económico del activo.
+        Se establece un valor ilustrativo de 400.000 COP por
+        vehículo-día, considerando que la empresa ya dispone
+        de los activos y no requiere contratar vehículos externos.
+        Debe ajustarse según la antigüedad, capacidad y costos
+        reales de mantenimiento de la flota.
 
     carry_all_year: true
     max_vehicles: 12
@@ -170,27 +216,53 @@ fleet_options:
 
   arrendada:
     cost_per_vehicle_day:
-      value: null
+      value: 900000
       illustrative_value: 900000
       unit: "COP/vehiculo-dia"
-      source: "EMPRESARIAL: contratos y cotizaciones de arrendamiento."
+      source: "EMPRESARIAL: contratos, cotizaciones de arrendamiento y costos asociados a la disponibilidad temporal de vehículos."
       source_date: null
-
+      annotation: >
+        Representa el costo diario de incorporar un vehículo mediante
+        un contrato de arrendamiento. Considera el canon de alquiler,
+        la disponibilidad temporal del activo y los costos adicionales
+        que puedan estar asociados a las condiciones contractuales,
+        como seguros, mantenimiento o servicios complementarios.
+        Se establece un valor ilustrativo de 900.000 COP por
+        vehículo-día, superior al costo de la flota propia debido
+        a la intermediación del proveedor y a la naturaleza temporal
+        de la contratación. La tarifa definitiva debe verificarse
+        mediante cotizaciones y condiciones contractuales.
+        
     carry_all_year: false
     max_vehicles: 5
     lead_time_days: null
 
   convenio:
     cost_per_vehicle_day:
-      value: null
+      value: 750000
       illustrative_value: 750000
       unit: "COP/vehiculo-dia"
-      source: "EMPRESARIAL: contratos y convenios con empresas transportadoras."
+      source: "EMPRESARIAL: contratos y convenios de prestación de servicios con empresas transportadoras."
       source_date: null
+      annotation: >
+        Representa el costo diario de disponer de vehículos
+        suministrados por empresas transportadoras mediante
+        acuerdos de colaboración o convenios de prestación
+        de servicios. Incluye la tarifa pactada con el proveedor
+        por la disponibilidad y utilización del vehículo,
+        así como los componentes operativos establecidos
+        contractualmente.
+        Se establece un valor ilustrativo de 750.000 COP por
+        vehículo-día, suponiendo condiciones comerciales
+        intermedias entre la utilización de flota propia y
+        el arrendamiento individual. Su valor definitivo
+        dependerá de la negociación, duración del convenio,
+        disponibilidad y responsabilidades asumidas por cada parte.
 
     carry_all_year: false
     max_vehicles: 4
     lead_time_days: null
+
 
 # ---------------------------------------------------------------- REFERENCIAS LEGALES
 
