@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from PIL import Image
+from PIL import Image, ImageOps
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
@@ -63,9 +63,9 @@ def auditar_archivos(raiz, clases):
                     "ancho": None, "alto": None, "modo": None, "dhash": None}
             try:
                 with Image.open(f) as im:
-                    fila.update(ancho=im.width, alto=im.height, modo=im.mode)
+                    fila.update(ancho=im.width, alto=im.height, modo=im.mode, exif_orientacion=im.getexif().get(0x0112))
                     im.draft("L", (128, 128))  # decodificación reducida: acelera las fotos de 12 MP
-                    fila["dhash"] = dhash(im)
+                    fila["dhash"] = dhash(ImageOps.exif_transpose(im))  # aplica la rotación EXIF
             except Exception:
                 fila["legible"] = False
             filas.append(fila)
