@@ -13,3 +13,30 @@ particion:
 salidas:
   manifiesto: "data/manifests/vision_splits.csv"
   reporte: "data/manifests/vision_auditoria.json"
+procesadas: {carpeta: "data/processed/vision/224", lado: 224}
+experimentos: "experiments/m2"
+artefactos: "artifacts/vision"
+semillas: {n: 30, inicio: 42}     # get_seeds de transport_ai.common.seeds; la primera (42) es la del modelo desplegado
+referencia:                       # MobileNetV3-Large congelada (ImageNet) + regresión logística multinomial
+  resolucion: 224
+  C: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
+cnn:                              # CNN propia desde cero; búsqueda aleatoria con una semilla, selección por F1 macro de val
+  n_configs: 8
+  max_epocas: 25
+  paciencia: 4
+  fijos: {lote: 64, aumento: true, weight_decay: 0.0001}
+  espacio:
+    resolucion: [128, 160]
+    canales: [[32, 64, 128, 128], [32, 64, 128, 256], [16, 32, 64, 128]]
+    dropout: [0.2, 0.4]
+    lr: [0.0005, 0.001, 0.002]
+ajuste:                           # MobileNetV3-Large: etapa 1 solo cabeza, etapa 2 descongela los últimos bloques
+  n_configs: 6
+  max_epocas: 10
+  paciencia: 3
+  fijos: {lote: 32, aumento: true, resolucion: 224, epocas_cabeza: 2, lr_cabeza: 0.001, weight_decay: 0.0001}
+  espacio:
+    descongelar_ultimos: [3, 6, 10]
+    lr: [0.0001, 0.0003]
+    dropout: [0.2, 0.4]
+demo: {fraccion: 0.1, max_epocas: 1, resolucion: 128}
