@@ -1,0 +1,81 @@
+{
+  "modelo": "ajuste-seed42",
+  "clases_alerta": [
+    "texting_phone",
+    "talking_phone",
+    "other_activities"
+  ],
+  "costos": {
+    "falsa_alarma": 1,
+    "omision": 5
+  },
+  "umbral_elegido_en_val": 0.15,
+  "test_en_umbral": {
+    "umbral": 0.15,
+    "falsas_alarmas": 112.0,
+    "omisiones": 14.0,
+    "falsas_alarmas_por_1000": 108.10810810810811,
+    "omisiones_por_1000": 13.513513513513514,
+    "recall_distraccion": 0.9767441860465116,
+    "precision_alerta": 0.84,
+    "costo": 182.0
+  },
+  "sensibilidad_costos": [
+    {
+      "costo_omision_sobre_falsa_alarma": 1,
+      "umbral_elegido_en_val": 0.9
+    },
+    {
+      "costo_omision_sobre_falsa_alarma": 2,
+      "umbral_elegido_en_val": 0.15
+    },
+    {
+      "costo_omision_sobre_falsa_alarma": 5,
+      "umbral_elegido_en_val": 0.15
+    },
+    {
+      "costo_omision_sobre_falsa_alarma": 10,
+      "umbral_elegido_en_val": 0.15
+    }
+  ],
+  "test_por_origen": [
+    {
+      "origen": "celular_2024",
+      "imagenes": 136,
+      "falsas_alarmas_por_1000": 455.88235294117646,
+      "omisiones_por_1000": 7.352941176470588,
+      "recall_distraccion": 0.9864864864864865
+    },
+    {
+      "origen": "img_N",
+      "imagenes": 900,
+      "falsas_alarmas_por_1000": 55.55555555555556,
+      "omisiones_por_1000": 14.444444444444445,
+      "recall_distraccion": 0.9753787878787878
+    }
+  ],
+  "variabilidad_30_semillas": {
+    "falsas_alarmas_por_1000": {
+      "media": 124.54954954954954,
+      "sd": 50.207439416459145
+    },
+    "omisiones_por_1000": {
+      "media": 19.272844272844274,
+      "sd": 9.82564513614577
+    }
+  },
+  "alternativa_giro_alerta": {
+    "umbral_elegido_en_val": 0.15,
+    "test_en_umbral": {
+      "umbral": 0.15,
+      "falsas_alarmas": 60.0,
+      "omisiones": 14.0,
+      "falsas_alarmas_por_1000": 57.915057915057915,
+      "omisiones_por_1000": 13.513513513513514,
+      "recall_distraccion": 0.9823232323232324,
+      "precision_alerta": 0.9284009546539379,
+      "costo": 130.0
+    }
+  },
+  "nota": "Por cada 1000 imágenes, no 1000 situaciones independientes: hay fotogramas cercanos."
+}
