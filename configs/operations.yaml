@@ -1,0 +1,300 @@
+# =============================================================================
+# configs/operations.yaml  (P2)  -  Parametros operativos del modelo de flota y conductores
+# -----------------------------------------------------------------------------
+# =============================================================================
+config_version: "ops-v1"
+# =============================================================================
+# ---------------------------------------------------------------- VEHICULOS
+
+default_vehicle_class: bus
+
+vehicle_classes:
+
+  bus:
+    seats:
+      value: 40
+      illustrative_value: 40
+      unit: "asientos/vehiculo"
+      source: "Resolución 20223040045295 de 2022, definición de bus; ficha de homologación y licencia de tránsito."
+      source_date: "2026-11-28"
+      annotation: >
+        La definición de bus corresponde a vehículos con capacidad superior
+        a 30 pasajeros. El valor 40 es ilustrativo. La capacidad exacta
+        debe obtenerse de la documentación de cada vehículo.
+
+  buseta:
+    seats:
+      value: 25
+      illustrative_value: 25
+      unit: "asientos/vehiculo"
+      source: "Resolución 20223040045295 de 2022, definición de buseta; ficha de homologación y licencia de tránsito."
+      source_date: "2026-11-28"
+      annotation: >
+        La definición de buseta corresponde a vehículos con capacidad
+        de 20 a 30 pasajeros. El valor 25 es ilustrativo.
+
+# ---------------------------------------------------------------- OPERACION
+
+occupancy_target:
+  value: 0.85
+  illustrative_value: 0.85
+  unit: "fraccion (0,1]"
+  source: "POLITICA EMPRESARIAL DEFINIDA"
+  source_date: null
+  annotation: >
+    El 85% no constituye un límite legal ni una ocupación óptima universal.
+    El dataset permite analizar la ocupación histórica por ruta, terminal,
+    clase de vehículo, horario y temporada. La meta final debe ser definida
+    por la empresa considerando la calidad del servicio.
+
+physical_occupancy_limit:
+  value: 1.0
+  unit: "fraccion (0,1]"
+  source: "Decreto 1079 de 2015, disposiciones sobre capacidad autorizada del vehículo; ficha de homologación y licencia de tránsito."
+  source_date: "2026-11-28"
+  annotation: >
+    Límite matemático de ocupación del 100% de las sillas autorizadas.
+    No permite exceder la capacidad homologada del vehículo.
+
+hours_operation_day:
+  value: 12.0
+  illustrative_value: 12.0
+  unit: "horas/dia"
+  source: "Jornada de operación definida en la empresa, considerando horarios de despacho, descansos y tiempos de espera."
+  source_date: null
+
+default_round_trip_cycle_hours:
+  value: 4.0
+  illustrative_value: 4.0
+  unit: "horas/vuelta redonda"
+  source: "EMPRESARIAL: tiempos de recorrido, registros GPS y horarios de ida y regreso."
+  source_date: null
+
+min_service_departures:
+  value: 0
+  unit: "viajes redondos/dia"
+  source: "MODELO: decisión de diseño."
+  source_date: null
+  annotation: >
+    Cero permite que un circuito no opere. El mínimo real de servicio
+    debe establecerse a partir de las rutas autorizadas, condiciones
+    de operación y compromisos empresariales. El dataset permite
+    estimar la frecuencia histórica, no necesariamente la obligatoria.
+
+# ---------------------------------------------------------------- CONDUCTORES
+
+hours_effective_per_driver:
+  value: 8.0
+  illustrative_value: 8.0
+  unit: "horas efectivas/conductor/dia"
+  source: "EMPRESARIAL: programación de turnos, descansos y tiempos efectivos de conducción. Ley 336 de 1996, artículo 36; Ley 2101 de 2021; Ley 2466 de 2025. "
+  source_date: null
+
+absenteeism_rate:
+  value: 0.05
+  illustrative_value: 0.05
+  unit: "fraccion [0,1)"
+  source: "EMPRESARIAL: supuesto"
+  source_date: null
+
+absenteeism_on_simultaneous:
+  value: true
+  unit: "bool"
+  source: "MODELO: decisión de diseño documentada en docs/m1_math.md."
+  source_date: null
+
+# ---------------------------------------------------------------- CIRCUITOS
+
+# Un circuito comprende ida y regreso.
+# Los identificadores deben coincidir con las rutas de P1.
+
+circuits:
+  # IDs REALES de P1 (DIVIPOLA ORIGEN-DESTINO, dirigidos). Solo se agrupan en un circuito las parejas
+  # ida/regreso que existen entre las 20 rutas modeladas (transport_ai.forecasting.rutas_disponibles()).
+  # Las rutas sin regreso modelado se tratan como circuito propio (return_assumed=True en el plan).
+
+  - id: C01   # Villavicencio <-> Bogota
+    outbound: "50001-11001"
+    return: "11001-50001"
+    vehicle_class: bus
+    round_trip_cycle_hours:
+      value: 8.0
+      illustrative_value: 8.0
+      unit: "horas/vuelta redonda"
+      source: "MODELO: supuesto derivado de distancia vial (fuente, fecha) y velocidad comercial supuesta; no hay empresa real"
+      source_date: null
+      annotation: >
+        "Supuesto de modelado.
+        Calculo: 2 x 3.5 h (viaje por sentido) + 1.0 h (espera, abordaje y alistamiento en ambos
+        terminales) = 8.0 h. Su efecto se evalua con la sensibilidad
+        cycle_hours_scale (0.8 a 1.2).
+
+  - id: C02   # Pereira <-> Armenia
+    outbound: "66001-63001"
+    return: "63001-66001"
+    vehicle_class: bus
+    round_trip_cycle_hours: 3.0     
+
+  - id: C03   # Duitama <-> Sogamoso
+    outbound: "15238-15759"
+    return: "15759-15238"
+    vehicle_class: bus
+    round_trip_cycle_hours: 2.5     
+
+# ---------------------------------------------------------------- COSTOS
+
+
+costs:
+
+  cost_unserved_passenger_cop:
+    value: 60000
+    illustrative_value: 60000
+    unit: "COP/pasajero no atendido"
+    source: "EMPRESARIAL: estructura tarifaria, ingresos por pasajero y costos asociados al incumplimiento del servicio."
+    source_date: null
+    annotation: >
+      Representa el costo económico estimado de no atender a un pasajero
+      que demanda el servicio. Incluye principalmente el ingreso que
+      deja de percibirse por la tarifa correspondiente y una provisión
+      por las consecuencias comerciales y operativas del incumplimiento,
+      como reclamaciones, pérdida de confianza y posibles compensaciones.
+      Se establece un valor ilustrativo de 60.000 COP por pasajero,
+      suponiendo que el costo de incumplimiento supera el ingreso
+      tarifario directo. Debe calibrarse con la tarifa promedio,
+      los contratos de servicio y los registros históricos de
+      pasajeros no atendidos para evitar sobreestimar las pérdidas.
+
+  cost_excess_vehicle_day_cop:
+    value: 150000
+    illustrative_value: 150000
+    unit: "COP/vehiculo-dia"
+    source: "EMPRESARIAL: costos administrativos, despacho, coordinación y utilización extraordinaria de recursos."
+    source_date: null
+    annotation: >
+      Representa el costo incremental asociado a utilizar un vehículo
+      adicional por fuera de la programación ordinaria de la flota.
+      Contempla gastos extraordinarios de coordinación, despacho,
+      movilización y ajustes operativos que no están incluidos en
+      los costos habituales de disponibilidad del vehículo.
+      Se establece un valor ilustrativo de 150.000 COP por vehículo-día.
+      Este valor debe representar únicamente costos adicionales
+      y no el costo completo del vehículo, puesto que este último
+      ya se contabiliza mediante la modalidad de flota seleccionada.
+      De esta manera se evita la doble contabilización de costos
+      en la función objetivo.
+
+# ----------------------------------------------------------------
+# OPCIONES DE FLOTA
+# ----------------------------------------------------------------
+
+fleet_options:
+
+  propia:
+    cost_per_vehicle_day:
+      value: 400000
+      illustrative_value: 400000
+      unit: "COP/vehiculo-dia"
+      source: "EMPRESARIAL: registros contables, depreciación, mantenimiento, seguros, impuestos y costos de operación."
+      source_date: null
+      annotation: >
+        Representa el costo diario de disponer de un vehículo
+        perteneciente a la empresa. Incluye una estimación de la
+        depreciación del activo, mantenimiento preventivo y correctivo,
+        seguros, impuestos y gastos operativos atribuibles a su
+        utilización. Aunque no existe un desembolso de adquisición
+        por cada día de operación, se incorpora la depreciación
+        para reconocer el consumo económico del activo.
+        Se establece un valor ilustrativo de 400.000 COP por
+        vehículo-día, considerando que la empresa ya dispone
+        de los activos y no requiere contratar vehículos externos.
+        Debe ajustarse según la antigüedad, capacidad y costos
+        reales de mantenimiento de la flota.
+
+    carry_all_year: true
+    max_vehicles: 12
+    lead_time_days: null
+
+  arrendada:
+    cost_per_vehicle_day:
+      value: 900000
+      illustrative_value: 900000
+      unit: "COP/vehiculo-dia"
+      source: "EMPRESARIAL: contratos, cotizaciones de arrendamiento y costos asociados a la disponibilidad temporal de vehículos."
+      source_date: null
+      annotation: >
+        Representa el costo diario de incorporar un vehículo mediante
+        un contrato de arrendamiento. Considera el canon de alquiler,
+        la disponibilidad temporal del activo y los costos adicionales
+        que puedan estar asociados a las condiciones contractuales,
+        como seguros, mantenimiento o servicios complementarios.
+        Se establece un valor ilustrativo de 900.000 COP por
+        vehículo-día, superior al costo de la flota propia debido
+        a la intermediación del proveedor y a la naturaleza temporal
+        de la contratación. La tarifa definitiva debe verificarse
+        mediante cotizaciones y condiciones contractuales.
+        
+    carry_all_year: false
+    max_vehicles: 5
+    lead_time_days: null
+
+  convenio:
+    cost_per_vehicle_day:
+      value: 750000
+      illustrative_value: 750000
+      unit: "COP/vehiculo-dia"
+      source: "EMPRESARIAL: contratos y convenios de prestación de servicios con empresas transportadoras."
+      source_date: null
+      annotation: >
+        Representa el costo diario de disponer de vehículos
+        suministrados por empresas transportadoras mediante
+        acuerdos de colaboración o convenios de prestación
+        de servicios. Incluye la tarifa pactada con el proveedor
+        por la disponibilidad y utilización del vehículo,
+        así como los componentes operativos establecidos
+        contractualmente.
+        Se establece un valor ilustrativo de 750.000 COP por
+        vehículo-día, suponiendo condiciones comerciales
+        intermedias entre la utilización de flota propia y
+        el arrendamiento individual. Su valor definitivo
+        dependerá de la negociación, duración del convenio,
+        disponibilidad y responsabilidades asumidas por cada parte.
+
+    carry_all_year: false
+    max_vehicles: 4
+    lead_time_days: null
+
+
+# ---------------------------------------------------------------- REFERENCIAS LEGALES
+
+legal_references:
+
+  - norm: "Ley 336 de 1996 - Estatuto Nacional de Transporte"
+    article: "36"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=346"
+    verified: true
+
+  - norm: "Decreto 1079 de 2015 - Decreto Único Reglamentario del Sector Transporte"
+    article: "2.2.1.4"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77889"
+    verified: true
+
+  - norm: "Resolución 20223040045295 de 2022 - Definiciones y disposiciones técnicas vehiculares"
+    article: null
+    url: "https://www.runt.gov.co/sites/default/files/normas/MinTransporte-Resolucion-2022-N0045295_20220804.pdf"
+    verified: true
+
+  - norm: "Resolución 315 de 2013 - Medidas de seguridad en el transporte público terrestre automotor"
+    article: "6"
+    url: "https://mintransporte.gov.co/loader.php?idFile=34279&lFuncion=exposeDocument&lServicio=Tools2&lTipo=descargas"
+    verified: true
+
+  - norm: "Ley 2101 de 2021 - Reducción gradual de jornada laboral"
+    article: "3"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166506"
+    verified: true
+
+  - norm: "Ley 2466 de 2025 - Reforma laboral"
+    article: "11"
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=260676"
+    verified: true
+

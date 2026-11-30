@@ -1,0 +1,21 @@
+{
+  "mode": "full",
+  "data_scope": "REAL",
+  "ops_config_version": "ops-v1",
+  "ops_scenario_label": "REAL",
+  "illustrative_fields": [],
+  "seed": 42,
+  "nn_model": "mlp",
+  "baseline_model": "ridge",
+  "tau": 0.9,
+  "horizon": 30,
+  "n_origins": 16,
+  "n_examples_per_model": 9585,
+  "rows_dropped_no_truth": 60,
+  "n_quantile_crossings_fixed": 0,
+  "newsvendor_tau_star": 0.9411764705882353,
+  "most_influential_param_excl_demand": "hours_operation_day",
+  "business_eval_dates_covered": 180,
+  "business_eval_unique_dates_in_frame": 180,
+  "elapsed_seconds": 3.9
+}
