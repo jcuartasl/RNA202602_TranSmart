@@ -1,0 +1,15 @@
+# Módulo M2 (P3): detección de distracción del conductor. Rutas relativas a la raíz del repositorio.
+datos:
+  raiz_cruda: "data/raw/vision/Multi-Class Driver Behavior Image Dataset"
+  clases: [safe_driving, turning, texting_phone, talking_phone, other_activities]
+  doi: "10.17632/mzb4b6dff3.1"
+  fecha_descarga: "2026-11-29"
+auditoria:
+  umbral_hamming: 5        # casi-duplicados: dHash de 64 bits a <= 5 bits (elegido midiendo la fuga residual)
+  hueco_sesion_s: 120      # fotos con fecha separadas por más de 2 minutos pertenecen a otra sesión
+particion:
+  semilla: 42
+  fracciones: {train: 0.70, val: 0.15, test: 0.15}
+salidas:
+  manifiesto: "data/manifests/vision_splits.csv"
+  reporte: "data/manifests/vision_auditoria.json"
