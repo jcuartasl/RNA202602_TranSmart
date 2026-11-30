@@ -1,0 +1,22 @@
+{
+  "raw_path": "data\\raw\\operacion_pasajeros.csv",
+  "raw_sha256": "2e1adbbc097875ebc1fdac8d411d949b115c9c719b36152f7af14f6c8178c60a",
+  "filas": 34319493,
+  "filas_invalidas": 3,
+  "duplicados_exactos": 6747321,
+  "registros_pax0_con_despacho": 5398821,
+  "registros_exceso_capacidad": 0,
+  "cap_pasajeros_por_despacho": 80,
+  "fecha_min": "2019-08-04",
+  "fecha_max": "2026-02-28",
+  "registros_por_anio": {
+    "2019": 77,
+    "2020": 14264,
+    "2021": 9959765,
+    "2022": 12014054,
+    "2023": 12306865,
+    "2025": 12984,
+    "2026": 11481
+  },
+  "rutas_dirigidas": 3311
+}
