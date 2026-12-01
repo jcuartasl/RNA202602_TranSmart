@@ -1,0 +1,3 @@
+role,model,a,b,delta_unserved,delta_surplus,breakeven_ratio_pax_per_vehicle_day,note,comparison
+red,mlp,point,q90,109685.00048828125,11799.0,0.10757168206659766,q90 conviene cuando r > r*,q90
+referencia,ridge,point,q90,98342.99926757812,14186.0,0.14425022732326676,q90 conviene cuando r > r*,q90

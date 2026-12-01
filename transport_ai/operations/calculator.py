@@ -138,6 +138,8 @@ def plan_operations(forecast_df: pd.DataFrame, ops_config, quantile: Optional[fl
     out["drivers"] = drivers.astype("int64")
     out["seats_per_vehicle"] = seats
     out["cycle_hours"] = cycle
+    out["cycle_source"] = piv["circuit_id"].map(
+        lambda c: "circuit_specific" if specs[c].cycle_hours is not None else "default_assumption")
     cap = np.round(trips * seats).astype("int64")
     out["capacity_offered_out"] = np.where(np.isnan(out_d), 0, cap)
     out["capacity_offered_ret"] = np.where(np.isnan(ret_d), 0, cap)

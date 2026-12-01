@@ -105,12 +105,34 @@ def newsvendor_tau(cost_unserved_pax: float, cost_excess_vehicle_day: float,
     return cost_unserved_pax / (cost_unserved_pax + co)
 
 
-def pax_capacity_per_vehicle_day(cfg) -> float:
+def pax_capacity_per_vehicle_day(cfg, spec=None) -> float:
     cfg = as_ops_config(cfg)
-    spec = cfg.circuits[0] if cfg.circuits else None
+    spec = spec or (cfg.circuits[0] if cfg.circuits else None)
     seats = cfg.seats(spec) if spec else cfg.vehicle_seats[cfg.default_vehicle_class]
     cyc = cfg.cycle(spec) if spec else cfg.default_cycle_hours
     return seats * max(1.0, np.floor(cfg.hours_operation_day / cyc)) * cfg.physical_occupancy_limit
+
+
+def newsvendor_tau_by_circuit(cfg, route_ids=None) -> pd.DataFrame:
+    """Calcula tau* por circuito; la capacidad diaria depende del ciclo y las vueltas."""
+    cfg = as_ops_config(cfg)
+    cfg.require_costs()
+    if route_ids is None:
+        circuits = cfg.circuits or ()
+    else:
+        circuits = tuple({cfg.resolve(str(route))[0].circuit_id: cfg.resolve(str(route))[0]
+                          for route in route_ids}.values())
+    rows = []
+    for spec in circuits:
+        capacity = pax_capacity_per_vehicle_day(cfg, spec)
+        tau = newsvendor_tau(cfg.cost_unserved_passenger_cop,
+                             cfg.cost_excess_vehicle_day_cop, capacity)
+        rows.append({"circuit_id": spec.circuit_id, "cycle_hours": cfg.cycle(spec),
+                     "cycle_source": "circuit_specific" if spec.cycle_hours is not None else "default_assumption",
+                     "pax_capacity_per_vehicle_day": capacity, "tau_star": tau,
+                     "nearest_supported_quantile": "P95" if tau > 0.90 else "P90",
+                     "scenario": cfg.scenario_label})
+    return pd.DataFrame(rows)
 
 
 def breakeven_ratio(summary: pd.DataFrame, a: str = "point", b: str = "q90") -> pd.DataFrame:

@@ -1,6 +1,0 @@
-param,value,mean_vehicles_per_day,max_vehicles,mean_drivers_per_day,max_drivers,vehicle_days,driver_days
-hours_operation_day,8,654.1,768,697.7333333333333,817,19623,20932
-hours_operation_day,10,634.3666666666667,748,684.2333333333333,803,19031,20527
-hours_operation_day,12,474.8333333333333,568,679.4,800,14245,20382
-hours_operation_day,14,471.43333333333334,565,679.4,800,14143,20382
-hours_operation_day,16,326.96666666666664,384,679.4,800,9809,20382

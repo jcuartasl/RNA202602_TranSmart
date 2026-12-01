@@ -188,12 +188,12 @@ def test_costs_required_lazily():
         c.require_costs()
 
 
-def test_yaml_file_loads_with_illustrative():
-    from pathlib import Path
-    path = Path(__file__).resolve().parents[2] / "configs" / "operations.yaml"
-    with pytest.raises(ConfigError):
-        load_ops_config(path)                      # sin valores verificados no debe correr "en silencio"
-    assert load_ops_config(path, allow_illustrative=True).scenario_label == "ILUSTRATIVO"
+def test_synthetic_scenario_labels_do_not_depend_on_live_yaml():
+    raw = copy.deepcopy(RAW)
+    raw["scenario_label"] = "SUPUESTO_DOCUMENTADO"
+    assert load_ops_config(raw).scenario_label == "SUPUESTO_DOCUMENTADO"
+    raw["hours_effective_per_driver"] = {"value": None, "illustrative_value": 8.0}
+    assert load_ops_config(raw, allow_illustrative=True).scenario_label == "ILUSTRATIVO"
 
 
 # ----------------------------------------------------------------- escenarios

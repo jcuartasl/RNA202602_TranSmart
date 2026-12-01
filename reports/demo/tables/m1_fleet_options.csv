@@ -1,4 +1,0 @@
-option,extra_vehicles,billed_days,cost_per_vehicle_day,total_cost_cop,max_vehicles,feasible,lead_time_days,recommended,scenario
-propia,202,365,400000.0,29492000000.0,12,False,,False,REAL
-arrendada,202,28,900000.0,5090400000.0,5,False,,False,REAL
-convenio,202,28,750000.0,4242000000.0,4,False,,False,REAL
