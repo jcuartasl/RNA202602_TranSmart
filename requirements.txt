@@ -1,11 +1,11 @@
-# Dependencias unificadas de la plataforma (P5) y módulos integrados (P1, P2, P4).
-# Se agregará/fijará cualquier dependencia adicional de P3 al integrar M2.
+# Dependencias unificadas de la plataforma (P5) y módulos integrados (P1, P2, P3, P4).
 streamlit
 pandas
 numpy
 pillow
 pytest
 torch
+torchvision
 matplotlib
 pyarrow
 scikit-learn

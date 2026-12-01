@@ -35,11 +35,11 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.info(
-    "**Estado actual de la plataforma:** Módulo 1 (Demanda y Operación · P1+P2) y Módulo 3 "
-    "(Recomendación turística · P4) conectados a los modelos reales del repositorio. "
-    "Módulo 2 (Visión) opera con contrato simulado (*mock*) a la espera de P3.",
-    icon="ℹ️",
+st.success(
+    "**Plataforma completa integrada:** Los 3 módulos (M1 Demanda/Operación · P1+P2, "
+    "M2 Visión en Cabina · P3 y M3 Recomendación Turística · P4) están conectados a sus "
+    "modelos reales entrenados en modo solo inferencia.",
+    icon="✅",
 )
 
 st.subheader("Casos de negocio integrados")
@@ -64,11 +64,11 @@ with col2:
     st.markdown(
         """
         <div class="transmart-card">
-            <span class="transmart-badge">Módulo 2 · Visión (Mock · pendiente P3)</span>
+            <span class="transmart-badge">Módulo 2 · Visión (Integrado P3)</span>
             <h3>📷 Conducción Distractiva</h3>
             <p>
-                Clasificación de 5 comportamientos en cabina con umbral de alerta
-                configurable y mapa de atención Grad-CAM para auditoría visual.
+                Clasificación de 5 comportamientos en cabina con MobileNetV3-Large (ajuste fino),
+                umbral de alerta calibrado y mapa de atención Grad-CAM en tiempo real.
             </p>
         </div>
         """,
@@ -95,6 +95,7 @@ st.divider()
 left, right = st.columns([1.4, 1.0], gap="large")
 
 m1_artifact = ROOT_DIR / "artifacts/forecasting/metadata.json"
+m2_artifact = ROOT_DIR / "artifacts/vision/ajuste.pt"
 m3_artifact = ROOT_DIR / "artifacts/recommender_entities_v2/neural/best.pt"
 metadata = {
     "m1_forecast_ops": {
@@ -106,7 +107,15 @@ metadata = {
         ),
         "owner": "P1 / P2",
     },
-    "m2_vision": MODEL_METADATA["m2_vision"],
+    "m2_vision": {
+        "version": "mobilenetv3-ajuste-seed42" if m2_artifact.exists() else MODEL_METADATA["m2_vision"]["version"],
+        "trained_at": (
+            "Integrado (artifacts/vision/ajuste.pt)"
+            if m2_artifact.exists()
+            else MODEL_METADATA["m2_vision"]["trained_at"]
+        ),
+        "owner": "P3",
+    },
     "m3_recommender": {
         "version": "entities-v2-neural" if m3_artifact.exists() else MODEL_METADATA["m3_recommender"]["version"],
         "trained_at": (
@@ -135,10 +144,10 @@ with right:
     st.subheader("Documentación y Entregables")
     st.markdown(
         """
-        - 📄 **Reporte técnico / Blog:** `reports/blog.md` · `reports/blog_p1_borrador.md` · `reports/blog_p4_borrador.md`
+        - 📄 **Reportes / Blog:** `reports/blog.md` · `reports/blog_p1_borrador.md` · `reports/blog_p3_borrador.md` · `reports/blog_p4_borrador.md`
         - 📚 **Referencias (APA 7 / BibTeX):** `reports/citations.bib`
         - 🛡️ **Ética e IA Responsable:** `docs/ethics_ai.md`
         - 🎥 **Videos y guion de demo:** `videos/README.md` · `docs/demo_script.md`
-        - 🏗️ **Arquitectura y contratos:** `transport_ai/forecasting/INTEGRACION.md` · `README_P2.md` · `transport_ai/recommender/ENTREGA_P5.md`
+        - 🏗️ **Arquitectura y contratos:** `transport_ai/forecasting/INTEGRACION.md` · `README_P2.md` · `transport_ai/vision/README.md` · `transport_ai/recommender/ENTREGA_P5.md`
         """
     )
