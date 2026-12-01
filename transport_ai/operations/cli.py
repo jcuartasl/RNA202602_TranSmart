@@ -1,0 +1,184 @@
+"""CLI de P2:  python -m transport_ai.operations.cli --mode demo|full [--config ruta.yaml]
+
+demo : serie y pronosticos SIMULADOS (scenario=demo) + parametros ILUSTRATIVOS. < 2 min, sin reentrenar.
+       Escribe en reports/demo/ para no mezclarse con resultados reales.
+full : usa --series-path y --forecast-path reales (contrato de P1/P2) y exige parametros
+       verificados en configs/operations.yaml (o --allow-illustrative, que marca la salida).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from ..forecasting import figures_m1 as F
+from ..forecasting.evaluation import evaluate, flag_high_season
+from ..forecasting.mock import generate_mock_series, mock_eval_frame
+from ..forecasting.rolling_origin import (SplitConfig, assert_high_season_in_test, load_eval_config,
+                                          non_overlapping_subset)
+from . import costs as C
+from . import scenarios as S
+from .calculator import plan_operations
+from .config import ConfigError, load_ops_config
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _read(path: Path) -> pd.DataFrame:
+    return pd.read_parquet(path) if str(path).endswith(".parquet") else pd.read_csv(path)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="M1 P2: evaluacion temporal, cuantiles y planeacion operativa")
+    p.add_argument("--mode", choices=["demo", "full"], default="demo")
+    p.add_argument("--config", default=str(ROOT / "configs" / "operations.yaml"))
+    p.add_argument("--eval-config", default=str(ROOT / "configs" / "evaluation.yaml"))
+    p.add_argument("--series-path", help="series.parquet/csv: date, route_id, y (modo full)")
+    p.add_argument("--forecast-path", help="marco de evaluacion largo de origen rodante (modo full)")
+    p.add_argument("--out-dir", help="por defecto reports/demo (demo) o reports (full)")
+    p.add_argument("--quantile", type=float, default=0.90, help="cuantil de dimensionamiento (0 = puntual)")
+    p.add_argument("--occupancy", type=float, help="sobrescribe occupancy_target")
+    p.add_argument("--demand-multiplier", type=float, default=1.0)
+    p.add_argument("--nn-model", help="mejor red (elegida con VALIDACION)")
+    p.add_argument("--baseline-model", help="mejor referencia (elegida con VALIDACION)")
+    p.add_argument("--allow-illustrative", action="store_true")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--no-figures", action="store_true")
+    return p
+
+
+def run(args) -> dict:
+    t0 = time.time()
+    demo = args.mode == "demo"
+    out = Path(args.out_dir) if args.out_dir else ROOT / "reports" / ("demo" if demo else "")
+    tabs, figs = out / "tables", out / "figures"
+    tabs.mkdir(parents=True, exist_ok=True)
+
+    cfg = load_ops_config(args.config, allow_illustrative=demo or args.allow_illustrative)
+    if args.occupancy is not None:
+        cfg = cfg.with_params(occupancy_target=args.occupancy)
+    ev = load_eval_config(args.eval_config)
+    split = SplitConfig.from_yaml(args.eval_config)
+    tau = float(ev.get("tau", 0.90))
+    hs_w, hs_r = ev.get("high_season_windows") or [], ev.get("high_season_recurring") or []
+    H = split.horizon
+
+    # ---------------------------------------------------------------- datos
+    if demo:
+        series = generate_mock_series(seed=args.seed)
+        origins = split.test_origins()
+        eval_df = mock_eval_frame(series, origins, H)
+        nn_model, base_model = args.nn_model or "mock_good", args.baseline_model or "naive_seasonal"
+        source = "Datos y pronosticos SIMULADOS (transport_ai.forecasting.mock)"
+    else:
+        if not (args.series_path and args.forecast_path and args.nn_model and args.baseline_model):
+            raise SystemExit("Modo full exige --series-path, --forecast-path, --nn-model y --baseline-model")
+        series, eval_df = _read(Path(args.series_path)), _read(Path(args.forecast_path))
+        eval_df["origin_date"] = pd.to_datetime(eval_df["origin_date"])
+        nn_model, base_model = args.nn_model, args.baseline_model
+        source = "Superintendencia de Transporte (datos.gov.co); pronosticos de P1"
+    assert_high_season_in_test(pd.DatetimeIndex(sorted(pd.to_datetime(eval_df["origin_date"].unique()))),
+                               H, lambda d: flag_high_season(d, hs_w, hs_r))
+
+    # ---------------------------------------------------------------- 1-2. evaluacion y metricas
+    res = evaluate(eval_df, series, m=split.seasonal_period, tau=tau,
+                   high_season_windows=hs_w, high_season_recurring=hs_r)
+    res["metrics"].to_csv(tabs / "m1_metrics.csv", index=False)
+    res["horizon_curve"].to_csv(tabs / "m1_horizon_curve.csv", index=False)
+    res["coverage"].to_csv(tabs / "m1_coverage.csv", index=False)
+    clean = eval_df.copy()
+    clean = clean[clean["model"].isin(res["frame"]["model"].unique())]
+
+    # ---------------------------------------------------------------- 4-6. operacion y negocio
+    summary, _ = C.value_of_forecast(clean, cfg, {"red": nn_model, "referencia": base_model}, horizon=H)
+    summary.to_csv(tabs / "m1_business.csv", index=False)
+    be = C.breakeven_ratio(summary)
+    be.to_csv(tabs / "m1_breakeven.csv", index=False)
+    sweep_cost = C.ratio_sweep(summary)
+    sweep_cost.to_csv(tabs / "m1_ratio_sweep.csv", index=False)
+    tau_star = C.newsvendor_tau(cfg.cost_unserved_passenger_cop, cfg.cost_excess_vehicle_day_cop,
+                                C.pax_capacity_per_vehicle_day(cfg))
+
+    last_origin = pd.to_datetime(clean["origin_date"]).max()
+    one = S.select_forecast(clean, model=nn_model, origin_date=last_origin)
+    q = None if args.quantile in (0, None) else args.quantile
+    plan = plan_operations(one, cfg, quantile=q, demand_multiplier=args.demand_multiplier, horizon=H)
+    plan.to_csv(tabs / "m1_plan.csv", index=False)
+    plan_point = plan_operations(one, cfg, quantile=None, demand_multiplier=args.demand_multiplier, horizon=H)
+
+    dsc = S.demand_scenarios(one, cfg, quantile=q, horizon=H)
+    dsc.to_csv(tabs / "m1_demand_scenarios.csv", index=False)
+    rank = S.influence_ranking(one, cfg, quantile=q, horizon=H)
+    rank.to_csv(tabs / "m1_influence.csv", index=False)
+    top = rank.loc[rank["param"] != "demand_multiplier", "param"].iloc[0]
+    grids = {"occupancy_target": [0.65, 0.75, 0.85, 0.95], "hours_effective_per_driver": [6, 7, 8, 9, 10],
+             "absenteeism_rate": [0, 0.05, 0.10, 0.15], "cycle_hours_scale": [0.8, 0.9, 1.0, 1.1, 1.2],
+             "seats_scale": [0.8, 0.9, 1.0, 1.1, 1.2], "hours_operation_day": [8, 10, 12, 14, 16]}
+    psw = S.parameter_sweep(one, cfg, top, grids[top], quantile=q, horizon=H)
+    psw.to_csv(tabs / "m1_param_sweep.csv", index=False)
+    ctrl = pd.DataFrame([{"quantile": qq, "occupancy_target": oo,
+                          **S._summ(S._totals(one, cfg.with_params(occupancy_target=oo), qq, 1.0, H)[1])}
+                         for qq in (None, 0.90) for oo in (0.75, 0.85, 0.95)])
+    ctrl.to_csv(tabs / "m1_plan_controls.csv", index=False)   # lo que recalcula la app sin reentrenar
+
+    stitched = non_overlapping_subset(clean[clean["model"] == nn_model], H).dropna(subset=["y_true"])
+    plan_test = plan_operations(stitched, cfg, quantile=q, horizon=None, validate=False)
+    hse = S.high_season_extra(plan_test, hs_w, hs_r)
+    hse.to_csv(tabs / "m1_high_season.csv", index=False)
+    allrow = hse[hse["circuit_id"] == "ALL"].iloc[0]
+    fleet = S.fleet_option_analysis(int(allrow["peak_extra_vehicles"]), int(allrow["season_days"]), cfg)
+    fleet.to_csv(tabs / "m1_fleet_options.csv", index=False)
+
+    # ---------------------------------------------------------------- 7. figuras
+    if not args.no_figures:
+        src = source
+        F.fig_forecast_vs_actual(clean, figs / "m1_forecast_vs_actual.png", nn_model, windows=hs_w,
+                                 recurring=hs_r, source=src, demo=demo, horizon=H)
+        F.fig_error_by_horizon(res["horizon_curve"], figs / "m1_error_by_horizon.png", src, demo)
+        F.fig_fleet_drivers_daily({"puntual": plan_point, f"P{int(100 * q)}" if q else "puntual (dim.)": plan},
+                                  figs / "m1_fleet_drivers_daily.png", src, demo)
+        F.fig_sensitivity(dsc, psw, rank, figs / "m1_sensitivity.png", source=src, demo=demo)
+        F.fig_rounding_steps(S.rounding_step_curve(cfg), figs / "m1_rounding_steps.png", src, demo)
+        F.fig_cost_breakeven(sweep_cost, figs / "m1_cost_breakeven.png", src, demo)
+
+    cov_dates = stitched["date"].nunique()
+    all_dates = pd.to_datetime(clean["date"]).nunique()
+    manifest = {
+        "mode": args.mode, "data_scope": "MOCK" if demo else ev.get("data_scope", "REAL"),
+        "ops_config_version": cfg.config_version, "ops_scenario_label": cfg.scenario_label,
+        "illustrative_fields": list(cfg.illustrative_fields), "seed": args.seed,
+        "nn_model": nn_model, "baseline_model": base_model, "tau": tau, "horizon": H,
+        "n_origins": int(eval_df["origin_date"].nunique()), "n_examples_per_model": res["n_examples_per_model"],
+        "rows_dropped_no_truth": res["rows_dropped_no_truth"], "n_quantile_crossings_fixed": res["n_crossings_fixed"],
+        "newsvendor_tau_star": tau_star, "most_influential_param_excl_demand": top,
+        "business_eval_dates_covered": int(cov_dates),
+        "business_eval_unique_dates_in_frame": int(all_dates),
+        "elapsed_seconds": round(time.time() - t0, 1)}
+    (tabs / "m1_run_manifest.json").write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8")
+    return {"manifest": manifest, "metrics": res["metrics"], "business": summary, "breakeven": be,
+            "high_season": hse, "fleet": fleet, "influence": rank, "out": out}
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    try:
+        r = run(args)
+    except ConfigError as e:
+        raise SystemExit(f"[ConfigError] {e}")
+    m = r["manifest"]
+    print(f"[M1-P2] modo={m['mode']}  datos={m['data_scope']}  config={m['ops_scenario_label']}  "
+          f"tiempo={m['elapsed_seconds']} s  salida={r['out']}")
+    pooled = r["metrics"].query("route_id=='ALL_POOLED' and scope=='all' and horizon_bucket=='all'")
+    print(pooled[["model", "mae", "rmse", "mase", "pinball_q90", "coverage_q90"]].round(3).to_string(index=False))
+    print(r["business"][["role", "model", "decision", "unserved_passengers", "surplus_vehicle_days",
+                         "total_cost_cop"]].round(0).to_string(index=False))
+    if m["ops_scenario_label"] == "ILUSTRATIVO":
+        print("AVISO: parametros ILUSTRATIVOS (no son norma ni datos de la empresa).")
+
+
+if __name__ == "__main__":
+    main()

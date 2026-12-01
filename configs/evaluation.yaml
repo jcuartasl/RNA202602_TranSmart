@@ -1,0 +1,20 @@
+# configs/evaluation.yaml (P2) - protocolo de evaluacion temporal M1
+# data_scope: MOCK mientras se use el generador sintetico. Cambiar a REAL con fechas reales
+# acordadas con P1 (docs/decisions.md) y calendario de festivos citado de fuente primaria.
+evaluation_version: "eval-v1"
+data_scope: "MOCK"
+horizon: 30
+seasonal_period: 7          # m del MASE estacional
+tau: 0.90
+step_days: 10               # separacion entre origenes. DEBE dividir al horizonte (30) para que la
+                            # evaluacion de negocio (origenes sin solapamiento) cubra las fechas sin huecos
+refit_every_origins: 4      # informativo para P1: reentrenar cada N origenes
+splits:                     # train <= train_end < val <= val_end < test <= test_end
+  train_end: "2023-12-31"
+  val_end: "2024-12-31"
+  test_end: "2025-12-31"
+# Temporadas altas. Con datos reales usar ventanas EXPLICITAS por año (Semana Santa se mueve).
+high_season_recurring:      # formato MM-DD (admite cruce de año)
+  - {name: "fin_de_anio", start_md: "12-15", end_md: "01-10"}
+  - {name: "mitad_de_anio", start_md: "06-20", end_md: "07-15"}
+high_season_windows: []     # [{name: "semana_santa_2025", start: "2025-04-13", end: "2025-04-21"}]
