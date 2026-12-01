@@ -1,9 +1,5 @@
 # Documentación completa del Módulo de Pronóstico — Demanda a 30 días
 
-> **Versión:** 2026-11-30 · **Estado:** Resultados finales reproducibles · **Autor:** Juan David Robayo
-> **Horas asignadas en la guía de distribución:** 42 h
-
----
 
 ## 1. Contexto y qué construimos
 
