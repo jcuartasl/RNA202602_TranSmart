@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from ..forecasting import figures_m1 as F
-from ..forecasting.evaluation import evaluate, flag_high_season
+from ..forecasting.evaluation import evaluate, flag_high_season, quantile_calibration_table
 from ..forecasting.rolling_origin import (SplitConfig, assert_high_season_in_test, load_eval_config,
                                           non_overlapping_subset)
 from . import costs as C
@@ -39,7 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--forecast-path", default=str(ROLLING_PATH),
                    help="marco de evaluacion largo de origen rodante de P1 (columna split val/test)")
     p.add_argument("--mock", action="store_true", help="SOLO pruebas: datos simulados en vez de los reales")
-    p.add_argument("--out-dir", help="por defecto reports/demo (demo) o reports (full)")
+    p.add_argument("--out-dir", help="por defecto reports/m1_ops/demo o reports/m1_ops/full; separado de las salidas P1")
     p.add_argument("--quantile", type=float, default=0.90, help="cuantil de dimensionamiento (0 = puntual)")
     p.add_argument("--occupancy", type=float, help="sobrescribe occupancy_target")
     p.add_argument("--demand-multiplier", type=float, default=1.0)
@@ -54,7 +54,7 @@ def build_parser() -> argparse.ArgumentParser:
 def run(args) -> dict:
     t0 = time.time()
     demo = args.mode == "demo"
-    out = Path(args.out_dir) if args.out_dir else ROOT / "reports" / ("demo" if demo else "")
+    out = Path(args.out_dir) if args.out_dir else ROOT / "reports" / "m1_ops" / ("demo" if demo else "full")
     tabs, figs = out / "tables", out / "figures"
     tabs.mkdir(parents=True, exist_ok=True)
 
@@ -83,7 +83,9 @@ def run(args) -> dict:
         nn_model, base_model = args.nn_model, args.baseline_model
         if not (nn_model and base_model):             # eleccion SOLO con validacion
             val_df = load_eval_frame(Path(args.forecast_path), split="val", step_days=step)
-            best = select_best_by_validation(val_df, series, m=split.seasonal_period, tau=tau)
+            best = select_best_by_validation(val_df, series, m=split.seasonal_period, tau=tau,
+                                             mase_reference_end=split.train_end,
+                                             mase_reference_start=split.train_start)
             nn_model = nn_model or best["nn_model"]
             base_model = base_model or best["baseline_model"]
         source = "Superintendencia de Transporte (datos.gov.co); pronosticos de P1"
@@ -93,22 +95,37 @@ def run(args) -> dict:
 
     # ---------------------------------------------------------------- 1-2. evaluacion y metricas
     res = evaluate(eval_df, series, m=split.seasonal_period, tau=tau,
-                   high_season_windows=hs_w, high_season_recurring=hs_r)
+                   high_season_windows=hs_w, high_season_recurring=hs_r,
+                   mase_reference_end=split.train_end,
+                   mase_reference_start=split.train_start)
     res["metrics"].to_csv(tabs / "m1_metrics.csv", index=False)
     res["horizon_curve"].to_csv(tabs / "m1_horizon_curve.csv", index=False)
     res["coverage"].to_csv(tabs / "m1_coverage.csv", index=False)
+    quantile_calibration_table(eval_df).to_csv(tabs / "m1_quantile_calibration.csv", index=False)
     clean = eval_df.copy()
     clean = clean[clean["model"].isin(res["frame"]["model"].unique())]
 
     # ---------------------------------------------------------------- 4-6. operacion y negocio
-    summary, _ = C.value_of_forecast(clean, cfg, {"red": nn_model, "referencia": base_model}, horizon=H)
+    decisions = {"point": None, "q90": 0.90}
+    if "upper_q95" in clean.columns and clean["upper_q95"].notna().any():
+        decisions["q95"] = 0.95
+    summary, _ = C.value_of_forecast(clean, cfg, {"red": nn_model, "referencia": base_model},
+                                     decisions=decisions, horizon=H)
     summary.to_csv(tabs / "m1_business.csv", index=False)
-    be = C.breakeven_ratio(summary)
+    be_parts = []
+    for decision in ("q90", "q95"):
+        if decision in decisions:
+            part = C.breakeven_ratio(summary, b=decision)
+            if not part.empty:
+                part["comparison"] = decision
+                be_parts.append(part)
+    be = pd.concat(be_parts, ignore_index=True) if be_parts else pd.DataFrame()
     be.to_csv(tabs / "m1_breakeven.csv", index=False)
     sweep_cost = C.ratio_sweep(summary)
     sweep_cost.to_csv(tabs / "m1_ratio_sweep.csv", index=False)
-    tau_star = C.newsvendor_tau(cfg.cost_unserved_passenger_cop, cfg.cost_excess_vehicle_day_cop,
-                                C.pax_capacity_per_vehicle_day(cfg))
+    tau_by_circuit = C.newsvendor_tau_by_circuit(cfg, route_ids=eval_df["route_id"].unique())
+    tau_by_circuit.to_csv(tabs / "m1_newsvendor_tau_by_circuit.csv", index=False)
+    tau_star = {r.circuit_id: float(r.tau_star) for r in tau_by_circuit.itertuples()}
 
     last_origin = pd.to_datetime(clean["origin_date"]).max()
     one = S.select_forecast(clean, model=nn_model, origin_date=last_origin)
@@ -130,9 +147,10 @@ def run(args) -> dict:
              "seats_scale": [0.8, 0.9, 1.0, 1.1, 1.2], "hours_operation_day": [8, 10, 12, 14, 16]}
     psw = S.parameter_sweep(one, cfg, top, grids[top], quantile=q, horizon=H)
     psw.to_csv(tabs / "m1_param_sweep.csv", index=False)
+    control_quantiles = (None, 0.90, 0.95) if "upper_q95" in clean.columns and clean["upper_q95"].notna().any() else (None, 0.90)
     ctrl = pd.DataFrame([{"quantile": qq, "occupancy_target": oo,
                           **S._summ(S._totals(one, cfg.with_params(occupancy_target=oo), qq, 1.0, H)[1])}
-                         for qq in (None, 0.90) for oo in (0.75, 0.85, 0.95)])
+                         for qq in control_quantiles for oo in (0.75, 0.85, 0.95)])
     ctrl.to_csv(tabs / "m1_plan_controls.csv", index=False)   # lo que recalcula la app sin reentrenar
 
     stitched = non_overlapping_subset(clean[clean["model"] == nn_model], H).dropna(subset=["y_true"])
@@ -162,6 +180,11 @@ def run(args) -> dict:
         "ops_config_version": cfg.config_version, "ops_scenario_label": cfg.scenario_label,
         "illustrative_fields": list(cfg.illustrative_fields), "seed": args.seed,
         "nn_model": nn_model, "baseline_model": base_model, "tau": tau, "horizon": H,
+        "available_quantiles": [q for q in (0.90, 0.95)
+                                 if f"upper_q{int(round(100*q))}" in eval_df.columns
+                                 and eval_df[f"upper_q{int(round(100*q))}"].notna().any()],
+        "mase_definition": {"reference_start": split.train_start, "reference_end": split.train_end,
+                            "primary_aggregation": "ALL_MACRO_equal_weight_per_route"},
         "n_origins": int(eval_df["origin_date"].nunique()), "n_examples_per_model": res["n_examples_per_model"],
         "rows_dropped_no_truth": res["rows_dropped_no_truth"], "n_quantile_crossings_fixed": res["n_crossings_fixed"],
         "newsvendor_tau_star": tau_star, "most_influential_param_excl_demand": top,
@@ -182,12 +205,12 @@ def main(argv=None):
     m = r["manifest"]
     print(f"[M1-P2] modo={m['mode']}  datos={m['data_scope']}  config={m['ops_scenario_label']}  "
           f"tiempo={m['elapsed_seconds']} s  salida={r['out']}")
-    pooled = r["metrics"].query("route_id=='ALL_POOLED' and scope=='all' and horizon_bucket=='all'")
-    print(pooled[["model", "mae", "rmse", "mase", "pinball_q90", "coverage_q90"]].round(3).to_string(index=False))
+    macro = r["metrics"].query("route_id=='ALL_MACRO' and scope=='all' and horizon_bucket=='all'")
+    print(macro[["model", "mae", "rmse", "mase", "pinball_q90", "coverage_q90"]].round(3).to_string(index=False))
     print(r["business"][["role", "model", "decision", "unserved_passengers", "surplus_vehicle_days",
                          "total_cost_cop"]].round(0).to_string(index=False))
-    if m["ops_scenario_label"] == "ILUSTRATIVO":
-        print("AVISO: parametros ILUSTRATIVOS (no son norma ni datos de la empresa).")
+    if m["ops_scenario_label"] != "REAL":
+        print(f"AVISO: escenario operativo {m['ops_scenario_label']}; costos/capacidades no verificados.")
 
 
 if __name__ == "__main__":

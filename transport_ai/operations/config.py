@@ -2,6 +2,7 @@
 
 Regla: un `null` critico NUNCA se rellena en silencio.
   * allow_illustrative=False  -> ConfigError con la lista de parametros faltantes.
+  * `scenario_label` describe el alcance de la config: REAL, SUPUESTO_DOCUMENTADO o ILUSTRATIVO.
   * allow_illustrative=True   -> usa `illustrative_value` y marca scenario_label="ILUSTRATIVO".
 """
 from __future__ import annotations
@@ -29,7 +30,7 @@ class CircuitSpec:
 @dataclass(frozen=True)
 class OpsConfig:
     config_version: str
-    scenario_label: str                          # "REAL" | "ILUSTRATIVO"
+    scenario_label: str                          # REAL | SUPUESTO_DOCUMENTADO | ILUSTRATIVO
     illustrative_fields: Tuple[str, ...]
     vehicle_seats: Mapping[str, float]
     default_vehicle_class: str
@@ -98,6 +99,8 @@ class OpsConfig:
 
 def _validate(c: OpsConfig) -> None:
     errs = []
+    if c.scenario_label not in {"REAL", "SUPUESTO_DOCUMENTADO", "ILUSTRATIVO"}:
+        errs.append("scenario_label debe ser REAL, SUPUESTO_DOCUMENTADO o ILUSTRATIVO")
     if not 0 < c.occupancy_target <= 1:
         errs.append("occupancy_target debe estar en (0, 1]")
     if not 0 < c.physical_occupancy_limit <= 1:
@@ -192,7 +195,8 @@ def load_ops_config(source, allow_illustrative: bool = False) -> OpsConfig:
             "(toda la salida quedara marcada ILUSTRATIVO).")
     cfg = OpsConfig(
         config_version=str(raw.get("config_version", "unversioned")),
-        scenario_label="ILUSTRATIVO" if used else "REAL",
+        scenario_label=("ILUSTRATIVO" if used else
+                        str(raw.get("scenario_label", "REAL"))),
         illustrative_fields=tuple(used),
         vehicle_seats={k: float(v) for k, v in seats.items()},
         default_vehicle_class=raw.get("default_vehicle_class", next(iter(seats))),

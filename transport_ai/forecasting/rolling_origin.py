@@ -42,6 +42,7 @@ class SplitConfig:
     horizon: int = 30
     refit_every_origins: int = 4
     seasonal_period: int = 7
+    train_start: Optional[str] = None
 
     def __post_init__(self):
         te, ve, se = (pd.Timestamp(self.train_end), pd.Timestamp(self.val_end),
@@ -64,7 +65,8 @@ class SplitConfig:
         return cls(train_end=s["train_end"], val_end=s["val_end"], test_end=s["test_end"],
                    step_days=raw.get("step_days", 7), horizon=raw.get("horizon", 30),
                    refit_every_origins=raw.get("refit_every_origins", 4),
-                   seasonal_period=raw.get("seasonal_period", 7))
+                   seasonal_period=raw.get("seasonal_period", 7),
+                   train_start=s.get("train_start"))
 
 
 def load_eval_config(path) -> dict:
@@ -97,8 +99,40 @@ def non_overlapping_origins(origins: Iterable, horizon: int = 30) -> pd.Datetime
 
 
 def non_overlapping_subset(eval_df: pd.DataFrame, horizon: int = 30) -> pd.DataFrame:
-    keep = non_overlapping_origins(eval_df["origin_date"].unique(), horizon)
-    return eval_df[eval_df["origin_date"].isin(keep)].copy()
+    """Elige ventanas sin solapamiento y agrega una cola parcial si quedan fechas observadas.
+
+    La cola usa otro origen, pero solo conserva fechas objetivo posteriores a la última ya
+    cubierta. Así la evaluación de negocio incluye el cierre del período sin contar fechas dos veces.
+    """
+    origins = pd.DatetimeIndex(sorted(pd.to_datetime(eval_df["origin_date"].unique())))
+    keep = non_overlapping_origins(origins, horizon)
+    base = eval_df[eval_df["origin_date"].isin(keep)].copy()
+    if not {"date", "y_true"}.issubset(eval_df.columns) or eval_df["y_true"].notna().sum() == 0:
+        return base
+    actual = pd.DatetimeIndex(pd.to_datetime(eval_df.loc[eval_df["y_true"].notna(), "date"]).unique())
+    covered = pd.DatetimeIndex(pd.to_datetime(base.loc[base["y_true"].notna(), "date"]).unique())
+    missing = actual.difference(covered)
+    if len(missing) == 0:
+        return base
+    last_covered = covered.max() if len(covered) else pd.Timestamp.min
+    tail_dates = missing[missing > last_covered]
+    if len(tail_dates) == 0:
+        return base
+    candidates = []
+    for origin in origins:
+        if origin in keep:
+            continue
+        g = eval_df[eval_df["origin_date"] == origin]
+        valid_dates = pd.DatetimeIndex(pd.to_datetime(g.loc[g["y_true"].notna(), "date"]).unique())
+        if len(valid_dates) and valid_dates.min() <= tail_dates.min() and valid_dates.max() >= tail_dates.max():
+            candidates.append(origin)
+    if not candidates:
+        return base
+    tail = eval_df[eval_df["origin_date"] == candidates[0]]
+    tail = tail[tail["date"].isin(tail_dates)]
+    return pd.concat([base, tail], ignore_index=True).sort_values(
+        [c for c in ("origin_date", "date", "route_id", "model") if c in base.columns]
+    ).reset_index(drop=True)
 
 
 def _validate_output(out: pd.DataFrame, origin: pd.Timestamp, horizon: int,

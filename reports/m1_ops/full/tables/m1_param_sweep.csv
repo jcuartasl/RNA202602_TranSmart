@@ -1,0 +1,5 @@
+param,value,mean_vehicles_per_day,max_vehicles,mean_drivers_per_day,max_drivers,vehicle_days,driver_days
+occupancy_target,0.65,725.3666666666667,941,866.0,1107,21761,25980
+occupancy_target,0.75,629.9,816,752.4333333333333,961,18897,22573
+occupancy_target,0.85,556.8,719,664.9333333333333,847,16704,19948
+occupancy_target,0.95,499.03333333333336,646,596.9,762,14971,17907

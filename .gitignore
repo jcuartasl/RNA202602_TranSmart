@@ -43,3 +43,7 @@ data/raw/
 data/processed/forecasting/diario_agregado.parquet
 data/processed/forecasting/terminales_dia.parquet
 experiments/m1/pred_*.parquet
+
+#cache
+tests/__pycache__/
+transport_ai/operations/__pycache__/
