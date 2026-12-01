@@ -1,0 +1,20 @@
+{
+  "class_name": "talking_phone",
+  "class_probabilities": {
+    "safe_driving": 0.000540242763236165,
+    "turning": 2.9421466024359688e-05,
+    "texting_phone": 0.00024745144764892757,
+    "talking_phone": 0.9959630370140076,
+    "other_activities": 0.0032199204433709383
+  },
+  "alert_probability": 0.9994304089050274,
+  "alert_bool": true,
+  "alert_threshold": 0.15,
+  "alert_classes": [
+    "texting_phone",
+    "talking_phone",
+    "other_activities"
+  ],
+  "model_version": "ajuste-seed42",
+  "clase_real": "talking_phone"
+}

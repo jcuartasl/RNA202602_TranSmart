@@ -1,5 +1,0 @@
-role,model,decision,quantile,n_origins,n_circuit_days,true_passengers,unserved_passengers,unserved_pct,surplus_vehicle_days,shortage_vehicle_days,planned_vehicle_days,oracle_vehicle_days,surplus_driver_days,cost_unserved_cop,cost_excess_cop,total_cost_cop,scenario
-red,mock_good,point,,12,1080,375713.0,2765.0,0.7359340773409491,255.0,427.0,5240.0,5412.0,277.0,165900000.0,229500000.0,395400000.0,ILUSTRATIVO
-red,mock_good,q90,0.9,12,1080,375713.0,127.0,0.03380239704242334,1387.0,62.0,6737.0,5412.0,1521.0,7620000.0,1248300000.0,1255920000.0,ILUSTRATIVO
-referencia,naive_seasonal,point,,12,1080,375713.0,10314.0,2.7451804968153883,710.0,578.0,5544.0,5412.0,774.0,618840000.0,639000000.0,1257840000.0,ILUSTRATIVO
-referencia,naive_seasonal,q90,0.9,12,1080,375713.0,2858.0,0.7606870137578418,1993.0,161.0,7244.0,5412.0,2198.0,171480000.0,1793700000.0,1965180000.0,ILUSTRATIVO

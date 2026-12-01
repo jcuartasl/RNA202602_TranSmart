@@ -1,0 +1,7 @@
+  [referencia] C=0.001: F1 val 0.5295
+  [referencia] C=0.003: F1 val 0.5248
+  [referencia] C=0.01: F1 val 0.5269
+  [referencia] C=0.03: F1 val 0.5427
+  [referencia] C=0.1: F1 val 0.5538
+  [referencia] C=0.3: F1 val 0.5511
+  [referencia] C=1.0: F1 val 0.5438

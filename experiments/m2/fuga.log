@@ -1,0 +1,10 @@
+[fuga] partición aleatoria: 88.0% del test tiene un casi-duplicado en train
+[fuga] referencia con partición aleatoria: F1 test 0.8989
+  [ajuste s=42] época 1 (cabeza) pérdida train 1.0768 | pérdida val 0.8115 | F1 val 0.7226
+  [ajuste s=42] época 2 (cabeza) pérdida train 0.6562 | pérdida val 0.6200 | F1 val 0.7890
+  [ajuste s=42] época 3 (ajuste) pérdida train 0.4304 | pérdida val 0.2401 | F1 val 0.9068
+  [ajuste s=42] época 4 (ajuste) pérdida train 0.1751 | pérdida val 0.2332 | F1 val 0.9157
+  [ajuste s=42] época 5 (ajuste) pérdida train 0.1277 | pérdida val 0.1254 | F1 val 0.9541
+  [ajuste s=42] época 6 (ajuste) pérdida train 0.0833 | pérdida val 0.1543 | F1 val 0.9477
+  [ajuste s=42] época 7 (ajuste) pérdida train 0.0698 | pérdida val 0.1452 | F1 val 0.9503
+  [ajuste s=42] época 8 (ajuste) pérdida train 0.0763 | pérdida val 0.1477 | F1 val 0.9468
