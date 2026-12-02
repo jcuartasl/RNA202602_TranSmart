@@ -187,11 +187,11 @@ schedule_display = ops_plan[display_cols].rename(
         "capacity_offered": "Capacidad ofrecida",
         "scenario": "Escenario",
     }
-)
+).drop(columns=["Escenario"])
 st.dataframe(schedule_display, use_container_width=True, hide_index=True)
 
 if ops_base_cfg.scenario_label == "ILUSTRATIVO":
     st.caption(
-        "Nota (P2): `configs/operations.yaml` usa valores ilustrativos para parámetros sin fuente verificada; "
-        "la salida operativa se marca como `ILUSTRATIVO`."
+        "Todos los resultados de M1 fueron calculados con parámetros basados en normas y literatura asociada, no están validados con datos de operación real."
+        "Por lo tanto, los resultados son solo ilustrativos y son marcados como tal"
     )
