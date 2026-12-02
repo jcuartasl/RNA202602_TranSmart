@@ -148,14 +148,26 @@ Para usuarios nuevos (*cold-start*), la interfaz no simula historial previo y us
 
 ## 6. Arquitectura e integración en la plataforma web (P5)
 
-Los tres módulos convergen en una aplicación multipágina en **Streamlit** (`app/streamlit_app.py` y `app/pages/`):
+Los tres módulos convergen en una aplicación web multipágina construida en **Streamlit** (`app/streamlit_app.py` y `app/pages/`), diseñada bajo el principio de **solo inferencia en vivo**: la interfaz nunca reentrena modelos ni descarga datos externos; carga los artefactos congelados (`artifacts/forecasting/`, `artifacts/vision/ajuste.pt`, `artifacts/recommender_entities_v2/neural/best.pt`) mediante caché (`@st.cache_data` y `@st.cache_resource`) y respeta la separación estricta entre el dominio operativo colombiano (M1/M2) y el catálogo turístico de India (M3).
 
-- **Solo inferencia en vivo:** la aplicación nunca reentrena modelos ni descarga datos externos; carga los artefactos congelados (`artifacts/forecasting/`, `artifacts/vision/ajuste.pt`, `artifacts/recommender_entities_v2/neural/best.pt`) mediante caché.
-- **Contratos desacoplados:**
-  - `M1`: `forecast(route_id, origin_date, horizon=30, quantile)` (P1) conectado a `plan_operations(...)` (P2) con controles en vivo de **ocupación objetivo**, **cuantil** y **modelo**.
-  - `M2`: `classify_driver(image_bytes, alert_threshold)` (P3) con procesamiento estrictamente en memoria (sin guardar fotos en disco), límite de 5 MB, **umbral de alerta** modificable y **Grad-CAM** en vivo.
-  - `M3`: `recommend(user_id, profile, k, method)` (P4) con soporte para usuario existente o *cold-start*, preferencias y selector `K`.
-- **Verificación automatizada:** suite de pruebas unitarias, de integración y *smoke* (`tests/`) ejecutada con `pytest` y respaldada en GitHub Actions (`.github/workflows/ci.yml`).
+### 6.1 Portada, trazabilidad y experiencia visual
+- **Portada ejecutiva (`app/streamlit_app.py`):** presenta los tres casos de negocio, una tabla dinámica de **trazabilidad de modelos** (versión, artefacto cargado y responsable de cada módulo) y enlaces directos a la documentación técnica del repositorio.
+- **Tema adaptativo (`app/ui_theme.py`):** usa variables CSS nativas de Streamlit (`--secondary-background-color` y `--text-color`) para mantener contraste legible tanto en modo claro como en modo oscuro, junto con una barra lateral persistente que resume el estado de integración de M1, M2 y M3.
+
+### 6.2 Flujo interactivo y contratos por pantalla
+1. **Módulo 1 — Demanda y Operación (`app/pages/1_Demanda_y_Operacion.py`):**
+   - Conecta la salida de `forecast(route_id, origin_date, horizon=30, quantile, model)` (P1) con `plan_operations(...)` (P2) mediante un adaptador de columnas cuantílicas.
+   - Permite seleccionar cualquiera de las **20 rutas DIVIPOLA reales**, acotar la fecha de corte al rango válido (`origin_min`–`origin_max`), comparar modelos en vivo (`MLP`, `GRU`, `Ridge`, `Naive`) y ajustar dos controles operativos —**ocupación objetivo** (`0,50`–`0,95`) y **cuantil** (`0,75`–`0,95`)— recalculando únicamente el motor de flota y conductores sin volver a entrenar.
+2. **Módulo 2 — Conducción Distractiva (`app/pages/2_Conduccion_Distractiva.py`):**
+   - Invoca `classify_driver(image_bytes, alert_threshold)` (P3) con procesamiento **estrictamente en memoria** (las fotografías subidas nunca se escriben en disco) y límite máximo de `5 MB` por archivo, además de incluir la imagen de ejemplo del repositorio para pruebas rápidas.
+   - Permite ajustar el **umbral de alerta** (por defecto `0,15`, calibrado en validación), muestra lado a lado la imagen analizada y su mapa de atención **Grad-CAM**, presenta las probabilidades de las 5 clases e incluye una advertencia visible de uso experimental.
+3. **Módulo 3 — Recomendación de Destinos (`app/pages/3_Recomendacion_Destinos.py`):**
+   - Invoca `recommend(user_id, profile, k, method)` (P4) sobre el catálogo normalizado de 5 entidades (`place_0001`–`place_0005`).
+   - Soporta tanto **usuarios existentes** (mostrando su historial observado en entrenamiento) como **perfiles nuevos (*cold-start*)** sin simular interacciones previas, con selección de preferencias (`Beach`, `Historical`, `Nature`, `Adventure`, `City`), método (`neural`, `neural-hybrid`, `item-knn`, `content`, `popularity`) y parámetro `K` (`1–5`), aclarando que el puntaje es de ordenamiento y no una probabilidad de compra.
+
+### 6.3 Calidad, pruebas automatizadas y publicación continua
+- **Integración continua (`.github/workflows/ci.yml`):** valida sintaxis y ejecuta la suite completa con `pytest` (`148` pruebas en verde), combinando las pruebas unitarias de P1–P4, las pruebas de integración de cada pantalla con `streamlit.testing.v1.AppTest` (`tests/integration/test_m1_streamlit.py`, `test_m2_streamlit.py`, `test_p4_streamlit.py`) y las pruebas *smoke* de los contratos (`tests/smoke/test_app_mocks.py`).
+- **Publicación del reporte (`.github/workflows/pages.yml`):** compila automáticamente `reports/blog.md` a un sitio estático HTML5 con soporte matemático en KaTeX y despliegue en GitHub Pages.
 
 ---
 
