@@ -148,7 +148,7 @@ Para usuarios nuevos (*cold-start*), la interfaz no simula historial previo y us
 
 ## 6. Arquitectura e integración en la plataforma web (P5)
 
-Los tres módulos convergen en una aplicación web multipágina construida en **Streamlit** (`app/streamlit_app.py` y `app/pages/`), diseñada bajo el principio de **solo inferencia en vivo**: la interfaz nunca reentrena modelos ni descarga datos externos; carga los artefactos congelados (`artifacts/forecasting/`, `artifacts/vision/ajuste.pt`, `artifacts/recommender_entities_v2/neural/best.pt`) mediante caché (`@st.cache_data` y `@st.cache_resource`) y respeta la separación estricta entre el dominio operativo colombiano (M1/M2) y el catálogo turístico de India (M3).
+Los tres módulos convergen en una aplicación web multipágina construida en **Streamlit** ([Abrir aplicación desplegada](https://jcuartasl-rna202602-transmart-appstreamlit-app-i0yx0k.streamlit.app) · `app/streamlit_app.py` y `app/pages/`), diseñada bajo el principio de **solo inferencia en vivo**: la interfaz nunca reentrena modelos ni descarga datos externos; carga los artefactos congelados (`artifacts/forecasting/`, `artifacts/vision/ajuste.pt`, `artifacts/recommender_entities_v2/neural/best.pt`) mediante caché (`@st.cache_data` y `@st.cache_resource`) y respeta la separación estricta entre el dominio operativo colombiano (M1/M2) y el catálogo turístico de India (M3).
 
 ### 6.1 Portada, trazabilidad y experiencia visual
 - **Portada ejecutiva (`app/streamlit_app.py`):** presenta los tres casos de negocio, una tabla dinámica de **trazabilidad de modelos** (versión, artefacto cargado y responsable de cada módulo) y enlaces directos a la documentación técnica del repositorio.
@@ -171,7 +171,20 @@ Los tres módulos convergen en una aplicación web multipágina construida en **
 
 ---
 
-## 7. Ética, limitaciones y conclusiones conjuntas
+## 7. Videos del proyecto y sustentación
+
+| Video | Responsable | Enlace |
+|---|---|---|
+| Video promocional del sistema | Equipo TranSmart AI | https://youtu.be/fXRc8NnnBts |
+| Arquitectura, App Web, CI/CD y Blog (P5) | Omar | https://youtu.be/A-BampZ_34o |
+| Sustentación técnica — Módulo | Juan David Robayo | https://youtu.be/uAzM7Jgx29c |
+| Sustentación técnica — Módulo | Jonhatan Cuartas Londoño | https://www.youtube.com/watch?v=jb87ElTZurc |
+| Sustentación técnica — Módulo | Sebastián Villegas | https://youtu.be/XYmDhe47Rk4 |
+| Sustentación técnica — Módulo | César Peñuela | https://youtu.be/Lgn-Tz4Kexw |
+
+---
+
+## 8. Ética, limitaciones y conclusiones conjuntas
 
 1. **Cuándo aporta valor la red neuronal:** en M1, el **MLP** supera de forma consistente a Ridge en error medio y pérdida cuantílica; en M2, el **ajuste fino de MobileNetV3** supera en ~20 puntos de F1 a la referencia congelada y a la CNN propia; en M3, las **Dos Torres** mejoran el ordenamiento en validación frente a los *baselines*, aunque con muestra pequeña (17 usuarios) y catálogo de 5 entidades.
 2. **Dónde mandan los datos y no la arquitectura:** la corrección de la descarga truncada en M1, la auditoría de casi-duplicados con dHash en M2 y el colapso de 1 000 IDs a 5 entidades en M3 tuvieron mayor impacto que cualquier ajuste de hiperparámetros.
@@ -182,7 +195,7 @@ Los tres módulos convergen en una aplicación web multipágina construida en **
 
 ---
 
-## 8. Referencias (APA 7)
+## 9. Referencias (APA 7)
 
 - Afridi, S., et al. (2025). *Multi-Class Driver Behavior Image Dataset* [Conjunto de datos]. Mendeley Data. https://doi.org/10.17632/mzb4b6dff3.1
 - Bergstra, J., & Bengio, Y. (2012). Random search for hyper-parameter optimization. *Journal of Machine Learning Research, 13*, 281–305.

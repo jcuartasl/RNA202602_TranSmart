@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import re
 import shutil
 
 import markdown
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 REPORTS_DIR = REPO_ROOT / "reports"
+APP_URL = "https://jcuartasl-rna202602-transmart-appstreamlit-app-i0yx0k.streamlit.app"
 
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="es">
@@ -271,6 +273,45 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-top: 1px solid var(--border);
       margin: 2.25rem 0;
     }}
+    .video-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0 1.75rem;
+    }}
+    .video-card {{
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }}
+    .video-frame {{
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000000;
+    }}
+    .video-frame iframe {{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }}
+    .video-meta {{
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+    }}
+    .video-meta strong {{ display: block; color: var(--fg); }}
+    .video-meta span {{ color: var(--muted); font-size: 0.82rem; }}
+    .nav-pill {{
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600 !important;
+    }}
     footer {{
       max-width: 1220px;
       margin: 0 auto;
@@ -282,6 +323,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     @media (max-width: 960px) {{
       .layout {{ grid-template-columns: 1fr; }}
       .toc-sidebar {{ position: static; max-height: none; }}
+      .video-grid {{ grid-template-columns: 1fr; }}
       article {{ padding: 1.4rem 1.2rem; }}
     }}
   </style>
@@ -291,6 +333,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="topbar-inner">
       <a class="brand" href="#">🚌 TranSmart AI · Reporte Técnico</a>
       <div class="top-actions">
+        <a class="nav-pill" href="{app_url}" target="_blank" rel="noopener">App Web</a>
         <a href="https://github.com/jcuartasl/RNA202602_TranSmart" target="_blank" rel="noopener">GitHub</a>
         <button class="theme-btn" id="themeToggle" type="button">Cambiar tema</button>
       </div>
@@ -340,6 +383,46 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+def _extract_youtube_id(url: str) -> str | None:
+    m = re.search(r"(?:youtu\.be/|youtube\.com/watch\?v=)([A-Za-z0-9_-]{6,})", url)
+    return m.group(1) if m else None
+
+
+def _render_video_embeds(body_html: str, md_text: str) -> str:
+    """Replace the Markdown video table in Section 7 with responsive YouTube embeds."""
+    rows = re.findall(
+        r"^\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|\s*(https://(?:youtu\.be|www\.youtube\.com)/\S+?)\s*\|$",
+        md_text,
+        flags=re.MULTILINE,
+    )
+    cards = []
+    for title, author, url in rows:
+        vid = _extract_youtube_id(url)
+        if not vid:
+            continue
+        cards.append(
+            '<div class="video-card">'
+            '<div class="video-frame">'
+            f'<iframe src="https://www.youtube.com/embed/{vid}" '
+            f'title="{title} - {author}" loading="lazy" '
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
+            'allowfullscreen></iframe>'
+            "</div>"
+            f'<div class="video-meta"><strong>{title}</strong><span>{author}</span></div>'
+            "</div>"
+        )
+    if not cards:
+        return body_html
+    grid_html = '<div class="video-grid">' + "".join(cards) + "</div>"
+    return re.sub(
+        r'(<h2 id="7-videos-del-proyecto-y-sustentacion">.*?</h2>\s*)<table>.*?</table>',
+        r"\1" + grid_html,
+        body_html,
+        count=1,
+        flags=re.DOTALL,
+    )
+
+
 def build_site(out_dir: Path) -> None:
     blog_md = REPORTS_DIR / "blog.md"
     if not blog_md.exists():
@@ -354,10 +437,10 @@ def build_site(out_dir: Path) -> None:
         extensions=["tables", "fenced_code", "toc", "sane_lists"],
         extension_configs={"toc": {"toc_depth": "2-3"}},
     )
-    body_html = md.convert(md_text)
+    body_html = _render_video_embeds(md.convert(md_text), md_text)
     toc_html = getattr(md, "toc", "")
     (out_dir / "index.html").write_text(
-        HTML_TEMPLATE.format(body=body_html, toc=toc_html),
+        HTML_TEMPLATE.format(body=body_html, toc=toc_html, app_url=APP_URL),
         encoding="utf-8",
     )
 
