@@ -72,13 +72,10 @@ def render_mock_banner(module_label: str) -> None:
 
 
 def render_sidebar_footer() -> None:
-    """Render consistent sidebar status across pages."""
+    """Render consistent sidebar navigation summary across pages."""
     with st.sidebar:
         st.markdown("### 🚌 TranSmart AI")
-        st.caption("Plataforma integrada de analítica y redes neuronales.")
+        st.caption("Plataforma de analítica predictiva y apoyo operativo.")
         st.divider()
-        st.markdown("**Estado de integración**")
-        st.success("M1 Demanda/Op: Integrado (P1+P2)", icon="✅")
-        st.success("M2 Visión: Integrado (P3)", icon="✅")
-        st.success("M3 Recomendación: Integrado (P4)", icon="✅")
-        st.caption("Sin entrenamiento en vivo · Solo inferencia")
+        st.caption("Modo: Solo inferencia")
+        st.caption("Modelos congelados · Sin reentrenamiento")
