@@ -1,4 +1,4 @@
-"""Build a static HTML site for GitHub Pages from reports/blog.md."""
+"""Build a polished static HTML site for GitHub Pages from reports/blog.md."""
 
 from __future__ import annotations
 
@@ -29,99 +29,312 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }});"></script>
   <style>
     :root {{
-      --bg: #ffffff;
-      --fg: #1e293b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --fg: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --card: #f8fafc;
       --accent: #0d9488;
-      --link: #0369a1;
+      --accent-soft: rgba(13, 148, 136, 0.12);
+      --link: #0284c7;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }}
-    @media (prefers-color-scheme: dark) {{
-      :root {{
-        --bg: #0f172a;
-        --fg: #e2e8f0;
-        --muted: #94a3b8;
-        --border: #334155;
-        --card: #1e293b;
-        --accent: #14b8a6;
-        --link: #38bdf8;
-      }}
+    html[data-theme="dark"] {{
+      --bg: #0b1120;
+      --surface: #111827;
+      --fg: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --link: #38bdf8;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
     }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--fg);
-      line-height: 1.65;
+      line-height: 1.72;
+      font-size: 16px;
     }}
-    main {{
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 2.25rem 1.25rem 4rem;
-    }}
-    h1, h2, h3 {{ line-height: 1.25; margin-top: 2rem; }}
-    h1 {{
-      font-size: 2rem;
-      border-bottom: 3px solid var(--accent);
-      padding-bottom: 0.6rem;
-      margin-top: 0;
-    }}
-    h2 {{
+    .topbar {{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.35rem;
+    }}
+    .topbar-inner {{
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }}
+    .brand {{
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--fg);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }}
+    .top-actions {{
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }}
+    .top-actions a {{
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }}
+    .top-actions a:hover {{ color: var(--accent); }}
+    .theme-btn {{
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }}
+    .hero {{
+      background: linear-gradient(135deg, #0f2942 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 2.75rem 1.25rem 2.5rem;
+      border-bottom: 4px solid #14b8a6;
+    }}
+    .hero-inner {{
+      max-width: 1220px;
+      margin: 0 auto;
+    }}
+    .hero-pill {{
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.02em;
+    }}
+    .hero h1 {{
+      margin: 0 0 0.65rem 0;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      color: #ffffff;
+      border: 0;
+      padding: 0;
+    }}
+    .hero p {{
+      margin: 0;
+      max-width: 780px;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }}
+    .layout {{
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }}
+    .toc-sidebar {{
+      position: sticky;
+      top: 4.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+      font-size: 0.86rem;
+    }}
+    .toc-title {{
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 0.65rem 0;
+    }}
+    .toc-sidebar ul {{
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }}
+    .toc-sidebar li {{ margin: 0.35rem 0; }}
+    .toc-sidebar li ul {{
+      padding-left: 0.85rem;
+      border-left: 1px solid var(--border);
+      margin-top: 0.25rem;
+    }}
+    .toc-sidebar a {{
+      color: var(--muted);
+      text-decoration: none;
+      display: block;
+      padding: 0.12rem 0;
+    }}
+    .toc-sidebar a:hover {{ color: var(--accent); }}
+    article {{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.1rem 2.4rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }}
+    article > h1:first-child {{ display: none; }}
+    h2 {{
+      margin-top: 2.4rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+      font-size: 1.48rem;
+      scroll-margin-top: 4.5rem;
+    }}
+    article > h2:first-of-type {{ margin-top: 0; }}
+    h3 {{
+      margin-top: 1.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+      scroll-margin-top: 4.5rem;
     }}
     a {{ color: var(--link); }}
     blockquote {{
       margin: 1.25rem 0;
-      padding: 0.75rem 1rem;
-      background: var(--card);
+      padding: 0.85rem 1.1rem;
+      background: var(--accent-soft);
       border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      color: var(--muted);
+      border-radius: 8px;
+      color: var(--fg);
     }}
+    blockquote p {{ margin: 0.25rem 0; }}
     img {{
       display: block;
       max-width: 100%;
       height: auto;
-      margin: 1.25rem auto;
+      margin: 1.5rem auto 0.6rem;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       background: #ffffff;
+      padding: 0.35rem;
+      box-shadow: var(--shadow);
     }}
     table {{
       width: 100%;
       border-collapse: collapse;
-      margin: 1.25rem 0;
-      font-size: 0.93rem;
+      margin: 1.35rem 0;
+      font-size: 0.91rem;
       display: block;
       overflow-x: auto;
+      border-radius: 8px;
     }}
     th, td {{
       border: 1px solid var(--border);
-      padding: 0.5rem 0.75rem;
+      padding: 0.55rem 0.8rem;
       text-align: left;
     }}
-    th {{ background: var(--card); }}
+    th {{
+      background: var(--bg);
+      font-weight: 600;
+    }}
+    tr:nth-child(even) td {{
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+    }}
     code {{
-      background: var(--card);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.1rem 0.35rem;
-      font-size: 0.9em;
+      border-radius: 5px;
+      padding: 0.12rem 0.38rem;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }}
     hr {{
       border: 0;
       border-top: 1px solid var(--border);
-      margin: 2rem 0;
+      margin: 2.25rem 0;
+    }}
+    footer {{
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem 2.5rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }}
+    @media (max-width: 960px) {{
+      .layout {{ grid-template-columns: 1fr; }}
+      .toc-sidebar {{ position: static; max-height: none; }}
+      article {{ padding: 1.4rem 1.2rem; }}
     }}
   </style>
 </head>
 <body>
-  <main>
-    {body}
-  </main>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">🚌 TranSmart AI · Reporte Técnico</a>
+      <div class="top-actions">
+        <a href="https://github.com/jcuartasl/RNA202602_TranSmart" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="themeToggle" type="button">Cambiar tema</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-pill">UNAL · Redes Neuronales y Algoritmos Bioinspirados 2026-02</span>
+      <h1>TranSmart AI — Sistema Inteligente Integrado de Transporte</h1>
+      <p>
+        Evaluación empírica, comparación justa contra <em>baselines</em> y despliegue integrado de
+        pronóstico de demanda a 30 días, detección de conducción distractiva y recomendación turística.
+      </p>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="toc-sidebar">
+      <p class="toc-title">Contenido</p>
+      {toc}
+    </aside>
+    <article>
+      {body}
+    </article>
+  </div>
+
+  <footer>
+    TranSmart AI · Repositorio <a href="https://github.com/jcuartasl/RNA202602_TranSmart" target="_blank" rel="noopener">jcuartasl/RNA202602_TranSmart</a>
+  </footer>
+
+  <script>
+    (function() {{
+      const root = document.documentElement;
+      const saved = localStorage.getItem("transmart-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      document.getElementById("themeToggle").addEventListener("click", function() {{
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("transmart-theme", next);
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """
@@ -137,12 +350,14 @@ def build_site(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     md_text = blog_md.read_text(encoding="utf-8")
-    body_html = markdown.markdown(
-        md_text,
+    md = markdown.Markdown(
         extensions=["tables", "fenced_code", "toc", "sane_lists"],
+        extension_configs={"toc": {"toc_depth": "2-3"}},
     )
+    body_html = md.convert(md_text)
+    toc_html = getattr(md, "toc", "")
     (out_dir / "index.html").write_text(
-        HTML_TEMPLATE.format(body=body_html),
+        HTML_TEMPLATE.format(body=body_html, toc=toc_html),
         encoding="utf-8",
     )
 
