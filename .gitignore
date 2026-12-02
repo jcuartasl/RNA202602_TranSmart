@@ -1,19 +1,43 @@
-
-# Python - archivos generados
+# Python bytecode & caches
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Entornos virtuales
+# Virtual environments
 .venv/
-venv/
 .venv_p4/
+venv/
+ENV/
+env/
 
-# Archivos locales
+# Environment variables & secrets
 .env
+.env.*
+!.env.example
 
-# Datos crudos (2.6 GB, se descargan; ver transport_ai/forecasting/README.md)
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Heavy raw datasets & temporary files (keep committed artifacts/)
 data/raw/
+*.ckpt
+*.tmp.pt
+*.zip
+*.tar.gz
 
 # P1 (M1): intermedios regenerables y predicciones crudas (pesados; se regeneran con la CLI)
 data/processed/forecasting/diario_agregado.parquet

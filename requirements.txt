@@ -1,0 +1,14 @@
+# Dependencias unificadas de la plataforma (P5) y módulos integrados (P1, P2, P3, P4).
+streamlit
+pandas
+numpy
+pillow
+pytest
+torch
+torchvision
+matplotlib
+pyarrow
+scikit-learn
+pyyaml
+joblib
+python-dateutil
